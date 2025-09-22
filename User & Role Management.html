@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RMS - User & Role Management Setup (Admin Perspective)</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f7fa; color: #333; }
+        header { background-color: #007bff; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; z-index: 1000; }
+        .logo { font-size: 24px; font-weight: bold; }
+        .search-bar { flex: 1; margin: 0 20px; }
+        .search-bar input { width: 100%; padding: 8px; border: none; border-radius: 4px; }
+        .user-profile { display: flex; align-items: center; }
+        .user-profile span { margin-right: 10px; }
+        .notifications { margin-left: 10px; cursor: pointer; }
+        
+        aside { background-color: #e9ecef; width: 250px; position: fixed; top: 60px; bottom: 0; overflow-y: auto; padding: 20px; }
+        aside ul { list-style: none; padding: 0; }
+        aside li { margin-bottom: 10px; }
+        aside a { text-decoration: none; color: #333; display: block; padding: 8px; border-radius: 4px; }
+        aside a:hover { background-color: #dee2e6; }
+        aside a.active { background-color: #007bff; color: white; }
+        .section-title { font-weight: bold; margin-top: 20px; }
+        
+        main { margin-left: 250px; padding: 80px 20px 50px; }
+        .admin-banner { background-color: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .admin-banner h2 { margin: 0 0 10px; }
+        .quick-actions button { margin-right: 10px; padding: 8px 16px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        
+        .tab-container { margin-bottom: 20px; }
+        .tab-buttons button { padding: 10px 20px; background-color: #e9ecef; border: none; cursor: pointer; margin-right: 5px; border-radius: 4px 4px 0 0; }
+        .tab-buttons button.active { background-color: #ffffff; border-bottom: 2px solid #007bff; }
+        .tab-content { background-color: #ffffff; padding: 20px; border-radius: 0 0 8px 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: none; }
+        .tab-content.active { display: block; }
+        
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { padding: 10px; border: 1px solid #dee2e6; text-align: left; }
+        th { background-color: #f8f9fa; }
+        
+        form { display: grid; gap: 10px; }
+        label { font-weight: bold; }
+        input, select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 100%; }
+        .permissions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+        .permission-category { background-color: #f8f9fa; padding: 10px; border-radius: 4px; }
+        .permission-category h4 { margin-top: 0; }
+        
+        footer { background-color: #e9ecef; text-align: center; padding: 10px; position: fixed; bottom: 0; width: 100%; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">RMS</div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search Users/Roles/Departments...">
+        </div>
+        <div class="user-profile">
+            <span>User: System Admin</span>
+            <span>Notifications 🔔 (0)</span>
+            <button>Logout</button>
+        </div>
+    </header>
+    
+    <aside>
+        <ul>
+            <li><a href="rms-landing-wireframe.html">📊 Dashboard (Home)</a></li>
+            <li><a href="#" class="active">👥 User & Role Management</a></li>
+            <li><a href="#">💰 Billing & Accounts</a></li>
+            <li><a href="#">🏥 Inventory & Medical Store</a></li>
+            <li><a href="#">🚗 Fleet & Logistics</a></li>
+            <li><a href="#">🍽 Food Ordering Module</a></li>
+            <li><a href="#">📄 SOP & Guidelines</a></li>
+            <li><a href="#">❓ User Help/Support</a></li>
+        </ul>
+        <div class="section-title">Clinical/Department Links</div>
+        <ul>
+            <li><a href="#">🏨 Medical Department</a></li>
+            <li><a href="#">🩹 Nursing Department</a></li>
+            <li><a href="#">🦿 Prosthetics & Orthotics</a></li>
+            <li><a href="#">👂 Audiology</a></li>
+            <li><a href="#">👁 Optometry & Vision Rehab</a></li>
+            <li><a href="#">🥗 Dietetics</a></li>
+            <li><a href="#">🧠 Clinical Psychology</a></li>
+            <li><a href="#">🗣 Speech Therapy</a></li>
+            <li><a href="#">💪 Physiotherapy/Occupational Therapy</a></li>
+            <li><a href="#">🤖 Smart Rehabilitation</a></li>
+            <li><a href="#">♿ Disability Management</a></li>
+            <li><a href="#">🛠 Vocational Rehabilitation</a></li>
+            <li><a href="#">🚑 Urgent Care</a></li>
+            <li><a href="#">🧪 Lab/Diagnostics</a></li>
+            <li><a href="#">📷 Radio-Imaging</a></li>
+            <li><a href="#">🏪 Dispensary</a></li>
+            <li><a href="#">🏥 Clinic/Daycare/Neurophysiology</a></li>
+            <li><a href="#">👥 Customer Service</a></li>
+        </ul>
+        <div class="section-title">System Settings</div>
+        <ul>
+            <li><a href="#">⚙️ System Admin</a></li>
+            <li><a href="#">📈 Analytics/BI Dashboards</a></li>
+            <li><a href="#">🔄 Integrations (APIs, HL7-FHIR)</a></li>
+        </ul>
+    </aside>
+    
+    <main>
+        <div class="admin-banner">
+            <h2>User & Role Management Setup</h2>
+            <p>Manage users, roles, and permissions for RMS and integrated TPS modules. Departments and tasks derived from system modules (e.g., Medical, Nursing, Billing). RBAC enforces access based on clinical/non-clinical categories. Multisite support includes locations like Main Hospital, Satellite Centres, and City Mall Clinics across Indian cities.</p>
+            <div class="quick-actions">
+                <button>Add New User</button>
+                <button>Create New Role</button>
+                <button>Export User List</button>
+            </div>
+        </div>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="active" onclick="openTab('users')">Users List & Management</button>
+                <button onclick="openTab('roles')">Roles & Permissions Setup</button>
+                <button onclick="openTab('departments')">Departments & Categories</button>
+            </div>
+            
+            <div id="users" class="tab-content active">
+                <h3>Users List (Searchable & Editable)</h3>
+                <input type="text" placeholder="Filter by Name/Department/Role/Location/Type..." style="margin-bottom: 10px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Department/Category</th>
+                            <th>Role</th>
+                            <th>Location</th>
+                            <th>Employee Code / Smart Partner</th>
+                            <th>Type</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Mix of Internal/External, Locations: Mumbai (Main Hospital), Delhi (Satellite Centre), Bangalore (City Mall Clinic), Chennai, Kolkata -->
+                        <tr><td>001</td><td>Admin John</td><td>System Admin (Non-Clinical)</td><td>Super Admin</td><td>Main Hospital, Mumbai</td><td>EMP001</td><td>Internal</td><td>Edit | Delete</td></tr>
+                        <tr><td>002</td><td>Billing Staff Alice</td><td>Billing (Non-Clinical)</td><td>Billing Manager</td><td>Satellite Centre, Delhi</td><td>EMP002</td><td>Internal</td><td>Edit | Delete</td></tr>
+                        <tr><td>003</td><td>Inventory Manager Bob</td><td>Medical Store/Inventory (Non-Clinical)</td><td>Inventory Admin</td><td>City Mall Clinic, Bangalore</td><td>EMP003</td><td>Internal</td><td>Edit | Delete</td></tr>
+                        <tr><td>004</td><td>Fleet Coordinator Carol</td><td>Fleet/Logistics (Non-Clinical)</td><td>Fleet Manager</td><td>Main Hospital, Mumbai</td><td>EMP004</td><td>Internal</td><td>Edit | Delete</td></tr>
+                        <tr><td>005</td><td>Customer Service Dave</td><td>Customer Service (Non-Clinical)</td><td>Support Staff</td><td>Satellite Centre, Chennai</td><td>EMP005</td><td>Internal</td><td>Edit | Delete</td></tr>
+                        <tr><td>006</td><td>Physician Eve</td><td>Medical (Clinical)</td><td>Case Manager</td><td>City Mall Clinic, Kolkata</td><td>EMP006</td><td>Internal</td><td>Edit | Delete</td></tr>
+                        <tr><td>007</td><td>Nurse Frank</td><td>Nursing (Clinical)</td><td>Nurse</td><td>Main Hospital, Mumbai</td><td>EMP007</td><td>Internal</td><td>Edit | Delete</td></tr>
+                        <tr><td>008</td><td>Physiotherapist Grace</td><td>Physiotherapy/Occupational Therapy (Clinical)</td><td>Therapist</td><td>Satellite Centre, Delhi</td><td>EMP008</td><td>Internal</td><td>Edit | Delete</td></tr>
+                        <tr><td>009</td><td>Speech Therapist Hank</td><td>Speech Therapy (Clinical)</td><td>Therapist</td><td>City Mall Clinic, Bangalore</td><td>EMP009</td><td>Internal</td><td>Edit | Delete</td></tr>
+                        <tr><td>010</td><td>Psychologist Ida</td><td>Clinical Psychology (Clinical)</td><td>Psychologist</td><td>Main Hospital, Mumbai</td><td>EMP010</td><td>Internal</td><td>Edit | Delete</td></tr>
+                        <tr><td>011</td><td>Dietitian Jack</td><td>Dietetic (Clinical)</td><td>Dietitian</td><td>Satellite Centre, Chennai</td><td>EMP011</td><td>Internal</td><td>Edit | Delete</td></tr>
+                        <tr><td>012</td><td>Audiologist Kim</td><td>Audiology (Diagnostic/Clinical)</td><td>Audiologist</td><td>City Mall Clinic, Kolkata</td><td>EMP012</td><td>Internal</td><td>Edit | Delete</td></tr>
+                        <tr><td>013</td><td>Optometrist Leo</td><td>Optometry & Vision Rehab (Diagnostic/Clinical)</td><td>Optometrist</td><td>Main Hospital, Mumbai</td><td>EMP013</td><td>Internal</td><td>Edit | Delete</td></tr>
+                        <tr><td>014</td><td>Prosthetist Mia</td><td>Prosthetic & Orthotic (Clinical)</td><td>Prosthetist</td><td>Satellite Centre, Delhi</td><td>EMP014</td><td>Internal</td><td>Edit | Delete</td></tr>
+                        <tr><td>015</td><td>Lab Tech Nora</td><td>Lab/Diagnostic Investigations (Diagnostic)</td><td>Lab Technician</td><td>City Mall Clinic, Bangalore</td><td>EMP015</td><td>Internal</td><td>Edit | Delete</td></tr>
+                        <tr><td>016</td><td>Radiologist Oscar</td><td>Radio-Imaging (Diagnostic)</td><td>Radiologist</td><td>Main Hospital, Mumbai</td><td>EMP016</td><td>Internal</td><td>Edit | Delete</td></tr>
+                        <tr><td>017</td><td>Urgent Care Pat</td><td>Urgent Care (Clinical/Diagnostic)</td><td>Urgent Care Staff</td><td>Satellite Centre, Chennai</td><td>Smart Partner</td><td>External</td><td>Edit | Delete</td></tr>
+                        <tr><td>018</td><td>Disability Manager Quinn</td><td>Disability Management (Clinical)</td><td>Case Manager</td><td>City Mall Clinic, Kolkata</td><td>EMP018</td><td>Internal</td><td>Edit | Delete</td></tr>
+                        <tr><td>019</td><td>Vocational Specialist Riley</td><td>Vocational Rehabilitation (Clinical)</td><td>Vocational Therapist</td><td>Satellite Centre, Delhi</td><td>Smart Partner</td><td>External</td><td>Edit | Delete</td></tr>
+                        <tr><td>020</td><td>Pharmacist Sam</td><td>Dispensary (Non-Clinical)</td><td>Pharmacist</td><td>Main Hospital, Mumbai</td><td>Smart Partner</td><td>External</td><td>Edit | Delete</td></tr>
+                    </tbody>
+                </table>
+                <h3>Add/Edit User Form</h3>
+                <form>
+                    <label>Full Name:</label><input type="text" placeholder="e.g., Dr. Jane Doe">
+                    <label>Email/Username:</label><input type="email" placeholder="e.g., jane.doe@rms.com">
+                    <label>Department/Category:</label>
+                    <select>
+                        <optgroup label="Non-Clinical/Administrative">
+                            <option>System Admin</option>
+                            <option>Billing</option>
+                            <option>Medical Store/Inventory</option>
+                            <option>Fleet/Logistics</option>
+                            <option>Customer Service</option>
+                            <option>Dispensary</option>
+                            <option>Food Ordering</option>
+                            <option>SOP/Guidelines</option>
+                            <option>User Help/Support</option>
+                        </optgroup>
+                        <optgroup label="Clinical">
+                            <option>Medical</option>
+                            <option>Nursing</option>
+                            <option>Clinic/Daycare/Neurophysiology</option>
+                            <option>Physiotherapy/Occupational Therapy</option>
+                            <option>Speech Therapy</option>
+                            <option>Clinical Psychology</option>
+                            <option>Dietetic</option>
+                            <option>Prosthetic & Orthotic</option>
+                            <option>Smart Rehabilitation/Therapy Planning</option>
+                            <option>Disability Management</option>
+                            <option>Vocational Rehabilitation</option>
+                            <option>Urgent Care</option>
+                        </optgroup>
+                        <optgroup label="Diagnostic/Clinical">
+                            <option>Lab/Diagnostic Investigations</option>
+                            <option>Radio-Imaging</option>
+                            <option>Audiology</option>
+                            <option>Optometry & Vision Rehab</option>
+                        </optgroup>
+                    </select>
+                    <label>Assign Role:</label>
+                    <select>
+                        <option>Super Admin (Full Access)</option>
+                        <option>Billing Manager (Billing, Auto-Charging)</option>
+                        <option>Inventory Admin (Stock Mgmt, Procurement)</option>
+                        <option>Fleet Manager (Booking, Scheduling)</option>
+                        <option>Support Staff (Ticketing, Feedback)</option>
+                        <option>Case Manager (EMR, RAP Initiation)</option>
+                        <option>Nurse (Vitals, MAR, Notes)</option>
+                        <option>Therapist (Sessions, Outcomes, AI Tools)</option>
+                        <option>Psychologist (Assessments, Planning)</option>
+                        <option>Dietitian (Meal Plans, Orders)</option>
+                        <option>Audiologist (Tests, Device Fitting)</option>
+                        <option>Optometrist (Assessments, Rehab)</option>
+                        <option>Prosthetist (Fitting, Tracking)</option>
+                        <option>Lab Technician (Results, Integration)</option>
+                        <option>Radiologist (Reporting, Annotations)</option>
+                        <option>Pharmacist (Dispensing, Prescriptions)</option>
+                        <option>Viewer (Read-Only Access)</option>
+                    </select>
+                    <label>Location:</label>
+                    <select>
+                        <option>Main Hospital, Mumbai</option>
+                        <option>Satellite Centre, Delhi</option>
+                        <option>City Mall Clinic, Bangalore</option>
+                        <option>Satellite Centre, Chennai</option>
+                        <option>City Mall Clinic, Kolkata</option>
+                    </select>
+                    <label>Type:</label>
+                    <select id="userType" onchange="toggleEmployeeCode()">
+                        <option>Internal</option>
+                        <option>External</option>
+                    </select>
+                    <div id="employeeCodeField">
+                        <label>Employee Code:</label><input type="text" placeholder="e.g., EMP001">
+                    </div>
+                    <div id="smartPartnerField" style="display: none;">
+                        <label>Smart Partner ID:</label><input type="text" placeholder="e.g., SP001">
+                    </div>
+                    <button type="submit">Save User</button>
+                </form>
+            </div>
+            
+            <div id="roles" class="tab-content">
+                <h3>Roles List & Permissions Setup</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Role Name</th>
+                            <th>Description</th>
+                            <th>Assigned Users</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Super Admin</td><td>Full system access, including SSO, masters, integrations</td><td>2</td><td>Edit Permissions | Delete</td></tr>
+                        <tr><td>Billing Manager</td><td>Handle invoices, packages, auto-charging from TPS events</td><td>5</td><td>Edit Permissions | Delete</td></tr>
+                        <tr><td>Inventory Admin</td><td>Manage stock, procurement, transfers (links to TPS orders)</td><td>3</td><td>Edit Permissions | Delete</td></tr>
+                        <tr><td>Fleet Manager</td><td>Vehicle booking, GPS sync for home visits (TPS integration)</td><td>4</td><td>Edit Permissions | Delete</td></tr>
+                        <tr><td>Case Manager</td><td>Clinical notes, RAP initiation, AI interpretations (TPS)</td><td>10</td><td>Edit Permissions | Delete</td></tr>
+                        <tr><td>Nurse</td><td>Vitals capture, MAR, wound notes, AI risk scoring (TPS)</td><td>15</td><td>Edit Permissions | Delete</td></tr>
+                        <tr><td>Therapist</td><td>Therapy planning, sessions, outcomes, device integrations (TPS)</td><td>20</td><td>Edit Permissions | Delete</td></tr>
+                        <!-- More roles based on documents -->
+                    </tbody>
+                </table>
+                <h3>Create/Edit Role Form</h3>
+                <form>
+                    <label>Role Name:</label><input type="text" placeholder="e.g., Therapist">
+                    <label>Description:</label><input type="text" placeholder="e.g., Access to therapy modules in TPS">
+                    <label>Permissions (RBAC - Select by Module/Task):</label>
+                    <div class="permissions-grid">
+                        <!-- Administrative Modules -->
+                        <div class="permission-category">
+                            <h4>Administrative (RMS-Owned)</h4>
+                            <label><input type="checkbox"> User Creation/Editing</label>
+                            <label><input type="checkbox"> Role Assignment</label>
+                            <label><input type="checkbox"> Billing Events/Invoices</label>
+                            <label><input type="checkbox"> Inventory Management/Procurement</label>
+                            <label><input type="checkbox"> Fleet Booking/Scheduling</label>
+                            <label><input type="checkbox"> Food Ordering/Menu Mgmt</label>
+                            <label><input type="checkbox"> SOP Publishing/Versioning</label>
+                            <label><input type="checkbox"> Support Ticketing</label>
+                            <label><input type="checkbox"> Analytics Dashboards (Revenue, Utilization)</label>
+                        </div>
+                        <!-- Clinical Modules (TPS-Integrated) -->
+                        <div class="permission-category">
+                            <h4>Clinical Generic Features (Common to All Clinical Depts)</h4>
+                            <label><input type="checkbox"> Appointment Scheduling (View/Edit)</label>
+                            <label><input type="checkbox"> Clinical Entry/Notes (EMR)</label>
+                            <label><input type="checkbox"> Allergy/Vitals Alerts</label>
+                            <label><input type="checkbox"> Lab/Radiology Integration (View/Interpret)</label>
+                            <label><input type="checkbox"> Medication Prescribing/MAR</label>
+                            <label><input type="checkbox"> ICD/ICF/ICHI Coding</label>
+                            <label><input type="checkbox"> Outcome Measures/Tracking</label>
+                            <label><input type="checkbox"> Procedure Templates/Consents</label>
+                            <label><input type="checkbox"> Rehab Action Plan (RAP)</label>
+                            <label><input type="checkbox"> Automated Referrals</label>
+                            <label><input type="checkbox"> Family Conferences/Documentation</label>
+                            <label><input type="checkbox"> Home/Community Visits</label>
+                            <label><input type="checkbox"> Teleconsultation</label>
+                            <label><input type="checkbox"> KPI Tracking (Individual)</label>
+                            <label><input type="checkbox"> AI Features (Interpretations, Predictions)</label>
+                        </div>
+                        <!-- Department-Specific Tasks -->
+                        <div class="permission-category">
+                            <h4>Department-Specific (Select for Role)</h4>
+                            <label><input type="checkbox"> Medical: Consults, Prescribing</label>
+                            <label><input type="checkbox"> Nursing: Shift Notes, Wound Uploads</label>
+                            <label><input type="checkbox"> Lab: Result Verification, AI Abnormality Detection</label>
+                            <label><input type="checkbox"> Radio-Imaging: Annotations, Second Opinions</label>
+                            <label><input type="checkbox"> Dispensary: Medication Dispensing, SPUB</label>
+                            <label><input type="checkbox"> Prosthetics: Fitting Workflows, Outcome Capture</label>
+                            <label><input type="checkbox"> Audiology: Audiometry, Hearing-Aid Programming</label>
+                            <label><input type="checkbox"> Optometry: Vision Assessments, Device Prescription</label>
+                            <label><input type="checkbox"> Dietetic: Meal Plans, Lab Sync</label>
+                            <label><input type="checkbox"> Psychology: Therapy Planning, Assessments</label>
+                            <label><input type="checkbox"> Speech: Communication Planning</label>
+                            <label><input type="checkbox"> Physiotherapy: Session Notes, Goal-Based Planning</label>
+                            <label><input type="checkbox"> Disability: Case Mgmt, Follow-Ups</label>
+                            <label><input type="checkbox"> Vocational: Skills Assessment, Placement</label>
+                            <label><input type="checkbox"> Urgent Care: Triage, Escalation</label>
+                            <label><input type="checkbox"> Clinic/Daycare: Procedure Templates</label>
+                        </div>
+                    </div>
+                    <button type="submit">Save Role</button>
+                </form>
+            </div>
+            
+            <div id="departments" class="tab-content">
+                <h3>Departments & Categories Setup</h3>
+                <p>Logical categories derived from documents: Non-Clinical (RMS-focused), Clinical (TPS-focused), Diagnostic (Integrated).</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Department/Module</th>
+                            <th>Category</th>
+                            <th>Key Tasks/Actions (For Role Linking)</th>
+                            <th>Ownership</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Non-Clinical -->
+                        <tr><td>Billing</td><td>Non-Clinical</td><td>Invoices, Auto-Charging, Reports</td><td>RMS</td></tr>
+                        <tr><td>Medical Store</td><td>Non-Clinical</td><td>Inventory, Procurement, Stock Transfers</td><td>RMS</td></tr>
+                        <tr><td>Fleet</td><td>Non-Clinical</td><td>Booking, GPS Sync, Home Visits Coord</td><td>RMS</td></tr>
+                        <tr><td>Dispensary</td><td>Non-Clinical</td><td>Dispensing, Prescriptions Fulfillment</td><td>RMS</td></tr>
+                        <tr><td>Customer Service</td><td>Non-Clinical</td><td>Feedback, Ticketing</td><td>RMS</td></tr>
+                        <tr><td>Food Ordering</td><td>Non-Clinical</td><td>Menu Mgmt, Diet Sync</td><td>RMS</td></tr>
+                        <tr><td>SOP/Guidelines</td><td>Non-Clinical</td><td>Repository, Versioning</td><td>RMS</td></tr>
+                        <tr><td>User Help/Support</td><td>Non-Clinical</td><td>Training, Incidents</td><td>RMS</td></tr>
+                        <!-- Clinical -->
+                        <tr><td>Medical</td><td>Clinical</td><td>Consults, Notes, Prescribing, AI Flags</td><td>TPS</td></tr>
+                        <tr><td>Nursing</td><td>Clinical</td><td>Notes, Vitals, MAR, AI Risk Scoring</td><td>TPS</td></tr>
+                        <tr><td>Physiotherapy/Occupational Therapy</td><td>Clinical</td><td>Sessions, Goals, Device Integrations</td><td>TPS</td></tr>
+                        <tr><td>Speech Therapy</td><td>Clinical</td><td>Planning, Outcomes</td><td>TPS</td></tr>
+                        <tr><td>Clinical Psychology</td><td>Clinical</td><td>Assessments, Sessions</td><td>TPS</td></tr>
+                        <tr><td>Dietetic</td><td>Clinical</td><td>Plans, Orders, AI Suggestions</td><td>TPS</td></tr>
+                        <tr><td>Prosthetic & Orthotic</td><td>Clinical</td><td>Fitting, Measurements, AI Recommendations</td><td>TPS</td></tr>
+                        <tr><td>Smart Rehabilitation</td><td>Clinical</td><td>Therapy Engine, AI Analytics</td><td>TPS</td></tr>
+                        <tr><td>Disability Management</td><td>Clinical</td><td>Case Mgmt, RAP</td><td>TPS</td></tr>
+                        <tr><td>Vocational Rehabilitation</td><td>Clinical</td><td>Skills Assessment, Placement</td><td>TPS</td></tr>
+                        <tr><td>Urgent Care</td><td>Clinical</td><td>Triage, Orders, AI Risk</td><td>TPS</td></tr>
+                        <tr><td>Clinic/Daycare/Neurophysiology</td><td>Clinical</td><td>Procedures, Results Viewer</td><td>TPS</td></tr>
+                        <!-- Diagnostic -->
+                        <tr><td>Lab/Diagnostic Investigations</td><td>Diagnostic</td><td>Results Capture, AI Detection</td><td>TPS</td></tr>
+                        <tr><td>Radio-Imaging</td><td>Diagnostic</td><td>Reporting, Annotations, AI Tools</td><td>TPS</td></tr>
+                        <tr><td>Audiology</td><td>Diagnostic</td><td>Tests, Fitting, AI Patterns</td><td>TPS</td></tr>
+                        <tr><td>Optometry & Vision Rehab</td><td>Diagnostic</td><td>Assessments, Image Analysis</td><td>TPS</td></tr>
+                    </tbody>
+                </table>
+                <h3>Add/Edit Department Form</h3>
+                <form>
+                    <label>Department Name:</label><input type="text" placeholder="e.g., New Department">
+                    <label>Category:</label><select><option>Non-Clinical</option><option>Clinical</option><option>Diagnostic</option></select>
+                    <label>Key Tasks (Comma-Separated):</label><input type="text" placeholder="e.g., Sessions, Outcomes">
+                    <label>Ownership:</label><select><option>RMS</option><option>TPS</option><option>Integrated</option></select>
+                    <button type="submit">Save Department</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        © 2025 RMS by [Your Org] | Version 2.0 | Data Retention: Compliant (7-14 years) | Contact Support | Privacy Policy (PDPA Compliant)
+    </footer>
+
+    <script>
+        function openTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.querySelectorAll('.tab-buttons button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function toggleEmployeeCode() {
+            const userType = document.getElementById('userType').value;
+            document.getElementById('employeeCodeField').style.display = userType === 'Internal' ? 'block' : 'none';
+            document.getElementById('smartPartnerField').style.display = userType === 'External' ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>

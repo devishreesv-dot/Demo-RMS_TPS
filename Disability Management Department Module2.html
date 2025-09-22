@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RMS - Disability Management Department Module</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; display: flex; }
+        header { background-color: #1976d2; color: white; padding: 10px; position: fixed; width: 100%; z-index: 1000; display: flex; align-items: center; }
+        header h1 { margin: 0; flex-grow: 1; }
+        .notifications { margin: 0 10px; }
+        .drawer { width: 240px; background-color: #f4f4f4; height: 100vh; position: fixed; overflow-y: auto; padding-top: 60px; }
+        .drawer ul { list-style: none; padding: 0; }
+        .drawer li { padding: 10px; cursor: pointer; }
+        .drawer li.selected { background-color: #ddd; }
+        .main { margin-left: 240px; padding: 80px 20px 60px; width: calc(100% - 240px); }
+        .tabs { display: flex; border-bottom: 1px solid #ccc; }
+        .tab { padding: 10px 20px; cursor: pointer; }
+        .tab.active { border-bottom: 2px solid #1976d2; font-weight: bold; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        form { margin: 20px 0; }
+        input, select, textarea { width: 100%; margin: 10px 0; padding: 8px; }
+        button { background-color: #1976d2; color: white; border: none; padding: 8px 16px; margin: 5px; cursor: pointer; }
+        .alert { background-color: #e3f2fd; padding: 10px; margin: 10px 0; }
+        footer { background-color: #f4f4f4; text-align: center; padding: 10px; position: fixed; bottom: 0; width: 100%; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>RMS</h1>
+        <span>User: Case Manager Eve (Disability Mgmt)</span>
+        <span class="notifications">Notifications 🔔 (3)</span>
+        <button>Logout</button>
+    </header>
+
+    <!-- Side Menu (Drawer) -->
+    <div class="drawer">
+        <ul>
+            <li>📊 Dashboard (Home)</li>
+            <li>👥 User & Role Management</li>
+            <li>💰 Billing & Accounts</li>
+            <li>🏥 Inventory & Medical Store</li>
+            <li>🚗 Fleet & Logistics</li>
+            <li>🍽 Food Ordering Module</li>
+            <li>📄 SOP & Guidelines</li>
+            <li>❓ User Help/Support</li>
+            <!-- Clinical Links -->
+            <li>🏨 Medical Department</li>
+            <li>🩹 Nursing Department</li>
+            <li>🦿 Prosthetics & Orthotics</li>
+            <li>👂 Audiology</li>
+            <li>👁 Optometry & Vision Rehab</li>
+            <li>🥗 Dietetics</li>
+            <li>🧠 Clinical Psychology</li>
+            <li>🗣 Speech Therapy</li>
+            <li>💪 Physiotherapy/Occupational Therapy</li>
+            <li>🤖 Smart Rehabilitation</li>
+            <li class="selected">♿ Disability Management</li>
+            <li>🛠 Vocational Rehabilitation</li>
+            <li>🚑 Urgent Care</li>
+            <li>🧪 Lab/Diagnostics</li>
+            <li>📷 Radio-Imaging</li>
+            <li>🏪 Dispensary</li>
+            <li>🏥 Clinic/Daycare/Neurophysiology</li>
+            <li>👥 Customer Service</li>
+            <!-- System Settings -->
+            <li>⚙️ System Admin</li>
+            <li>📈 Analytics/BI Dashboards</li>
+            <li>🔄 Integrations (APIs, HL7-FHIR)</li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" onclick="openTab(0)">Dashboard</div>
+            <div class="tab" onclick="openTab(1)">Patients & Admissions</div>
+            <div class="tab" onclick="openTab(2)">Appointments</div>
+            <div class="tab" onclick="openTab(3)">Referrals & Transfers</div>
+            <div class="tab" onclick="openTab(4)">Case Documentation</div>
+            <div class="tab" onclick="openTab(5)">Post-Discharge Monitoring</div>
+            <div class="tab" onclick="openTab(6)">Reports & Analytics</div>
+        </div>
+
+        <!-- Tab Contents -->
+        <div class="tab-content active">
+            <h2>Dashboard Overview</h2>
+            <div class="alert">Active Cases: 45 | Pending: 8 | GL Expirations: 3</div>
+            <table>
+                <thead><tr><th>Admission ID</th><th>Patient Name</th><th>Date/Time</th><th>Location</th><th>Status</th><th>Reason</th></tr></thead>
+                <tbody>
+                    <tr><td>ADM-001</td><td>John Doe</td><td>2025-09-15 10:00</td><td>Main Hospital, Mumbai</td><td>Active</td><td>Initial Rehab</td></tr>
+                </tbody>
+            </table>
+            <button>Refresh</button>
+            <button>Export (PDF/Excel)</button>
+        </div>
+
+        <div class="tab-content">
+            <h2>Patients List</h2>
+            <table>
+                <thead><tr><th>ID</th><th>Name</th><th>Status</th><th>GL Validity</th><th>Location</th><th>Admission Date</th><th>Actions</th></tr></thead>
+                <tbody>
+                    <tr><td>12345</td><td>John Doe</td><td>Active</td><td>2025-09-01 to 2025-10-01 (Valid)</td><td>Main Hospital, Mumbai</td><td>2025-09-15</td><td><button>Edit</button></td></tr>
+                    <tr><td>67890</td><td>Jane Smith</td><td>Pending Admission</td><td>Expires in 2 days [Alert]</td><td>Satellite Centre, Delhi</td><td>N/A</td><td><button>Edit</button></td></tr>
+                    <tr><td>11223</td><td>Alice Johnson</td><td>Discharged</td><td>Expired 2025-09-10</td><td>City Mall Clinic, Bangalore</td><td>2025-08-20</td><td><button>Edit</button></td></tr>
+                </tbody>
+            </table>
+            <form>
+                <h3>Add/Edit Patient</h3>
+                <input type="text" placeholder="Name">
+                <!-- Add more fields -->
+                <button>Save</button>
+            </form>
+            <button>Add New</button>
+            <button>Search</button>
+            <button>Export</button>
+        </div>
+
+        <div class="tab-content">
+            <h2>Appointments List</h2>
+            <table>
+                <thead><tr><th>ID</th><th>Patient</th><th>Discipline</th><th>Date/Time</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                    <tr><td>APT-001</td><td>John Doe</td><td>Physiotherapy</td><td>2025-09-22 10:00</td><td>Confirmed</td><td><button>Edit</button></td></tr>
+                    <tr><td>APT-002</td><td>Jane Smith</td><td>Speech Therapy</td><td>2025-09-23 14:00</td><td>Pending</td><td><button>Edit</button></td></tr>
+                    <tr><td>APT-003</td><td>Alice Johnson</td><td>Vocational Rehab</td><td>2025-09-25 09:00</td><td>Canceled</td><td><button>Edit</button></td></tr>
+                </tbody>
+            </table>
+            <form>
+                <select><option>Patient: John Doe</option></select>
+                <!-- Add fields -->
+                <button>Save</button>
+            </form>
+            <button>Create New</button>
+            <button>Search</button>
+            <button>Export</button>
+        </div>
+
+        <div class="tab-content">
+            <h2>Referrals List</h2>
+            <table>
+                <thead><tr><th>ID</th><th>Patient</th><th>To Center</th><th>GL Issued/Expiry</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                    <tr><td>REF-001</td><td>John Doe</td><td>Smart Partner Delhi</td><td>2025-09-15 / 2025-10-15</td><td>Active</td><td><button>Edit</button></td></tr>
+                    <tr><td>REF-002</td><td>Jane Smith</td><td>Govt Hospital Mumbai</td><td>Emergency - 2025-09-20 / 2025-09-27</td><td>Pending</td><td><button>Edit</button></td></tr>
+                </tbody>
+            </table>
+            <form>
+                <!-- Form fields -->
+                <button>Issue GL</button>
+            </form>
+            <button>New Referral</button>
+            <button>New Emergency</button>
+            <button>Export</button>
+        </div>
+
+        <div class="tab-content">
+            <h2>Case Documentation</h2>
+            <select><option>Select Patient: John Doe</option></select>
+            <textarea placeholder="Initial Assessment"></textarea>
+            <textarea placeholder="Case Notes"></textarea>
+            <h3>Clinical Notes (from TPS)</h3>
+            <ul><li>Physio: Improved ROM by 20%</li></ul>
+            <button>Add Note</button>
+            <button>View TPS Notes</button>
+            <button>Save</button>
+        </div>
+
+        <div class="tab-content">
+            <h2>Post-Discharge Cases</h2>
+            <table>
+                <thead><tr><th>ID</th><th>Name</th><th>Discharge Date</th><th>Next Follow-Up</th><th>RTW Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                    <tr><td>11223</td><td>Alice Johnson</td><td>2025-09-10</td><td>2025-10-10 (1 Month)</td><td>Returned to Work</td><td><button>Log</button></td></tr>
+                </tbody>
+            </table>
+            <form>
+                <select><option>Interval: 1 Week</option></select>
+                <!-- Fields -->
+                <button>Save Follow-Up</button>
+            </form>
+            <button>Schedule</button>
+            <button>Reopen Case</button>
+            <button>Export RTW</button>
+        </div>
+
+        <div class="tab-content">
+            <h2>Reports & Analytics</h2>
+            <ul>
+                <li>Patient Statuses</li>
+                <li>GL Issuances</li>
+            </ul>
+            <button>Generate</button>
+            <button>Export</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 RMS | Version 2.0 | Contact Support | Privacy Policy
+    </footer>
+
+    <script>
+        function openTab(index) {
+            var tabs = document.getElementsByClassName('tab');
+            var contents = document.getElementsByClassName('tab-content');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+                contents[i].classList.remove('active');
+            }
+            tabs[index].classList.add('active');
+            contents[index].classList.add('active');
+        }
+    </script>
+</body>
+</html>

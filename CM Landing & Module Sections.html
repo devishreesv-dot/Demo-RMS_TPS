@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RMS — CM Landing & Module Sections (Demo)</title>
+  <style>
+    :root{--blue:#0b78d1;--muted:#f4f6f8;--panel:#fff;--accent:#ff6b6b}
+    body{font-family:Arial, Helvetica, sans-serif;margin:0;background:var(--muted);color:#222}
+    header{height:64px;background:linear-gradient(90deg,var(--blue),#1673c7);color:#fff;display:flex;align-items:center;padding:10px 18px;gap:12px;position:fixed;left:0;right:0;top:0;z-index:100}
+    .logo{font-weight:700}
+    .dept-select{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.12);padding:6px 8px;border-radius:6px;color:#fff}
+    .global-actions{margin-left:auto;display:flex;gap:8px}
+    .btn{background:#fff;color:var(--blue);padding:8px 12px;border-radius:6px;border:0;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.18)}
+    aside{position:fixed;top:64px;left:0;width:220px;height:calc(100vh - 64px);background:#fff;padding:14px;border-right:1px solid #e6e9ee;overflow:auto}
+    main{margin-left:220px;padding:90px 20px 40px}
+    .panel{background:var(--panel);padding:14px;border-radius:8px;border:1px solid #eef2f7;margin-bottom:12px}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:8px;border-bottom:1px solid #f1f5f9;text-align:left;font-size:13px}
+    th{background:#fbfdff}
+    input,select,textarea{padding:8px;border-radius:6px;border:1px solid #dbe6f3;width:100%;box-sizing:border-box}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+    .small{font-size:12px;color:#666}
+    .kpi{font-size:22px;font-weight:700}
+    .badge{padding:4px 8px;border-radius:999px;background:#eef6ff;color:var(--blue);font-weight:700}
+    @media (max-width:800px){aside{display:none}main{margin-left:0;padding-top:120px}}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">RMS</div>
+  <select class="dept-select" id="deptSelect" onchange="deptChanged()">
+    <option>Disability Management Department</option>
+    <option>Physiotherapy</option>
+    <option>Vocational Rehab</option>
+  </select>
+  <div class="global-actions">
+    <button class="btn" onclick="openModal('addCase')">+ Add Case</button>
+    <button class="btn" onclick="openModal('newAppt')">+ New Appointment</button>
+    <button class="btn ghost" onclick="openModal('issueGL')">Issue GL</button>
+    <button class="btn" style="background:var(--accent);color:#fff" onclick="openModal('emergency')">Emergency Transfer</button>
+  </div>
+</header>
+
+<aside>
+  <h4>Menu</h4>
+  <ul style="padding-left:0;list-style:none">
+    <li><a href="#" onclick="showSection('cm')">CM Landing</a></li>
+    <li><a href="#" onclick="showSection('appointments')">Appointments</a></li>
+    <li><a href="#" onclick="showSection('referrals')">Referrals</a></li>
+    <li><a href="#" onclick="showSection('emergency')">Emergency</a></li>
+    <li><a href="#" onclick="showSection('post')">Post-Discharge</a></li>
+    <li><a href="#" onclick="showSection('reports')">Reports</a></li>
+    <li><a href="#" onclick="showSection('settings')">Settings</a></li>
+  </ul>
+  <hr>
+  <div class="small">Quick links</div>
+  <ul style="padding-left:0;list-style:none">
+    <li><a href="#" onclick="showSection('appointments')">New Appt</a></li>
+    <li><a href="#" onclick="showSection('referrals')">New Referral</a></li>
+  </ul>
+</aside>
+
+<main>
+  <!-- CM Landing -->
+  <div id="cm" class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Case Manager — Landing</h2>
+      <div>
+        <button class="btn" onclick="openModal('addNote')">+ Add Case Note</button>
+        <button class="btn" onclick="openModal('issueGL')">Issue GL</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;margin-top:12px">
+      <div style="flex:1">
+        <div class="panel">
+          <label>Search patient</label>
+          <input id="patientSearch" placeholder="Name, ID..." oninput="filterPatients()">
+          <table style="margin-top:8px">
+            <thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Last Visit</th></tr></thead>
+            <tbody id="patientTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="flex:2">
+        <div class="panel" id="patientProfile">
+          <h3 id="pName">Select a patient</h3>
+          <div id="pSummary" style="display:none">
+            <p><strong>Case ID:</strong> <span id="pCase"></span> &nbsp; <span id="pBadge" class="badge"></span></p>
+            <p><strong>GL:</strong> <span id="pGL"></span></p>
+            <p><strong>Diagnosis:</strong> <span id="pDiag"></span></p>
+            <hr>
+            <h4>Initial Assessment</h4>
+            <p id="pAssess" class="small"></p>
+            <h4>Case Notes</h4>
+            <div id="caseNotes" style="max-height:160px;overflow:auto"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Appointments -->
+  <div id="appointments" class="panel" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Appointment Management</h2>
+      <div class="small">Notifications: Email / SMS / In-System</div>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+      <input id="apptFilter" placeholder="Filter appts..." oninput="renderAppts()" style="width:320px">
+      <select id="notifMethod" style="width:160px">
+        <option value="email">Email</option><option value="sms">SMS</option><option value="inapp">In-System</option>
+      </select>
+      <button class="btn" onclick="openModal('newAppt')">+ New Appointment</button>
+    </div>
+
+    <table style="margin-top:12px">
+      <thead><tr><th>ID</th><th>Patient</th><th>Discipline</th><th>Provider</th><th>Date/Time</th><th>Status</th><th>Notifs</th><th>Actions</th></tr></thead>
+      <tbody id="apptTable"></tbody>
+    </table>
+  </div>
+
+  <!-- Referrals -->
+  <div id="referrals" class="panel" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Referrals</h2>
+      <div>
+        <button class="btn" onclick="openModal('referral')">+ New Referral</button>
+        <button class="btn ghost" onclick="exportReferrals()">Export CSV</button>
+      </div>
+    </div>
+
+    <p class="small">Track GL issuance, expiry, status (Pending / Active / Completed / Expired)</p>
+
+    <table style="margin-top:10px">
+      <thead><tr><th>Ref ID</th><th>Patient</th><th>Receiving Centre</th><th>GL Issued</th><th>GL Expiry</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="refTable"></tbody>
+    </table>
+  </div>
+
+  <!-- Emergency -->
+  <div id="emergency" class="panel" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Emergency Transfers</h2>
+      <div class="small">Urgent GL issuance — bypass approvals if configured</div>
+    </div>
+
+    <div style="margin-top:8px">
+      <button class="btn" onclick="openModal('emergency')">+ Create Emergency Transfer</button>
+    </div>
+
+    <table style="margin-top:12px">
+      <thead><tr><th>ID</th><th>Patient</th><th>Receiving Hospital</th><th>GL ID</th><th>Created</th><th>Actions</th></tr></thead>
+      <tbody id="emergencyTable"></tbody>
+    </table>
+  </div>
+
+  <!-- Post-Discharge -->
+  <div id="post" class="panel" style="display:none">
+    <h2>Post-Discharge Monitoring</h2>
+    <p class="small">Follow-up schedule (1wk,2wk,1m,3m,6m...) with forms, status tracking & reopen case</p>
+
+    <div style="display:flex;gap:12px;margin-top:10px">
+      <div style="flex:1" class="panel">
+        <h4>Timeline</h4>
+        <ul id="postTimeline" style="list-style:none;padding-left:0"></ul>
+      </div>
+
+      <div style="flex:1" class="panel">
+        <h4>Monitoring Form</h4>
+        <label>Recovery progress</label>
+        <select id="monitor_progress"><option>Good</option><option>Improving</option><option>Regressing</option></select>
+        <label style="margin-top:6px">RTW status</label>
+        <select id="monitor_rtw"><option>Not Returned</option><option>Partial</option><option>Full Return</option></select>
+        <label style="margin-top:6px">Notes</label>
+        <textarea id="monitor_notes" rows="6"></textarea>
+        <div style="text-align:right;margin-top:6px"><button class="btn" onclick="saveMonitoring()">Save</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reports -->
+  <div id="reports" class="panel" style="display:none">
+    <h2>Reports & Analytics</h2>
+    <div style="display:flex;gap:12px;margin-top:10px">
+      <div style="flex:1" class="panel">
+        <h4>Referral Report</h4>
+        <p class="small">Export referrals including GL dates and status</p>
+        <button class="btn" onclick="exportReferrals()">Export Referrals CSV</button>
+      </div>
+      <div style="flex:1" class="panel">
+        <h4>GL Expiry Report</h4>
+        <p class="small">Show GLs expiring soon or expired</p>
+        <button class="btn" onclick="exportGLs()">Export GLs CSV</button>
+      </div>
+      <div style="flex:1" class="panel">
+        <h4>Admission History</h4>
+        <p class="small">Export admission history per patient</p>
+        <button class="btn" onclick="exportAdmissions()">Export Admissions CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div id="settings" class="panel" style="display:none">
+    <h2>Module Settings</h2>
+    <div style="margin-top:8px">
+      <label>GL expiry notification lead time (days)</label>
+      <input id="notifLead" type="number" value="7" min="1" style="width:120px">
+      <div style="margin-top:8px">
+        <label class="small">Default notification methods</label><br>
+        <label><input type="checkbox" id="def_email" checked> Email</label>&nbsp;
+        <label><input type="checkbox" id="def_sms"> SMS</label>&nbsp;
+        <label><input type="checkbox" id="def_inapp" checked> In-System</label>
+      </div>
+      <div style="margin-top:8px"><button class="btn" onclick="saveSettings()">Save Settings</button></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Simple modal shell -->
+<div id="modal" style="display:none;position:fixed;inset:0;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);z-index:9999">
+  <div style="background:#fff;padding:14px;border-radius:8px;min-width:320px;max-width:90%">
+    <div id="modalContent"></div>
+    <div style="text-align:right;margin-top:10px"><button class="btn ghost" onclick="closeModal()">Close</button></div>
+  </div>
+</div>
+
+<script>
+/* ---------- Sample data (demo) ---------- */
+const patients = [
+  {id:'P-1001',name:'Asha Devi',status:'Active',lastVisit:'2025-09-10',caseId:'DM-1023',gl:{id:'GL-789',issued:'2025-06-01',expires:'2025-10-01',centre:'PRPSB Main'},diagnosis:'Below-knee amputation',assess:'Prosthetic consult',notes:[{by:'CM Quinn',text:'Initial assessment done',date:'2025-09-10'}],admissions:[{centre:'PRPSB Main',date:'2025-09-10',status:'Active'}]},
+  {id:'P-1002',name:'Ramesh Kumar',status:'Pending Admission',lastVisit:'2025-09-04',caseId:'DM-1024',gl:{id:'GL-790',issued:'2025-06-20',expires:'2025-09-25',centre:'PRPSB Main'},diagnosis:'Spinal cord injury',assess:'Home mod needed',notes:[],admissions:[]}
+];
+
+const appointments = [
+  {id:'A-501',patient:'Asha Devi',discipline:'Prosthetics',provider:'Mia',datetime:'2025-09-22 09:30',status:'Scheduled',notifs:['email','inapp']},
+  {id:'A-502',patient:'Ramesh Kumar',discipline:'Physio',provider:'Grace',datetime:'2025-09-25 14:00',status:'Pending',notifs:['email']}
+];
+
+const referrals = [
+  {id:'R-2001',patient:'Ramesh Kumar',centre:'Smart Partner - CityCare',gl_issued:'2025-09-05',gl_expiry:'2025-10-05',status:'Pending'}
+];
+
+const emergencies = [
+  {id:'ET-9001',patient:'Ramesh Kumar',hospital:'City General Hospital',gl:'GL-900',created:'2025-09-15 18:05'}
+];
+
+/* ---------- Utility ---------- */
+function daysBetween(dateStr){
+  const d = new Date(dateStr);
+  const today = new Date('2025-09-18'); // frozen demo date
+  return Math.ceil((d - today)/(1000*60*60*24));
+}
+
+/* ---------- Renderers ---------- */
+function renderPatients(){
+  const tbody = document.getElementById('patientTable'); tbody.innerHTML = '';
+  patients.forEach(p=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${p.id}</td><td>${p.name}</td><td>${p.status}</td><td>${p.lastVisit}</td>`;
+    tr.style.cursor = 'pointer';
+    tr.onclick = ()=> selectPatient(p.id);
+    tbody.appendChild(tr);
+  });
+}
+
+function selectPatient(id){
+  const p = patients.find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById('pName').innerText = p.name;
+  document.getElementById('pCase').innerText = p.caseId;
+  document.getElementById('pBadge').innerText = p.status;
+  document.getElementById('pGL').innerText = `${p.gl.id} (expires ${p.gl.expires})`;
+  document.getElementById('pDiag').innerText = p.diagnosis || '';
+  document.getElementById('pAssess').innerText = p.assess || '';
+  const notesDiv = document.getElementById('caseNotes'); notesDiv.innerHTML = '';
+  (p.notes || []).forEach(n=>{
+    const d = document.createElement('div'); d.style.border='1px solid #eef2f7'; d.style.padding='8px'; d.style.marginBottom='6px';
+    d.innerHTML = `<strong>${n.by}</strong> <span class="small">(${n.date})</span><div>${n.text}</div>`;
+    notesDiv.appendChild(d);
+  });
+  document.getElementById('pSummary').style.display = 'block';
+}
+
+/* Appointments */
+function renderAppts(){
+  const q = (document.getElementById('apptFilter').value || '').toLowerCase();
+  const tbody = document.getElementById('apptTable'); tbody.innerHTML = '';
+  appointments.filter(a=> (a.patient + a.provider + a.discipline + a.datetime).toLowerCase().includes(q)).forEach(a=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${a.id}</td><td>${a.patient}</td><td>${a.discipline}</td><td>${a.provider}</td><td>${a.datetime}</td><td>${a.status}</td><td>${a.notifs.join(',')}</td>
+      <td><button class="btn" onclick="editAppt('${a.id}')">Edit</button> <button class="btn ghost" onclick="cancelAppt('${a.id}')">Cancel</button></td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function editAppt(id){
+  const a = appointments.find(x=>x.id===id);
+  if(!a) return;
+  openModal('newAppt', () => {
+    document.getElementById('appt_patient').value = a.patient;
+    document.getElementById('appt_disc').value = a.discipline;
+    document.getElementById('appt_provider').value = a.provider;
+    // map datetime (simple demo)
+    document.getElementById('appt_dt').value = a.datetime.replace(' ','T');
+  }, id);
+}
+
+function cancelAppt(id){
+  if(!confirm('Cancel appointment '+id+'?')) return;
+  const ap = appointments.find(x=>x.id===id); if(ap) ap.status='Canceled';
+  renderAppts(); alert('Canceled '+id);
+}
+
+/* Referrals */
+function renderReferrals(){
+  const tbody = document.getElementById('refTable'); tbody.innerHTML = '';
+  referrals.forEach(r=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${r.id}</td><td>${r.patient}</td><td>${r.centre}</td><td>${r.gl_issued}</td><td>${r.gl_expiry}</td><td>${r.status}</td>
+      <td><button class="btn" onclick="openReferral('${r.id}')">Open</button></td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function openReferral(id){
+  const r = referrals.find(x=>x.id===id);
+  if(!r) return alert('Not found');
+  openModal('referral', ()=>{
+    document.getElementById('ref_patient').value = patients.find(p=>p.name===r.patient).id;
+    document.getElementById('ref_centre').value = r.centre;
+    document.getElementById('ref_gl_issued').value = r.gl_issued;
+    document.getElementById('ref_gl_exp').value = r.gl_expiry;
+  });
+}
+
+/* Emergency */
+function renderEmergencies(){
+  const tbody = document.getElementById('emergencyTable'); tbody.innerHTML = '';
+  emergencies.forEach(e=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${e.id}</td><td>${e.patient}</td><td>${e.hospital}</td><td>${e.gl}</td><td>${e.created}</td><td><button class="btn" onclick="openEmergency('${e.id}')">Open</button></td>`;
+    tbody.appendChild(tr);
+  });
+}
+function openEmergency(id){
+  const e = emergencies.find(x=>x.id===id);
+  if(!e) return alert('Not found');
+  openModal('emergency', ()=>{
+    document.getElementById('et_patient').value = patients.find(p=>p.name===e.patient).id;
+    document.getElementById('et_hosp').value = e.hospital;
+    document.getElementById('et_gl').value = e.gl;
+  });
+}
+
+/* Post-Discharge timeline */
+function renderPostTimeline(){
+  const list = document.getElementById('postTimeline'); list.innerHTML = '';
+  const items = [
+    {due:'2025-09-25',title:'1 week follow-up'},
+    {due:'2025-10-02',title:'2 week follow-up'},
+    {due:'2025-10-30',title:'6 week follow-up'},
+  ];
+  items.forEach(it=>{
+    const li = document.createElement('li');
+    li.style.border='1px solid #eef2f7'; li.style.padding='8px'; li.style.marginBottom='6px';
+    li.innerHTML = `<strong>${it.title}</strong><div class="small">${it.due}</div><div style="text-align:right;margin-top:6px"><button class="btn" onclick="markDone('${it.due}')">Mark Done</button></div>`;
+    list.appendChild(li);
+  });
+}
+
+/* ---------- Actions (modal forms simulate save) ---------- */
+function openModal(type, onOpenCb, extra){
+  const modal = document.getElementById('modal'); const content = document.getElementById('modalContent');
+  content.innerHTML = ''; modal.style.display='flex';
+  if(type==='addCase'){
+    content.innerHTML = `
+      <h3>New Case / Admission</h3>
+      <div class="form-row"><div><label>Name</label><input id="new_name"></div><div><label>Patient ID</label><input id="new_pid" value="P-${Math.floor(Math.random()*9000)+1000}"></div></div>
+      <label>GL ID</label><input id="new_gl"><div class="form-row"><div><label>GL Expiry</label><input id="new_gl_exp" type="date"></div><div></div></div>
+      <div style="text-align:right;margin-top:8px"><button class="btn" onclick="saveNewCase()">Save</button></div>`;
+  }
+  if(type==='newAppt'){
+    content.innerHTML = `
+      <h3>Schedule Appointment</h3>
+      <div class="form-row"><div><label>Patient</label><select id="appt_patient">${patients.map(p=>`<option value="${p.name}">${p.name}</option>`).join('')}</select></div><div><label>Discipline</label><input id="appt_disc"></div></div>
+      <div class="form-row"><div><label>Provider</label><input id="appt_provider"></div><div><label>Date/Time</label><input id="appt_dt" type="datetime-local"></div></div>
+      <label>Notifs</label><div style="display:flex;gap:10px;margin-top:6px"><label><input id="n_email" type="checkbox" checked> Email</label><label><input id="n_sms" type="checkbox"> SMS</label><label><input id="n_inapp" type="checkbox" checked> In-System</label></div>
+      <div style="text-align:right;margin-top:8px"><button class="btn" onclick="saveAppt()">Save</button></div>`;
+  }
+  if(type==='issueGL'){
+    content.innerHTML = `
+      <h3>Issue Guarantee Letter (GL)</h3>
+      <div class="form-row"><div><label>Patient</label><select id="gl_patient">${patients.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}</select></div><div><label>Issuing Centre</label><input id="gl_centre" value="PRPSB Main"></div></div>
+      <div class="form-row"><div><label>GL ID</label><input id="gl_id" value="GL-${Math.floor(Math.random()*900)+100}"></div><div><label>Expiry</label><input id="gl_exp" type="date"></div></div>
+      <div style="text-align:right;margin-top:8px"><label><input id="gl_bypass" type="checkbox"> Bypass approvals (emergency)</label> <button class="btn" onclick="saveGL()">Issue</button></div>`;
+  }
+  if(type==='referral'){
+    content.innerHTML = `
+      <h3>Refer to Smart Partner</h3>
+      <div class="form-row"><div><label>Patient</label><select id="ref_patient">${patients.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}</select></div><div><label>Receiving Centre</label><select id="ref_centre"><option>Smart Partner - CityCare</option><option>Smart Partner - LimbCare</option></select></div></div>
+      <div class="form-row"><div><label>GL Issued</label><input id="ref_gl_issued" type="date" value="2025-09-18"></div><div><label>GL Expiry</label><input id="ref_gl_exp" type="date" value="2025-10-18"></div></div>
+      <div style="text-align:right;margin-top:8px"><button class="btn" onclick="saveReferral()">Save Referral</button></div>`;
+  }
+  if(type==='emergency'){
+    content.innerHTML = `
+      <h3>Emergency Transfer</h3>
+      <div class="form-row"><div><label>Patient</label><select id="et_patient">${patients.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}</select></div><div><label>Receiving Hospital</label><input id="et_hosp"></div></div>
+      <div class="form-row"><div><label>GL ID</label><input id="et_gl" value="GL-${Math.floor(Math.random()*900)+900}"></div><div><label>Coverage</label><input id="et_dur" value="24 hours"></div></div>
+      <div style="margin-top:8px"><label><input id="et_bypass" type="checkbox"> Bypass approval</label></div>
+      <div style="text-align:right;margin-top:8px"><button class="btn" onclick="saveEmergency()">Create Emergency</button></div>`;
+  }
+  if(type==='addNote'){
+    content.innerHTML = `
+      <h3>Add Case Note</h3><label>Patient</label><select id="note_patient">${patients.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}</select>
+      <label>Note</label><textarea id="note_text" rows="5"></textarea>
+      <div style="text-align:right;margin-top:8px"><button class="btn" onclick="saveNote()">Save</button></div>`;
+  }
+  if(onOpenCb) setTimeout(onOpenCb,120);
+  // if editing appointment, extra contains id - we keep it if needed
+  modal.dataset.type = type;
+  modal.dataset.extra = extra || '';
+}
+
+function closeModal(){ document.getElementById('modal').style.display='none'; document.getElementById('modalContent').innerHTML=''; }
+
+/* Save functions (simulated) */
+function saveNewCase(){
+  const name = document.getElementById('new_name').value || 'New Patient';
+  const pid = document.getElementById('new_pid').value;
+  const glId = document.getElementById('new_gl').value;
+  const glExp = document.getElementById('new_gl_exp').value;
+  patients.push({id:pid,name, status:'Pending Admission', lastVisit:'', caseId:'DM-'+(1000+patients.length), gl:{id:glId,issued:new Date().toISOString().slice(0,10),expires:glExp,centre:'PRPSB Main'},diagnosis:'',assess:'',notes:[],admissions:[]});
+  renderPatients(); closeModal(); alert('Case created: '+pid);
+}
+
+function saveAppt(){
+  const p = document.getElementById('appt_patient').value;
+  const disc = document.getElementById('appt_disc').value || 'General';
+  const prov = document.getElementById('appt_provider').value || 'TBD';
+  const dt = document.getElementById('appt_dt').value.replace('T',' ');
+  const nots = []; if(document.getElementById('n_email').checked) nots.push('email'); if(document.getElementById('n_sms').checked) nots.push('sms'); if(document.getElementById('n_inapp').checked) nots.push('inapp');
+  const id = 'A-'+(500+appointments.length+1);
+  appointments.push({id,patient:p,discipline:disc,provider:prov,datetime:dt,status:'Scheduled',notifs:nots});
+  renderAppts(); closeModal(); alert('Appointment saved: '+id);
+}
+
+function saveGL(){
+  const pid = document.getElementById('gl_patient').value;
+  const glid = document.getElementById('gl_id').value;
+  const exp = document.getElementById('gl_exp').value;
+  const centre = document.getElementById('gl_centre').value;
+  const p = patients.find(x=>x.id===pid); if(p) p.gl = {id:glid,issued:new Date().toISOString().slice(0,10),expires:exp,centre};
+  referrals.push({id:'R-'+(2000+referrals.length+1),patient:p.name,centre,gl_issued:new Date().toISOString().slice(0,10),gl_expiry:exp,status:'Active'});
+  renderReferrals(); renderPatients(); closeModal(); alert('GL issued: '+glid);
+}
+
+function saveReferral(){
+  const pid = document.getElementById('ref_patient').value;
+  const p = patients.find(x=>x.id===pid);
+  const centre = document.getElementById('ref_centre').value;
+  const issued = document.getElementById('ref_gl_issued').value;
+  const exp = document.getElementById('ref_gl_exp').value;
+  referrals.push({id:'R-'+(2000+referrals.length+1),patient:p.name,centre,gl_issued:issued,gl_expiry:exp,status:'Pending'});
+  renderReferrals(); closeModal(); alert('Referral created');
+}
+
+function saveEmergency(){
+  const pid = document.getElementById('et_patient').value;
+  const p = patients.find(x=>x.id===pid);
+  const hosp = document.getElementById('et_hosp').value;
+  const gl = document.getElementById('et_gl').value;
+  emergencies.push({id:'ET-'+(9000+emergencies.length+1),patient:p.name,hospital:hosp,gl,created:new Date().toISOString().slice(0,16).replace('T',' ')});
+  renderEmergencies(); closeModal(); alert('Emergency transfer created');
+}
+
+function saveNote(){
+  const pid = document.getElementById('note_patient').value;
+  const text = document.getElementById('note_text').value;
+  const p = patients.find(x=>x.id===pid);
+  p.notes.push({by:'CM (You)',text,date:'2025-09-18'});
+  selectPatient(pid); closeModal(); alert('Note saved');
+}
+
+function saveMonitoring(){
+  alert('Monitoring saved (demo).'); // would attach to patient in real app
+}
+
+/* Exports */
+function exportReferrals(){
+  let csv = 'RefID,Patient,Receiving Centre,GL Issued,GL Expiry,Status\n';
+  referrals.forEach(r=> csv += `${r.id},${r.patient},${r.centre},${r.gl_issued},${r.gl_expiry},${r.status}\n`);
+  downloadCSV(csv,'referrals.csv');
+}
+function exportGLs(){
+  let csv = 'Patient,GL Expiry,Receiving Centre\n';
+  referrals.forEach(r=> csv += `${r.patient},${r.gl_expiry},${r.centre}\n`);
+  downloadCSV(csv,'gls.csv');
+}
+function exportAdmissions(){
+  let csv = 'Patient,Admission Centre,Date,Status\n';
+  patients.forEach(p=> (p.admissions||[]).forEach(a=> csv += `${p.name},${a.centre},${a.date},${a.status}\n`));
+  downloadCSV(csv,'admissions.csv');
+}
+function downloadCSV(content, filename){
+  const blob = new Blob([content], {type:'text/csv'}); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url);
+}
+
+/* Helpers */
+function openReferralModalPreselect(patientId){
+  openModal('referral', ()=>{ document.getElementById('ref_patient').value = patientId; });
+}
+function markDone(due){ alert('Marked done: '+due); }
+
+/* Page / nav */
+function showSection(id){
+  ['cm','appointments','referrals','emergency','post','reports','settings'].forEach(s=> document.getElementById(s).style.display = (s===id)?'block':'none');
+}
+function deptChanged(){ /* adjust context if needed */ alert('Switched department (demo)'); }
+function filterPatients(){ renderPatients(); const q = document.getElementById('patientSearch').value.toLowerCase(); if(!q) return;
+  const rows = document.querySelectorAll('#patientTable tr'); rows.forEach(r=> r.style.display = r.innerText.toLowerCase().includes(q) ? '' : 'none');
+}
+
+/* initial render */
+renderPatients(); renderAppts(); renderReferrals(); renderEmergencies(); renderPostTimeline();
+</script>
+
+</body>
+</html>

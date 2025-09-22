@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Urgent Care Department Module — Wireframe</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --bg:#f3f4f6; --card:#ffffff; --muted:#6b7280; --accent:#2563eb; --danger:#dc2626;
+      --shadow: 0 1px 3px rgba(0,0,0,0.08);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    html,body{height:100%;margin:0;background:var(--bg);color:#111;}
+    .app{display:flex;min-height:100vh;}
+    aside{width:260px;background:var(--card);border-right:1px solid #e5e7eb;padding:20px;box-sizing:border-box;}
+    .brand{font-weight:700;font-size:18px;margin-bottom:18px;}
+    nav button{display:block;width:100%;text-align:left;padding:10px;border-radius:6px;border:none;background:transparent;cursor:pointer;margin-bottom:6px;}
+    nav button:hover{background:#f8fafc;}
+    main{flex:1;padding:22px;box-sizing:border-box;}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+    h1{margin:0;font-size:20px;}
+    .warning{color:var(--danger);font-weight:600;}
+    .grid{display:grid;gap:16px;}
+    .cols-3{grid-template-columns:1fr 2fr;}
+    .card{background:var(--card);padding:14px;border-radius:8px;box-shadow:var(--shadow);border:1px solid #eef2f7;}
+    .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+    .kpi{padding:12px;border-radius:8px;background:#f9fafb;border:1px solid #f3f4f6;}
+    label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;}
+    input,select,textarea{width:100%;padding:8px;border-radius:6px;border:1px solid #e6e9ee;box-sizing:border-box;}
+    .btn{padding:8px 12px;border-radius:6px;border:none;cursor:pointer;}
+    .btn-primary{background:var(--accent);color:#fff;}
+    .btn-outline{background:transparent;border:1px solid #d1d5db;}
+    table{width:100%;border-collapse:collapse;font-size:13px;}
+    th,td{padding:8px;text-align:left;border-bottom:1px solid #f3f4f6;}
+    .tabs{display:flex;gap:8px;margin-bottom:12px;}
+    .tab{padding:8px 10px;border-radius:6px;border:1px solid #edf2f7;background:transparent;cursor:pointer;}
+    .tab.active{background:#eef2ff;border-color:#dbeafe;}
+    .small{font-size:13px;color:var(--muted);}
+    .danger{color:var(--danger);}
+    .muted{color:var(--muted);}
+    .footer{display:flex;justify-content:space-between;margin-top:18px;font-size:13px;color:var(--muted);}
+    .inventory-alert{margin-top:8px;}
+    @media(max-width:900px){
+      aside{display:none;}
+      .cols-3{grid-template-columns:1fr;}
+    }
+    .svgWrap{margin-top:18px;border-radius:8px;overflow:hidden;border:1px solid #e6e9ee;background:#fff;}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">UrgentCare</div>
+      <nav>
+        <button data-menu="overview">Overview</button>
+        <button data-menu="appointments">Appointment Scheduling</button>
+        <button data-menu="clinical">Configurable Clinical Entry</button>
+        <button data-menu="vitals">Vital Signs</button>
+        <button data-menu="labs">Lab / Radiology</button>
+        <button data-menu="meds">Medication & Inventory</button>
+        <button data-menu="rehab">Rehabilitation</button>
+        <button data-menu="reports">Reporting & Analytics</button>
+        <button data-menu="tele">Telerehabilitation & Teleconsultation</button>
+      </nav>
+
+      <div style="margin-top:20px;font-size:12px;color:var(--muted);border-top:1px solid #f1f5f9;padding-top:12px;">
+        <div>ICD-10 / ICD-11 / ICF / ICHI supported</div>
+        <div style="margin-top:6px">Version: sample</div>
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <div>
+          <h1 id="pageTitle">Urgent Care — Overview</h1>
+          <div class="small">Department Module wireframe with sample data</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="small">Allergy Warning: <span class="warning">Patient Asha — Penicillin</span></div>
+          <div class="card small" style="padding:8px">Staff: Dr. Mehra</div>
+        </div>
+      </header>
+
+      <section class="grid cols-3" id="mainGrid">
+        <!-- Left column -->
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="kpis card">
+            <div class="kpi"><div class="small">Waiting</div><div style="font-weight:700;font-size:18px" id="k_waiting">6</div></div>
+            <div class="kpi"><div class="small">Avg triage (min)</div><div style="font-weight:700;font-size:18px" id="k_triage">12</div></div>
+            <div class="kpi"><div class="small">Admissions</div><div style="font-weight:700;font-size:18px" id="k_adm">4</div></div>
+            <div class="kpi"><div class="small">Discharges</div><div style="font-weight:700;font-size:18px" id="k_dis">3</div></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 8px 0;font-size:15px;">Quick Appointment</h3>
+            <form id="apptForm" onsubmit="return false;">
+              <div style="margin-bottom:8px;">
+                <label>Patient name</label>
+                <input id="patientName" type="text" value="Asha Patel" />
+                <div id="err_patientName" class="muted" style="font-size:12px;height:16px;"></div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div>
+                  <label>DOB</label>
+                  <input id="dob" type="text" placeholder="YYYY-MM-DD" value="1987-04-12" />
+                  <div id="err_dob" class="muted" style="font-size:12px;height:16px;"></div>
+                </div>
+                <div>
+                  <label>Contact</label>
+                  <input id="contact" type="text" value="+91-9876543210" />
+                  <div id="err_contact" class="muted" style="font-size:12px;height:16px;"></div>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+                <div>
+                  <label>Date</label>
+                  <input id="date" type="date" value="2025-09-23" />
+                  <div id="err_date" class="muted" style="font-size:12px;height:16px;"></div>
+                </div>
+                <div>
+                  <label>Time</label>
+                  <input id="time" type="text" placeholder="HH:MM" value="10:30" />
+                  <div id="err_time" class="muted" style="font-size:12px;height:16px;"></div>
+                </div>
+              </div>
+
+              <div style="margin-top:8px;">
+                <label>Reason</label>
+                <input id="reason" type="text" value="Breathing difficulty" />
+              </div>
+
+              <div style="display:flex;gap:8px;margin-top:10px;">
+                <button type="button" class="btn btn-primary" id="btnSchedule">Schedule</button>
+                <button type="button" class="btn btn-outline" id="btnClear">Clear</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 8px 0;font-size:15px;">Inventory Alerts</h3>
+            <div id="inventoryList" class="inventory-alert small"></div>
+          </div>
+        </div>
+
+        <!-- Middle & right column -->
+        <div style="grid-column:2 / span 1;">
+          <div class="card" style="margin-bottom:12px;">
+            <div class="tabs" id="tabButtons">
+              <button class="tab active" data-tab="overview">Overview</button>
+              <button class="tab" data-tab="appointments">Appointments</button>
+              <button class="tab" data-tab="clinical">Clinical Entry</button>
+              <button class="tab" data-tab="vitals">Vitals</button>
+              <button class="tab" data-tab="labs">Labs / Radiology</button>
+            </div>
+
+            <div id="tabContent">
+              <!-- Overview content -->
+              <div class="tabPane" data-content="overview">
+                <h2 style="margin:0 0 8px 0;">Today at a glance</h2>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div style="background:#f8fafc;padding:10px;border-radius:8px;">
+                    <h4 style="margin:0 0 6px 0;">Recent Vitals</h4>
+                    <table>
+                      <thead><tr><th>Patient</th><th>HR</th><th>SpO2</th><th>BP</th></tr></thead>
+                      <tbody id="vitalsTable"></tbody>
+                    </table>
+                  </div>
+
+                  <div style="background:#f8fafc;padding:10px;border-radius:8px;">
+                    <h4 style="margin:0 0 6px 0;">Recent Labs</h4>
+                    <ul id="labsList" class="small" style="margin:0;padding-left:14px;"></ul>
+                  </div>
+                </div>
+
+                <div style="margin-top:12px;background:#fff;padding:10px;border-radius:8px;">
+                  <h4 style="margin:0 0 8px 0;">Automated Referral Queue</h4>
+                  <table>
+                    <thead><tr><th>To</th><th>Status</th><th>Date</th></tr></thead>
+                    <tbody id="referralsTable"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Appointments content -->
+              <div class="tabPane" data-content="appointments" style="display:none;">
+                <h2 style="margin:0 0 8px 0;">Appointments</h2>
+                <p class="small muted">Appointment list and calendar integration (sample)</p>
+                <div style="margin-top:8px;">
+                  <table>
+                    <thead><tr><th>Patient</th><th>Date</th><th>Time</th><th>Reason</th></tr></thead>
+                    <tbody>
+                      <tr><td>Asha Patel</td><td>2025-09-23</td><td>10:30</td><td>Breathing difficulty</td></tr>
+                      <tr><td>Rohit Singh</td><td>2025-09-23</td><td>11:00</td><td>Follow-up</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Clinical Entry content -->
+              <div class="tabPane" data-content="clinical" style="display:none;">
+                <h2 style="margin:0 0 8px 0;">Clinical Entry (Configurable)</h2>
+                <p class="small muted">Configurable templates: triage, respiratory exam, RAP, consent, procedure notes.</p>
+                <div style="margin-top:8px;">
+                  <label>Template</label>
+                  <select>
+                    <option>Triage</option>
+                    <option>Respiratory exam</option>
+                    <option>Procedure note — Intubation</option>
+                    <option>RAP — Stroke</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Vitals content -->
+              <div class="tabPane" data-content="vitals" style="display:none;">
+                <h2 style="margin:0 0 8px 0;">Vital Signs</h2>
+                <p class="small muted">Device integration: BP, SpO2, HR, Temp. Historical charts and alerts.</p>
+                <table style="margin-top:8px;">
+                  <thead><tr><th>Patient</th><th>HR</th><th>SpO2</th><th>Temp</th></tr></thead>
+                  <tbody id="vitalsTable2"></tbody>
+                </table>
+              </div>
+
+              <!-- Labs content -->
+              <div class="tabPane" data-content="labs" style="display:none;">
+                <h2 style="margin:0 0 8px 0;">Lab / Diagnostic Investigations</h2>
+                <p class="small muted">Integration with LIS/RIS and radiology. Sample order status below.</p>
+                <ul id="labsList2" class="small" style="margin-top:8px;padding-left:14px;"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Statistical dashboard -->
+          <div class="card">
+            <h3 style="margin:0 0 8px 0;">Statistical Dashboard</h3>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+              <div style="background:#f8fafc;padding:10px;border-radius:8px;">
+                <div class="small muted">Avg Triage Time</div>
+                <div style="font-weight:700;font-size:18px" id="dash_triage">12 min</div>
+              </div>
+              <div style="background:#f8fafc;padding:10px;border-radius:8px;">
+                <div class="small muted">Admissions Today</div>
+                <div style="font-weight:700;font-size:18px" id="dash_adm">4</div>
+              </div>
+              <div style="background:#f8fafc;padding:10px;border-radius:8px;">
+                <div class="small muted">Waiting</div>
+                <div style="font-weight:700;font-size:18px" id="dash_wait">6</div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;font-size:13px;color:var(--muted);">
+              Individual KPI Tracking — design note: each staff page will capture KPIs such as door-to-triage, treatment time, procedure counts, and outcome measures (RAP completion rate).
+            </div>
+          </div>
+
+          <!-- Embedded SVG mock (preview) -->
+          <div class="svgWrap card" style="margin-top:16px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="240" viewBox="0 0 1400 240" style="display:block;">
+              <rect width="100%" height="100%" fill="#fff"/>
+              <text x="16" y="24" font-size="16" font-weight="700" fill="#111">Figma / SVG Mock Preview</text>
+              <rect x="260" y="40" width="1080" height="160" fill="#f3f4f6" rx="6"/>
+              <text x="280" y="70" font-size="14" fill="#374151">Open the full SVG in your editor or Figma for full-size work.</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer">
+        <div>Integration: HL7/FHIR, DICOM, Device APIs</div>
+        <div>Version: Prototype — sample data only</div>
+      </div>
+    </main>
+  </div>
+
+<script>
+  // Run after DOM is loaded to avoid race conditions
+  document.addEventListener('DOMContentLoaded', function () {
+    // Sample data
+    const sampleVitals = [
+      { id: 1, patient: "Asha Patel", hr: 96, bp: "130/82", spo2: 92, temp: 37.2 },
+      { id: 2, patient: "Rohit Singh", hr: 78, bp: "118/76", spo2: 98, temp: 36.8 }
+    ];
+    const sampleLabs = [
+      { id: 1, test: "CBC", status: "Completed", date: "2025-09-22" },
+      { id: 2, test: "Chest X-ray", status: "Pending", date: "2025-09-22" }
+    ];
+    const sampleInventory = [
+      { id: 1, item: "Nebulizer Kit", qty: 8, minQty: 5 },
+      { id: 2, item: "Oxygen Cylinder (full)", qty: 2, minQty: 3 }
+    ];
+    const sampleReferrals = [
+      { id: 1, to: "Respiratory Dept.", status: "Sent", date: "2025-09-22" }
+    ];
+    const sampleKPIs = { waitingPatients: 6, avgTriageTimeMin: 12, admissionsToday: 4, dischargesToday: 3 };
+
+    // Populate UI
+    function populate() {
+      const vt = document.getElementById('vitalsTable');
+      const vt2 = document.getElementById('vitalsTable2');
+      if (vt) vt.innerHTML = '';
+      if (vt2) vt2.innerHTML = '';
+      sampleVitals.forEach(v=>{
+        if (vt) vt.insertAdjacentHTML('beforeend', `<tr><td>${v.patient}</td><td>${v.hr}</td><td>${v.spo2}%</td><td>${v.bp}</td></tr>`);
+        if (vt2) vt2.insertAdjacentHTML('beforeend', `<tr><td>${v.patient}</td><td>${v.hr}</td><td>${v.spo2}%</td><td>${v.temp}°C</td></tr>`);
+      });
+
+      const labsList = document.getElementById('labsList');
+      const labsList2 = document.getElementById('labsList2');
+      if (labsList) labsList.innerHTML = '';
+      if (labsList2) labsList2.innerHTML = '';
+      sampleLabs.forEach(l=> {
+        if (labsList) labsList.insertAdjacentHTML('beforeend', `<li>${l.test} — ${l.status} (${l.date})</li>`);
+        if (labsList2) labsList2.insertAdjacentHTML('beforeend', `<li>${l.test} — ${l.status} (${l.date})</li>`);
+      });
+
+      const refT = document.getElementById('referralsTable');
+      if (refT) refT.innerHTML = '';
+      sampleReferrals.forEach(r => {
+        if (refT) refT.insertAdjacentHTML('beforeend', `<tr><td>${r.to}</td><td>${r.status}</td><td>${r.date}</td></tr>`);
+      });
+
+      const inv = document.getElementById('inventoryList');
+      if (inv) {
+        inv.innerHTML = sampleInventory.map(it => {
+          const low = it.qty <= it.minQty;
+          return `<div style="padding:6px 0;"><strong>${it.item}</strong> — ${it.qty} (min ${it.minQty}) ${low?'<span class="danger" style="margin-left:8px;color:var(--danger)">LOW</span>':''}</div>`;
+        }).join('');
+      }
+
+      const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+      setText('k_waiting', sampleKPIs.waitingPatients);
+      setText('k_triage', sampleKPIs.avgTriageTimeMin);
+      setText('k_adm', sampleKPIs.admissionsToday);
+      setText('k_dis', sampleKPIs.dischargesToday);
+      setText('dash_triage', sampleKPIs.avgTriageTimeMin + ' min');
+      setText('dash_adm', sampleKPIs.admissionsToday);
+      setText('dash_wait', sampleKPIs.waitingPatients);
+    }
+
+    populate();
+
+    // Tab switching (with safety checks)
+    const tabButtons = document.querySelectorAll('.tab');
+    tabButtons.forEach(btn=>{
+      btn.addEventListener('click', ()=> {
+        tabButtons.forEach(t=>t.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tabPane').forEach(p=>{
+          p.style.display = (p.getAttribute('data-content')===tab)?'block':'none';
+        });
+        const pageTitle = document.getElementById('pageTitle');
+        if (pageTitle) pageTitle.textContent = 'Urgent Care — ' + tab.charAt(0).toUpperCase() + tab.slice(1);
+      });
+    });
+
+    // Left menu navigation mirrors tabs
+    document.querySelectorAll('aside nav button').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const m = b.getAttribute('data-menu');
+        const map = {overview:'overview', appointments:'appointments', clinical:'clinical', vitals:'vitals', labs:'labs', meds:'meds', rehab:'rehab', reports:'overview', tele:'tele'};
+        const tab = map[m] || 'overview';
+        const target = document.querySelector('.tab[data-tab="'+tab+'"]');
+        if (target) target.click();
+        const pageTitle = document.getElementById('pageTitle');
+        if (pageTitle) pageTitle.textContent = 'Urgent Care — ' + (tab.charAt(0).toUpperCase()+tab.slice(1));
+      });
+    });
+
+    // Appointment validation & handlers
+    function validateAppointment(form) {
+      const errors = {};
+      if(!form.patientName || form.patientName.trim().length < 3) errors.patientName = 'Enter patient name (min 3 chars).';
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(form.dob)) errors.dob = 'DOB must be YYYY-MM-DD.';
+      if(!/^[+\d\-() ]{7,}$/.test(form.contact)) errors.contact = 'Enter valid contact.';
+      if(!form.date) errors.date = 'Select appointment date.';
+      if(!/^[0-2]?\d:[0-5]\d$/.test(form.time)) errors.time = 'Time must be HH:MM.';
+      return errors;
+    }
+
+    const btnSchedule = document.getElementById('btnSchedule');
+    const btnClear = document.getElementById('btnClear');
+
+    if (btnSchedule) btnSchedule.addEventListener('click', function () {
+      const form = {
+        patientName: document.getElementById('patientName').value,
+        dob: document.getElementById('dob').value,
+        contact: document.getElementById('contact').value,
+        date: document.getElementById('date').value,
+        time: document.getElementById('time').value,
+        reason: document.getElementById('reason').value
+      };
+      const v = validateAppointment(form);
+      ['patientName','dob','contact','date','time'].forEach(k=>{
+        const el = document.getElementById('err_'+k);
+        if (el) el.textContent = '';
+      });
+      if(Object.keys(v).length){
+        Object.keys(v).forEach(k=>{
+          const el = document.getElementById('err_'+k);
+          if (el) el.textContent = v[k];
+        });
+        return;
+      }
+      // Success action (mock)
+      alert('Appointment scheduled:\\n' + JSON.stringify(form, null, 2));
+    });
+
+    if (btnClear) btnClear.addEventListener('click', function () {
+      ['patientName','dob','contact','date','time','reason'].forEach(id=>{
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      ['err_patientName','err_dob','err_contact','err_date','err_time'].forEach(id=>{
+        const el = document.getElementById(id);
+        if (el) el.textContent = '';
+      });
+    });
+
+    // Initialize: show overview tab safely
+    const initialTab = document.querySelector('.tab[data-tab="overview"]');
+    if (initialTab) initialTab.click();
+  });
+</script>
+</body>
+</html>

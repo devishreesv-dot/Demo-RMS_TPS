@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RMS - Dispensary Department Module</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            display: flex; 
+            background-color: #f8f9fa;
+        }
+        .sidebar { 
+            width: 250px; 
+            background-color: #343a40; 
+            color: white;
+            padding: 20px; 
+            height: 100vh; 
+            overflow-y: auto; 
+        }
+        .sidebar h3 {
+            color: #ffc107;
+            margin-top: 20px;
+        }
+        .sidebar ul { 
+            list-style: none; 
+            padding: 0; 
+        }
+        .sidebar li { 
+            margin-bottom: 10px; 
+            cursor: pointer;
+        }
+        .sidebar li:hover {
+            color: #ffc107;
+        }
+        .main-content { 
+            flex: 1; 
+            padding: 20px; 
+        }
+        /* Browser-like top bar */
+        .browser-bar {
+            background-color: #e9ecef;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .browser-controls {
+            display: flex;
+            align-items: center;
+        }
+        .browser-controls button {
+            background: none;
+            border: none;
+            margin: 0 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .address-bar {
+            flex: 1;
+            background-color: white;
+            border: 1px solid #ced4da;
+            border-radius: 20px;
+            padding: 5px 15px;
+            margin: 0 10px;
+        }
+        .browser-tabs {
+            display: flex;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #e9ecef;
+            margin-right: 5px;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+            position: relative;
+        }
+        .tab.active {
+            background-color: white;
+            border: 1px solid #dee2e6;
+            border-bottom: none;
+        }
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background-color: white;
+            border: 1px solid #dee2e6;
+            border-top: none;
+            border-radius: 0 0 5px 5px;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        header { 
+            background-color: #007bff; 
+            color: white; 
+            padding: 15px; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header p {
+            margin: 0 10px;
+        }
+        header button {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+        section { 
+            margin-bottom: 40px; 
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .alert { 
+            background-color: #fff3cd; 
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 15px; 
+            margin: 10px 0; 
+            border-radius: 5px;
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 10px;
+        }
+        table th, table td { 
+            border: 1px solid #dee2e6; 
+            padding: 12px; 
+            text-align: left;
+        }
+        table th {
+            background-color: #e9ecef;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        ul li {
+            background-color: #e9ecef;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        footer { 
+            text-align: center; 
+            padding: 15px; 
+            background-color: #343a40; 
+            color: white;
+            position: fixed;
+            bottom: 0;
+            width: calc(100% - 250px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Global Navigation Menu (Left Sidebar) -->
+    <div class="sidebar">
+        <h3>Global Menu</h3>
+        <ul>
+            <li>📊 Dashboard (Home)</li>
+            <li>👥 User & Role Management</li>
+            <li>💰 Billing & Accounts</li>
+            <li>🏥 Inventory & Medical Store</li>
+            <li>🚗 Fleet & Logistics</li>
+            <li>🍽 Food Ordering Module</li>
+            <li>📄 SOP & Guidelines</li>
+            <li>❓ User Help/Support</li>
+        </ul>
+
+        <h3>Clinical/Department Links</h3>
+        <ul>
+            <li>🏨 Medical Department</li>
+            <li>🩹 Nursing Department</li>
+            <li>🦿 Prosthetics & Orthotics</li>
+            <li>👂 Audiology</li>
+            <li>👁 Optometry & Vision Rehab</li>
+            <li>🥗 Dietetics</li>
+            <li>🧠 Clinical Psychology</li>
+            <li>🗣 Speech Therapy</li>
+            <li>💪 Physiotherapy/Occupational Therapy</li>
+            <li>🤖 Smart Rehabilitation</li>
+            <li>♿ Disability Management</li>
+            <li>🛠 Vocational Rehabilitation</li>
+            <li>🚑 Urgent Care</li>
+            <li>🧪 Lab/Diagnostics</li>
+            <li>📷 Radio-Imaging</li>
+            <li>🏪 Dispensary</li>
+            <li>🏥 Clinic/Daycare/Neurophysiology</li>
+            <li>👥 Customer Service</li>
+        </ul>
+
+        <h3>System Settings</h3>
+        <ul>
+            <li>⚙️ System Admin</li>
+            <li>📈 Analytics/BI Dashboards</li>
+            <li>🔄 Integrations (APIs, HL7-FHIR)</li>
+        </ul>
+    </div>
+
+    <!-- Main Content Area with Browser Look -->
+    <div class="main-content">
+        <!-- Simulated Browser Bar -->
+        <div class="browser-bar">
+            <div class="browser-controls">
+                <button>◀</button>
+                <button>▶</button>
+                <button>↻</button>
+            </div>
+            <div class="address-bar">https://rms.yourorg.com/dispensary</div>
+            <button>⭐</button>
+        </div>
+
+        <!-- Tabs for Different Sections -->
+        <div class="browser-tabs">
+            <div class="tab active" onclick="openTab(event, 'appointment-scheduling')">a) Appointment Scheduling</div>
+            <div class="tab" onclick="openTab(event, 'clinical-entry')">b) Clinical Entry</div>
+            <div class="tab" onclick="openTab(event, 'patient-safety')">c) Patient Safety Alerts</div>
+            <div class="tab" onclick="openTab(event, 'medication-management')">d) Medication Management</div>
+            <div class="tab" onclick="openTab(event, 'prescription-billing')">e) Prescription & Billing</div>
+            <div class="tab" onclick="openTab(event, 'spub-management')">f) SPUB Management</div>
+            <div class="tab" onclick="openTab(event, 'inventory-system')">g) Inventory System</div>
+            <div class="tab" onclick="openTab(event, 'medication-dispensing')">h) Medication Dispensing</div>
+            <div class="tab" onclick="openTab(event, 'drug-monitoring')">i) Drug Monitoring</div>
+        </div>
+
+        <!-- Tab Contents -->
+        <div id="appointment-scheduling" class="tab-content active">
+            <header>
+                <h1>RMS - Dispensary Department Module</h1>
+                <div>
+                    <p><strong>User:</strong> Pharmacist Sam</p>
+                    <p><strong>Location:</strong> Main Hospital, Mumbai</p>
+                    <p><strong>Notifications 🔔 (2)</strong></p>
+                </div>
+                <button>Logout</button>
+            </header>
+            <h2>a) Appointment Scheduling</h2>
+            <input type="text" placeholder="Search: Patient Name or ID">
+            <div><strong>Calendar View:</strong> September 22, 2025</div>
+            <ul>
+                <li>10:00 AM - Patient: Aisha Rahman (ID: PT-4567) - Prescription Review</li>
+                <li>11:30 AM - Patient: Carlos Mendoza (ID: PT-7890) - Medication Pickup</li>
+            </ul>
+            <button>Schedule New Appointment</button>
+        </div>
+
+        <div id="clinical-entry" class="tab-content">
+            <header>
+                <h1>RMS - Dispensary Department Module</h1>
+                <div>
+                    <p><strong>User:</strong> Pharmacist Sam</p>
+                    <p><strong>Location:</strong> Main Hospital, Mumbai</p>
+                    <p><strong>Notifications 🔔 (2)</strong></p>
+                </div>
+                <button>Logout</button>
+            </header>
+            <h2>b) Configurable Clinical Entry</h2>
+            <input type="text" placeholder="Patient Search: Enter Name/ID">
+            <p><strong>Selected Patient:</strong> Sofia Petrov (ID: PT-1234, DOB: 15/03/1985, Nationality: Russian)</p>
+            <textarea placeholder="Add notes here..." rows="5"></textarea>
+            <div><strong>Configurable Fields:</strong></div>
+            <select>
+                <option>Medication History: Current/Discontinued</option>
+            </select>
+            <p><strong>Allergies:</strong> Penicillin (Severe)</p>
+            <button>Save Entry</button>
+        </div>
+
+        <div id="patient-safety" class="tab-content">
+            <header>
+                <h1>RMS - Dispensary Department Module</h1>
+                <div>
+                    <p><strong>User:</strong> Pharmacist Sam</p>
+                    <p><strong>Location:</strong> Main Hospital, Mumbai</p>
+                    <p><strong>Notifications 🔔 (2)</strong></p>
+                </div>
+                <button>Logout</button>
+            </header>
+            <h2>c) Patient Safety Alerts</h2>
+            <div class="alert">⚠️ Patient: Sofia Petrov has known allergies: Nuts, Latex</div>
+            <div class="alert"><strong>Alert: Potential Drug Interaction</strong><br>Prescribing Ibuprofen for Sofia Petrov - Interacts with Aspirin (Current Med). Confirm? <button>Yes</button><button style="background-color: #dc3545;">No</button></div>
+            <h3>View Patient Vitals:</h3>
+            <ul>
+                <li>Blood Pressure: 120/80 mmHg (Last: 20/09/2025)</li>
+                <li>Heart Rate: 72 bpm</li>
+            </ul>
+            <h3>Lab/Diagnostic Investigations:</h3>
+            <ul>
+                <li>Blood Test Results: Hemoglobin 13.5 g/dL (Report Date: 18/09/2025)</li>
+            </ul>
+            <h3>Radio-Imaging:</h3>
+            <ul>
+                <li>X-Ray Chest: Normal (Image Link) <button>View Image</button></li>
+            </ul>
+        </div>
+
+        <div id="medication-management" class="tab-content">
+            <header>
+                <h1>RMS - Dispensary Department Module</h1>
+                <div>
+                    <p><strong>User:</strong> Pharmacist Sam</p>
+                    <p><strong>Location:</strong> Main Hospital, Mumbai</p>
+                    <p><strong>Notifications 🔔 (2)</strong></p>
+                </div>
+                <button>Logout</button>
+            </header>
+            <h2>d) Medication Management</h2>
+            <p><strong>Comprehensive Medication View for Patient: Sofia Petrov</strong></p>
+            <h3>Current Medications:</h3>
+            <ul>
+                <li>Paracetamol 500mg - Dosage: 1 tablet, Frequency: Twice daily, Duration: 7 days (Start: 15/09/2025)</li>
+                <li>Amoxicillin 250mg - Dosage: 1 capsule, Frequency: Thrice daily, Duration: 10 days (Start: 10/09/2025)</li>
+            </ul>
+            <h3>Discontinued:</h3>
+            <ul>
+                <li>Aspirin 100mg - Discontinued on 12/09/2025 (Reason: Interaction Risk)</li>
+            </ul>
+            <h3>Newly Prescribed:</h3>
+            <input type="text" placeholder="Add New: Medication Database Search">
+            <button>Track Duration & Auto-Bill</button>
+            <button>Bulk Purchase Options</button>
+        </div>
+
+        <div id="prescription-billing" class="tab-content">
+            <header>
+                <h1>RMS - Dispensary Department Module</h1>
+                <div>
+                    <p><strong>User:</strong> Pharmacist Sam</p>
+                    <p><strong>Location:</strong> Main Hospital, Mumbai</p>
+                    <p><strong>Notifications 🔔 (2)</strong></p>
+                </div>
+                <button>Logout</button>
+            </header>
+            <h2>e) Prescription & Billing System</h2>
+            <p><strong>Prescription for Patient: Rajesh Kumar (ID: PT-5678, Nationality: Indian)</strong></p>
+            <h3>Medications:</h3>
+            <ul>
+                <li>Tablet: Metformin 500mg - Qty: 30, Auto-Bill: RM 45.00</li>
+                <li>Liquid: Cough Syrup - Qty: 100ml, Auto-Bill: RM 20.00</li>
+                <li>Patch: Nicotine 14mg - Qty: 7, Auto-Bill: RM 35.00</li>
+            </ul>
+            <button>Generate Electronic Prescription</button>
+            <p><strong>Total Billing:</strong> RM 100.00 - Auto-Charged</p>
+        </div>
+
+        <div id="spub-management" class="tab-content">
+            <header>
+                <h1>RMS - Dispensary Department Module</h1>
+                <div>
+                    <p><strong>User:</strong> Pharmacist Sam</p>
+                    <p><strong>Location:</strong> Main Hospital, Mumbai</p>
+                    <p><strong>Notifications 🔔 (2)</strong></p>
+                </div>
+                <button>Logout</button>
+            </header>
+            <h2>f) SPUB Management</h2>
+            <p><strong>SPUB Coordination for Patient: Ling Wei (ID: PT-9012, Nationality: Malaysian)</strong></p>
+            <ul>
+                <li>Medication Request: Atorvastatin 20mg - Collection from Nearby Facility: Kuala Lumpur Clinic</li>
+                <li>Status: Pending Pickup (Requested: 21/09/2025)</li>
+            </ul>
+            <button>Real-Time Update</button>
+            <button>Coordinate Dispensing</button>
+        </div>
+
+        <div id="inventory-system" class="tab-content">
+            <header>
+                <h1>RMS - Dispensary Department Module</h1>
+                <div>
+                    <p><strong>User:</strong> Pharmacist Sam</p>
+                    <p><strong>Location:</strong> Main Hospital, Mumbai</p>
+                    <p><strong>Notifications 🔔 (2)</strong></p>
+                </div>
+                <button>Logout</button>
+            </header>
+            <h2>g) Medication Inventory System</h2>
+            <h3>Stock Overview:</h3>
+            <table>
+                <tr><th>Medication</th><th>Balance</th><th>Location</th><th>Expiry Alert</th></tr>
+                <tr><td>Paracetamol 500mg</td><td>1500 units</td><td>Main Dispensary</td><td>50 units expire 01/12/2025</td></tr>
+                <tr><td>Amoxicillin 250mg</td><td>800 units</td><td>Satellite Clinic, Delhi</td><td></td></tr>
+            </table>
+            <div class="alert">Alert: Ibuprofen below threshold (200 units left)</div>
+            <button>Trigger Auto-Order</button>
+            <h3>Stock Transfers:</h3>
+            <ul>
+                <li>Transfer to Ward: 100 units Paracetamol (Documented: 22/09/2025)</li>
+            </ul>
+            <button>Procurement Notification</button>
+        </div>
+
+        <div id="medication-dispensing" class="tab-content">
+            <header>
+                <h1>RMS - Dispensary Department Module</h1>
+                <div>
+                    <p><strong>User:</strong> Pharmacist Sam</p>
+                    <p><strong>Location:</strong> Main Hospital, Mumbai</p>
+                    <p><strong>Notifications 🔔 (2)</strong></p>
+                </div>
+                <button>Logout</button>
+            </header>
+            <h2>h) Medication Dispensing</h2>
+            <p><strong>Dispensing Counter for Patient: Elena Garcia (ID: PT-3456, Nationality: Spanish)</strong></p>
+            <ul>
+                <li>Prescription: Paracetamol 500mg x 10</li>
+            </ul>
+            <button>Generate Sticker: Patient Name, Dosage, Expiry 15/03/2026</button>
+            <p>Postage System: Ship to Address - Auto-Charge RM 10.00 Shipping</p>
+            <button>Dispense</button>
+            <button>Complete Dispensing</button>
+        </div>
+
+        <div id="drug-monitoring" class="tab-content">
+            <header>
+                <h1>RMS - Dispensary Department Module</h1>
+                <div>
+                    <p><strong>User:</strong> Pharmacist Sam</p>
+                    <p><strong>Location:</strong> Main Hospital, Mumbai</p>
+                    <p><strong>Notifications 🔔 (2)</strong></p>
+                </div>
+                <button>Logout</button>
+            </header>
+            <h2>i) Drug Monitoring & Reporting</h2>
+            <h3>Adverse Effects Reporting:</h3>
+            <ul>
+                <li>Reported: Nausea from Amoxicillin (Patient: Sofia Petrov, Date: 19/09/2025)</li>
+            </ul>
+            <h3>Post-Sale Statistics:</h3>
+            <ul>
+                <li>Dispensed: 500 units Paracetamol (Last Month)</li>
+                <li>Quality Issues: 2 Reports (Batch Recall)</li>
+            </ul>
+            <h3>Expiry Tracking:</h3>
+            <div class="alert">Alert: Batch XYZ expires 30/09/2025</div>
+            <button>Notify</button>
+            <button>Generate Report</button>
+        </div>
+
+        <footer>
+            © 2025 RMS by [Your Org] | Version 2.0 | Data Retention: Compliant (7-14 years) | Contact Support | Privacy Policy (PDPA Compliant)
+        </footer>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tab");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+    </script>
+
+</body>
+</html>

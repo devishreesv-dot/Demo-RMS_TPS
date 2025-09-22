@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RMS — Customer Service & Accommodation (Full Mock UI)</title>
+  <style>
+    :root{
+      --bg:#f6f8fb; --panel:#ffffff; --muted:#6b7280; --accent:#0f6efd;
+      --card-shadow: 0 6px 18px rgba(15,24,40,0.06);
+      --gap:14px; --radius:10px; --maxw:1200px;
+      font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--bg);color:#111827}
+    .app{display:flex;min-height:100vh;align-items:flex-start;justify-content:center;padding:28px;}
+    .shell{width:100%;max-width:var(--maxw);display:grid;grid-template-columns:260px 1fr;gap:var(--gap)}
+    /* SIDEBAR */
+    .sidebar{background:linear-gradient(180deg,#ffffff, #fbfdff);border-radius:var(--radius);padding:20px;box-shadow:var(--card-shadow);height:calc(100vh - 56px);position:sticky;top:28px;display:flex;flex-direction:column;gap:10px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .brand .logo{background:linear-gradient(90deg,#0f6efd,#4f46e5);width:42px;height:42px;border-radius:8px;color:white;display:flex;align-items:center;justify-content:center;font-weight:800}
+    nav{margin-top:6px;display:flex;flex-direction:column;gap:6px}
+    nav a{padding:10px;border-radius:8px;color:var(--muted);text-decoration:none;display:flex;gap:8px;align-items:center}
+    nav a.active, nav a:hover{background:#eef2ff;color:#0f172a}
+    .user{margin-top:auto;padding-top:10px;border-top:1px dashed #eef2ff;display:flex;align-items:center;gap:10px}
+    .avatar{width:44px;height:44px;border-radius:8px;background:#eef2ff;display:flex;align-items:center;justify-content:center;color:#0f172a;font-weight:700}
+    /* MAIN */
+    .main{display:flex;flex-direction:column;gap:14px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .title{font-size:20px;font-weight:700}
+    .controls{display:flex;gap:8px;align-items:center}
+    .btn{background:var(--accent);color:white;padding:8px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid #dbeafe}
+    .tabs{display:flex;gap:8px;background:transparent;padding:6px;border-radius:10px}
+    .tab{padding:8px 12px;border-radius:8px;background:transparent;border:1px solid transparent;color:var(--muted);cursor:pointer;font-weight:600}
+    .tab.active{background:#eef2ff;color:var(--accent);border-color:#dbeafe}
+    /* content area */
+    .content{background:var(--panel);padding:18px;border-radius:12px;box-shadow:var(--card-shadow);min-height:480px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .full{grid-column:1/-1}
+    .card{background:linear-gradient(180deg,#fff,#fbfdff);padding:14px;border-radius:10px;border:1px solid #f1f5f9}
+    h3{margin:0 0 10px 0}
+    .form-grid{display:grid;grid-template-columns:180px 1fr;gap:10px 18px;align-items:center}
+    label{font-size:13px;color:var(--muted);display:block}
+    .input, select, textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6edf3;background:white;font-size:14px}
+    textarea{min-height:80px;resize:vertical}
+    .row{display:flex;gap:8px;align-items:center}
+    .small{width:120px}
+    .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+    .statbar{display:flex;gap:10px;align-items:center}
+    .stat{background:#f8fafc;padding:10px;border-radius:8px;min-width:120px;text-align:center}
+    .stat .num{font-weight:700;font-size:18px}
+    /* bed map */
+    .bedmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+    .bed{padding:10px;border-radius:8px;border:1px solid #eef2ff;background:#fff;display:flex;flex-direction:column;gap:6px;align-items:flex-start;cursor:pointer}
+    .bed.occupied{border-color:#fed7d7;background:#fff5f5}
+    .bed.vacant{border-color:#d1fae5;background:#f0fff7}
+    .bed.housekeeping{border-color:#fce7a9;background:#fffbeb}
+    .bed.maintenance{border-color:#e9d5ff;background:#f9f5ff}
+    .bed .meta{font-size:12px;color:var(--muted)}
+    .badge{padding:4px 8px;border-radius:999px;font-weight:700;font-size:12px}
+    .badge.green{background:#dcfce7;color:#166534}
+    .badge.red{background:#fee2e2;color:#9b1c1c}
+    .badge.yellow{background:#fff4e6;color:#92400e}
+    /* waiting list */
+    .waiting-item{display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;background:#fbfdff;border:1px solid #eef2ff}
+    /* responsive */
+    @media (max-width:980px){.shell{grid-template-columns:1fr} .sidebar{position:relative;height:auto} .grid{grid-template-columns:1fr} .form-grid{grid-template-columns:140px 1fr}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="shell" role="application" aria-label="RMS customer service">
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="brand"><div class="logo">R</div>RMS <small style="color:var(--muted);font-weight:600">Rehab & Accommodation</small></div>
+        <nav aria-label="Main Navigation">
+          <a class="active" href="#">📊 Dashboard</a>
+          <a href="#">👥 User & Role Management</a>
+          <a href="#">💳 Billing & Accounts</a>
+          <a href="#">🏥 Inventory</a>
+          <a href="#">🚗 Fleet</a>
+          <a href="#">🍽 Food Ordering</a>
+          <a href="#">📄 SOP</a>
+          <a href="#">❓ Support</a>
+        </nav>
+        <div class="user" role="region" aria-label="User">
+          <div class="avatar">GP</div>
+          <div style="flex:1">
+            <div style="font-weight:700">Admin — Gabby</div>
+            <div style="font-size:13px;color:var(--muted)">Notifications • 3</div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="topbar">
+          <div>
+            <div class="title">Customer Service Module</div>
+            <div style="font-size:13px;color:var(--muted)">Patient registration, admission & accommodation management</div>
+          </div>
+          <div class="controls">
+            <div class="tabs" role="tablist" aria-label="Module tabs">
+              <button class="tab active" data-tab="patient">Patient</button>
+              <button class="tab" data-tab="admission">Admission</button>
+              <button class="tab" data-tab="beds">Beds</button>
+              <button class="tab" data-tab="realtime">Realtime</button>
+            </div>
+            <button class="btn ghost" title="Search">🔎 Search</button>
+            <button class="btn" title="Save">Save</button>
+          </div>
+        </div>
+
+        <!-- PATIENT panel -->
+        <section class="content" id="panel-patient" role="region">
+          <div class="grid">
+            <div class="card full">
+              <h3>Registration Before & During Arrival</h3>
+              <div class="form-grid" aria-label="pre-arrival registration">
+                <label for="name">Full name</label><input id="name" class="input" placeholder="Ahmad Tan / Siti Aishah" />
+                <label for="idno">ID Number</label><input id="idno" class="input" placeholder="e.g. 990101-01-1234" />
+                <label for="age">Age</label><input id="age" class="input small" type="number" min="0" placeholder="32" />
+                <label for="contact">Contact No.</label><input id="contact" class="input" placeholder="+60 12-345 6789" />
+                <label for="refsource">Referral Source</label><input id="refsource" class="input" placeholder="PERKESO / Doctor / Self" />
+                <label for="refemail">Referral Email</label><input id="refemail" class="input" placeholder="referrer@example.com" type="email" />
+                <label for="refdate">Referral Date</label><input id="refdate" class="input" type="date" />
+                <label for="purpose">Purpose</label><input id="purpose" class="input" placeholder="Assessment / Rehab / Accommodation" />
+                <label for="regas">Register as</label>
+                <select id="regas" class="input"><option>Patient</option><option>Player (Sports Rehab)</option><option>Doctor</option></select>
+                <div></div>
+                <div style="display:flex;gap:8px;justify-content:flex-end">
+                  <button class="btn ghost" onclick="toast('Verification triggered')">Verify (Realtime)</button>
+                  <button class="btn" onclick="toast('Patient submitted')">Submit</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Financial Details (Guarantee Letter)</h3>
+              <div class="form-grid">
+                <label>Payer Type</label>
+                <select class="input"><option>Insurance</option><option>Company</option><option>Self-pay</option></select>
+                <label>Contact</label><input class="input" placeholder="Payer contact / company rep" />
+                <label>Pricing Policy / Reference</label><input class="input" placeholder="Policy No / Rate Card" />
+                <label>GL Date From → To</label>
+                <div style="display:flex;gap:8px"><input class="input" type="date" /><input class="input" type="date" /></div>
+                <label>Amount (RM)</label><input class="input small" type="number" placeholder="0.00" />
+                <label>Upload GL Document</label><input class="input" type="file" accept=".pdf,.docx" />
+                <div></div>
+                <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn">Attach & Save</button></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Profile & Demographics</h3>
+              <div class="form-grid">
+                <label>Profile Picture</label><input class="input" type="file" accept=".jpg,.png" />
+                <label>Consent Forms</label><input class="input" type="file" accept=".pdf,.docx" multiple />
+                <label>Date of Birth</label><input class="input" type="date" />
+                <label>Gender</label>
+                <select class="input"><option>Prefer not to say</option><option>Male</option><option>Female</option><option>Other</option></select>
+                <label>Ethnicity</label><input class="input" placeholder="e.g., Malay / Chinese / Indian" />
+                <label>Religion</label><input class="input" />
+                <label>Nationality</label><input class="input" />
+                <label>Occupation</label><input class="input" placeholder="Occupation / Employer" />
+                <label>OKU Card</label><input class="input" placeholder="OKU Card No (if applicable)" />
+                <label>Emergency Contact</label><input class="input" placeholder="Name • Relation • Phone" />
+                <label>How did you hear about us?</label><input class="input" placeholder="Referral / Web / Social / Other" />
+                <div></div>
+                <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn">Save Profile</button></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Carer Registration (up to 3)</h3>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+                  <input class="input" placeholder="Name" /><input class="input" placeholder="ID" /><input class="input" placeholder="Relation" />
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+                  <input class="input" placeholder="Contact No" /><input class="input" placeholder="Room No" />
+                  <select class="input"><option>Self-pay</option><option>Company</option></select>
+                </div>
+                <div style="display:flex;justify-content:flex-end"><button class="btn">Save Carers</button></div>
+              </div>
+            </div>
+
+            <div class="card full">
+              <h3>Customer Service — Appointments & Feedback</h3>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+                <div style="flex:1;min-width:260px">
+                  <label>Staff Actions</label>
+                  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost">Book</button><button class="btn ghost">Cancel</button><button class="btn ghost">Reschedule</button></div>
+                </div>
+                <div style="flex:1;min-width:260px">
+                  <label>Patient Actions (via Mobile App)</label>
+                  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost">Request Booking</button><button class="btn ghost">Request Change</button></div>
+                  <div style="font-size:12px;color:var(--muted);margin-top:6px">Patient requests subject to admin-configured approval rules.</div>
+                </div>
+                <div style="flex-basis:320px">
+                  <label>Feedback / Client Satisfaction</label>
+                  <textarea placeholder="Patient feedback..."></textarea>
+                  <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><label style="margin:0">Satisfaction (1-10)</label><input type="number" class="input small" min="1" max="10" /></div>
+                </div>
+              </div>
+              <div class="actions"><button class="btn">Submit</button></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMISSION panel -->
+        <section class="content" id="panel-admission" role="region" hidden>
+          <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap">
+            <div style="flex:1;min-width:300px" class="card">
+              <h3>Landing Dashboard</h3>
+              <div class="statbar" style="margin-top:8px">
+                <div class="stat"><div class="num" id="stat-bor">85%</div><div class="meta">Bed Occupancy Rate</div></div>
+                <div class="stat"><div class="num" id="stat-admitted">150</div><div class="meta">Admitted</div></div>
+                <div class="stat"><div class="num" id="stat-beds">50 / 200</div><div class="meta">Available / Total Beds</div></div>
+                <div class="stat"><div class="num" id="stat-waiting">20</div><div class="meta">Waiting List</div></div>
+              </div>
+              <div style="margin-top:12px;display:flex;gap:8px"><button class="btn ghost" onclick="configureMetrics()">Configure Metrics</button><button class="btn" onclick="refreshDashboard()">Refresh</button></div>
+            </div>
+
+            <div style="flex:1;min-width:300px" class="card">
+              <h3>Admission Workflow</h3>
+              <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                <button class="btn ghost" onclick="admitDecision('accept')">Accept</button>
+                <button class="btn ghost" onclick="admitDecision('reject')">Reject</button>
+                <button class="btn ghost" onclick="admitDecision('waitlist')">Waitlist</button>
+              </div>
+              <div style="margin-top:12px;font-size:13px;color:var(--muted)">If patient's record exists — data auto-populates. Otherwise manual registration required. Use bulk-accept to process multiple referrals quickly.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;display:grid;grid-template-columns:1fr 360px;gap:14px">
+            <div class="card">
+              <h3>Room & Bed Assignment</h3>
+              <div style="margin-top:8px" class="bedmap" aria-live="polite" id="admission-bedmap">
+                <!-- sample beds will be populated by JS -->
+              </div>
+              <div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn" onclick="assignSelected()">Assign Selected</button></div>
+            </div>
+
+            <div class="card">
+              <h3>Waiting List</h3>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px" id="waiting-list">
+                <!-- waiting list items populated by JS -->
+              </div>
+              <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="exportWaiting()">Export</button><button class="btn" onclick="managePriority()">Manage Priority Rules</button></div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px" class="card">
+            <h3>Check-Out Checklist</h3>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px;align-items:center">
+              <label><input type="checkbox" class="co-item" /> Final therapy sessions completed</label>
+              <label><input type="checkbox" class="co-item" /> Belongings returned</label>
+              <label><input type="checkbox" class="co-item" /> Medications reviewed</label>
+              <label><input type="checkbox" class="co-item" /> Transportation arranged</label>
+              <label><input type="checkbox" class="co-item" /> Discharge summary uploaded</label>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn" onclick="completeCheckout()">Complete Check-Out</button></div>
+          </div>
+        </section>
+
+        <!-- BEDS panel -->
+        <section class="content" id="panel-beds" role="region" hidden>
+          <div style="display:grid;grid-template-columns:1fr 360px;gap:14px">
+            <div class="card">
+              <h3>Bed Status Management</h3>
+              <div style="margin-top:8px" class="form-grid">
+                <label>Bed</label><input id="manage-bed" class="input" placeholder="e.g., Bed 101" />
+                <label>Status</label>
+                <select id="manage-status" class="input"><option>Vacant</option><option>Occupied</option><option>At Session</option><option>Home Leave</option><option>Housekeeping</option><option>Under Maintenance</option></select>
+                <label>Trigger</label><div class="row"><button class="btn ghost" onclick="setBedStatus()">Set</button><button class="btn ghost" onclick="toggleAuto()">Auto</button></div>
+                <label>Notes</label><textarea id="manage-notes" class="input" placeholder="Reason for maintenance / housekeeping notes"></textarea>
+                <div></div>
+                <div style="display:flex;justify-content:flex-end"><button class="btn" onclick="saveBedChanges()">Save</button></div>
+              </div>
+
+              <hr style="margin:14px 0;border:none;border-top:1px solid #f1f5f9" />
+              <h4>Bulk Operations</h4>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <button class="btn ghost" onclick="bulkSet('housekeeping')">Mark Housekeeping</button>
+                <button class="btn ghost" onclick="bulkSet('maintenance')">Mark Maintenance</button>
+                <button class="btn ghost" onclick="bulkSet('vacant')">Mark Vacant</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Triggers & Rules</h3>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+                <div style="font-size:13px;color:var(--muted)">Status Triggers (map events to bed states)</div>
+                <button class="btn ghost" onclick="triggerMap('vacant-occupied')">Vacant → Occupied</button>
+                <button class="btn ghost" onclick="triggerMap('occupied-session')">Occupied → At Session</button>
+                <button class="btn ghost" onclick="triggerMap('occupied-homeleave')">Occupied → Home Leave</button>
+                <button class="btn ghost" onclick="triggerMap('to-housekeeping')">Any → Housekeeping</button>
+                <hr style="margin:10px 0;border:none;border-top:1px solid #f1f5f9" />
+                <div style="font-size:13px;color:var(--muted)">Automatic Housekeeping Conditions</div>
+                <label><input type="checkbox" id="hk-extended" /> Extended vacancy (> X days)</label>
+                <label><input type="checkbox" id="hk-infection" /> Infection control protocol</label>
+                <div style="display:flex;justify-content:flex-end"><button class="btn" onclick="saveTriggers()">Save Rules</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- REALTIME panel -->
+        <section class="content" id="panel-realtime" role="region" hidden>
+          <div style="display:flex;gap:14px;flex-wrap:wrap">
+            <div class="card" style="flex:1;min-width:420px">
+              <h3>Real-Time Bed Layout</h3>
+              <div style="margin-top:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                <div style="display:flex;gap:8px;align-items:center">
+                  <div style="width:12px;height:12px;background:#f0fff7;border-radius:3px;border:1px solid #d1fae5"></div><div style="font-size:13px;color:var(--muted)">Vacant</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <div style="width:12px;height:12px;background:#fff5f5;border-radius:3px;border:1px solid #fed7d7"></div><div style="font-size:13px;color:var(--muted)">Occupied</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <div style="width:12px;height:12px;background:#fff4e6;border-radius:3px;border:1px solid #fee2b3"></div><div style="font-size:13px;color:var(--muted)">Housekeeping</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <div style="width:12px;height:12px;background:#f9f5ff;border-radius:3px;border:1px solid #e9d5ff"></div><div style="font-size:13px;color:var(--muted)">Maintenance</div>
+                </div>
+                <div style="margin-left:auto;display:flex;gap:8px"><button class="btn ghost" onclick="simulateUpdate()">Simulate Update</button><button class="btn" onclick="refreshRealtime()">Refresh</button></div>
+              </div>
+
+              <div style="margin-top:12px" id="realtime-grid" class="bedmap" aria-live="polite">
+                <!-- runtime populated -->
+              </div>
+              <div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn" onclick="exportLayout()">Export Layout</button></div>
+            </div>
+
+            <div class="card" style="width:360px">
+              <h3>Multi-site & Auto Charges</h3>
+              <div style="margin-top:8px" class="form-grid">
+                <label>Location Filter</label><input id="site-filter" class="input" placeholder="Site A / Site B" />
+                <label>Auto Charge Time</label><input id="auto-charge-time" class="input" type="time" value="00:00" />
+                <label>Auto Charge Enabled</label><select id="auto-charge-enabled" class="input"><option>On</option><option>Off</option></select>
+                <label>Room/Bed Types</label><input id="roomtypes" class="input" placeholder="Create / Delete types" />
+                <label>Default Daily Rate (RM)</label><input id="daily-rate" class="input small" type="number" placeholder="0.00" />
+                <label>Charge Mode</label><select id="charge-mode" class="input"><option>Auto</option><option>Manual</option></select>
+              </div>
+
+              <hr style="margin:12px 0;border:none;border-top:1px solid #f1f5f9" />
+              <h4>Recent Auto-Charge Log</h4>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+                <div style="font-size:13px;color:var(--muted)">2025-09-14 00:00 — Site A — 12 charges applied</div>
+                <div style="font-size:13px;color:var(--muted)">2025-09-13 00:00 — Site B — 8 charges applied</div>
+                <div style="display:flex;justify-content:flex-end"><button class="btn ghost" onclick="viewChargeLog()">View Full Log</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <footer style="text-align:center;padding:18px;font-size:13px;color:var(--muted)">
+    © 2025 RMS | Version 2.1 • PDPA Compliant • Data Retention 7–14 years
+  </footer>
+
+  <script>
+    /* Helper UI functions */
+    function toast(msg){ alert(msg); }
+    function configureMetrics(){ toast('Open metric configuration modal (mock)'); }
+    function refreshDashboard(){ toast('Dashboard refreshed'); }
+    function admitDecision(action){ toast('Admission decision: '+action); }
+    function assignSelected(){ toast('Assigning selected bed(s) to patient'); }
+    function exportWaiting(){ toast('Exported waiting list'); }
+    function managePriority(){ toast('Open priority rules (mock)'); }
+
+    /* Checkout enforcement */
+    function completeCheckout(){
+      const checks = document.querySelectorAll('.co-item');
+      let all = true;
+      checks.forEach(c=>{ if(!c.checked) all=false; });
+      if(!all){ alert('Please confirm all checklist items before final checkout.'); return; }
+      alert('Checkout completed — bed set to Housekeeping.');
+      // mimic state change (demo)
+    }
+
+    /* Bed management demo functions */
+    function setBedStatus(){ const bed = document.getElementById('manage-bed').value || 'Unknown'; const s = document.getElementById('manage-status').value; toast('Setting '+bed+' to '+s); }
+    function saveBedChanges(){ toast('Bed changes saved'); }
+    function toggleAuto(){ toast('Auto-trigger toggled (mock)'); }
+    function bulkSet(state){ toast('Bulk set beds to: '+state); }
+    function triggerMap(id){ toast('Trigger mapping: '+id); }
+    function saveTriggers(){ toast('Triggers saved'); }
+    function viewChargeLog(){ toast('Open full auto-charge log'); }
+
+    /* Realtime bed layout & sample data */
+    const sampleBeds = [
+      {id:'101', status:'vacant', meta:'Single'},
+      {id:'102', status:'occupied', meta:'Ahmad Tan · Stroke'},
+      {id:'103', status:'vacant', meta:'Requires Cleaning'},
+      {id:'104', status:'occupied', meta:'Siti Aishah · Rehab'},
+      {id:'105', status:'housekeeping', meta:'Just discharged'},
+      {id:'106', status:'maintenance', meta:'Broken frame'},
+      {id:'107', status:'vacant', meta:'Private'}
+    ];
+
+    function buildBedElement(b){
+      const el = document.createElement('div');
+      el.className = 'bed '+(b.status || 'vacant');
+      el.dataset.bed = b.id;
+      el.innerHTML = `<div style="display:flex;justify-content:space-between;width:100%"><strong>Bed ${b.id}</strong><span class="badge ${b.status==='vacant'?'green':b.status==='occupied'?'red':b.status==='housekeeping'?'yellow':'red'}">${b.status.charAt(0).toUpperCase()+b.status.slice(1)}</span></div><div class="meta">${b.meta}</div>`;
+      el.onclick = ()=>selectBed(el);
+      return el;
+    }
+    function populateRealtime(){
+      const grid = document.getElementById('realtime-grid');
+      grid.innerHTML = '';
+      sampleBeds.forEach(b=> grid.appendChild(buildBedElement(b)));
+    }
+    function populateAdmissionBeds(){
+      const map = document.getElementById('admission-bedmap');
+      map.innerHTML = '';
+      sampleBeds.forEach(b=> map.appendChild(buildBedElement(b)));
+    }
+    function populateWaiting(){
+      const list = document.getElementById('waiting-list');
+      list.innerHTML = '';
+      const items = [
+        {name:'Mohd Amir', priority:'High'}, {name:'Nur Fatin', priority:'Normal'}, {name:'Ali', priority:'Low'}
+      ];
+      items.forEach(i=>{
+        const div = document.createElement('div');
+        div.className='waiting-item';
+        div.innerHTML = `<div><strong>${i.name}</strong><div style="font-size:12px;color:var(--muted)">Priority: ${i.priority}</div></div><div><button class="btn ghost" onclick="assignFromWaiting('${i.name}',event)">Assign</button></div>`;
+        list.appendChild(div);
+      });
+    }
+
+    function selectBed(el){
+      // highlight selection
+      document.querySelectorAll('.bed').forEach(b=>b.style.outline='none');
+      el.style.outline='3px solid rgba(15,110,253,0.12)';
+      toast('Selected '+el.dataset.bed);
+    }
+
+    function assignFromWaiting(name, ev){
+      ev.stopPropagation();
+      toast('Assigning from waiting: '+name);
+    }
+
+    function simulateUpdate(){
+      // toggle a bed to housekeeping (demo)
+      sampleBeds[2].status = sampleBeds[2].status === 'vacant' ? 'housekeeping' : 'vacant';
+      populateRealtime();
+      toast('Simulated bed status update.');
+    }
+
+    function refreshRealtime(){ populateRealtime(); toast('Realtime refreshed'); }
+    function exportLayout(){ toast('Exported layout CSV (mock)'); }
+
+    /* Admission bed interactions */
+    function assignSelected(){ toast('Assign selected beds — open patient selector (mock)'); }
+
+    /* Initialize UI */
+    document.addEventListener('DOMContentLoaded', function(){
+      populateRealtime();
+      populateAdmissionBeds();
+      populateWaiting();
+
+      // tab switching
+      document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click', e=>{
+        document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+        const id = e.currentTarget.dataset.tab;
+        document.querySelectorAll('section.content').forEach(s=>s.hidden=true);
+        document.getElementById('panel-'+id).hidden = false;
+      }));
+    });
+  </script>
+</body>
+</html>

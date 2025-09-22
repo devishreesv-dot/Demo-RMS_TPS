@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>RMS — Disability Management Module (Wireframe)</title>
+<style>
+  :root{--blue:#0b78d1;--muted:#f4f6f8;--panel:#ffffff;--accent:#ff6b6b;--ok:#2bb673}
+  body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:var(--muted); color:#222}
+  header{position:fixed;top:0;left:0;right:0;height:64px;background:linear-gradient(90deg,var(--blue),#1673c7);color:#fff;display:flex;align-items:center;padding:10px 18px;z-index:1000;gap:12px}
+  .logo{font-weight:700;font-size:20px}
+  .dept-select{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.12);padding:6px 10px;border-radius:6px;color:#fff}
+  .global-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .btn{background:#fff;color:var(--blue);padding:8px 12px;border-radius:6px;border:none;cursor:pointer;font-weight:600}
+  .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.18)}
+  .btn.danger{background:var(--accent);color:#fff}
+  aside{position:fixed;top:64px;left:0;width:240px;height:calc(100vh - 64px);background:#fff;padding:18px;border-right:1px solid #e6e9ee;overflow:auto}
+  aside h4{margin:0 0 8px 0;font-size:13px;color:#555}
+  nav ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+  nav a{display:flex;gap:10px;align-items:center;padding:8px;border-radius:6px;color:#333;text-decoration:none}
+  nav a.active{background:linear-gradient(90deg,#eef7ff, #e6f1ff);font-weight:600;border:1px solid #cfe6ff}
+  main{margin-left:240px;padding:90px 28px 40px}
+  .card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+  .card{background:var(--panel);padding:14px;border-radius:8px;box-shadow:0 1px 2px rgba(16,24,40,0.03);border:1px solid #eef2f7}
+  .card h3{margin:0;font-size:18px}
+  .card p{margin:8px 0 0 0;color:#666;font-size:13px}
+  .tabs{display:flex;gap:8px;margin-bottom:12px}
+  .tab{padding:10px 14px;background:transparent;border-radius:8px;border:1px solid transparent;cursor:pointer}
+  .tab.active{background:#fff;border-color:#dceeff;box-shadow:0 1px 2px rgba(16,24,40,0.03)}
+  .panel{background:#fff;padding:16px;border-radius:8px;border:1px solid #eef2f7}
+  table{width:100%;border-collapse:collapse;margin-top:8px}
+  th,td{padding:10px;border-bottom:1px solid #f1f5f9;text-align:left;font-size:13px}
+  th{background:#fbfdff;font-weight:600}
+  .muted{color:#666;font-size:13px}
+  .badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#eef6ff;color:var(--blue);font-weight:700;font-size:12px}
+  .badge.warn{background:#fff6e6;color:#b06e00}
+  .badge.expired{background:#fff0f0;color:var(--accent)}
+  .controls{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+  input,select,textarea{padding:8px;border-radius:6px;border:1px solid #dbe6f3;width:100%;box-sizing:border-box}
+  .small{font-size:12px;color:#666}
+  .timeline{list-style:none;padding:0;margin:0}
+  .timeline li{background:#fff;padding:12px;border-radius:8px;border:1px solid #eef2f7;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+  .kpi{font-size:26px;font-weight:700}
+  .actions{display:flex;gap:8px}
+  footer{margin-top:24px;color:#777;font-size:12px}
+  /* responsive */
+  @media (max-width:1100px){.card-grid{grid-template-columns:repeat(2,1fr)}aside{width:200px}main{margin-left:200px}}
+  @media (max-width:700px){.card-grid{grid-template-columns:1fr}aside{display:none}main{margin-left:0;padding-top:120px}header{flex-wrap:wrap;height:auto;padding:12px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">RMS</div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <select class="dept-select" id="deptSelect" onchange="deptChanged()">
+      <option>Disability Management Department</option>
+      <option>Physiotherapy</option>
+      <option>Vocational Rehabilitation</option>
+      <option>Smart Rehabilitation</option>
+    </select>
+    <div class="muted" style="margin-left:8px;font-size:13px">Module: Disability Management</div>
+  </div>
+
+  <div class="global-actions">
+    <button class="btn" onclick="openModal('addCaseModal')">+ Add Case</button>
+    <button class="btn" onclick="openModal('newApptModal')">+ New Appointment</button>
+    <button class="btn ghost" onclick="openModal('issueGLModal')">Issue GL</button>
+    <button class="btn danger" onclick="openModal('emergencyModal')">Emergency Transfer</button>
+    <button class="btn ghost" onclick="window.print()">Print</button>
+  </div>
+</header>
+
+<aside>
+  <h4>Quick Navigation</h4>
+  <nav>
+    <ul>
+      <li><a href="#" class="active" onclick="showTab('dashboard')">📊 Dashboard</a></li>
+      <li><a href="#" onclick="showTab('cmLanding')">🧾 CM Landing</a></li>
+      <li><a href="#" onclick="showTab('appointments')">📅 Appointments</a></li>
+      <li><a href="#" onclick="showTab('referrals')">↗️ Referrals</a></li>
+      <li><a href="#" onclick="showTab('emergency')">🚨 Emergency Transfers</a></li>
+      <li><a href="#" onclick="showTab('postDischarge')">📲 Post-Discharge Monitoring</a></li>
+      <li><a href="#" onclick="showTab('reports')">📈 Reports</a></li>
+      <li><a href="#" onclick="showTab('settings')">⚙️ Settings</a></li>
+    </ul>
+  </nav>
+  <hr style="margin:12px 0">
+  <div class="small muted">Department Links</div>
+  <ul style="margin-top:8px">
+    <li><a href="#">Medical</a></li>
+    <li><a href="#">Nursing</a></li>
+    <li><a href="#">Physio</a></li>
+    <li><a href="#">Vocational</a></li>
+    <li><a href="#" style="font-weight:700">♿ Disability Management</a></li>
+  </ul>
+</aside>
+
+<main>
+
+  <!-- TABS -->
+  <div style="display:flex;gap:8px;margin-bottom:12px">
+    <div class="tab active" id="tabDashboard" onclick="showTab('dashboard')">Dashboard</div>
+    <div class="tab" id="tabCMLanding" onclick="showTab('cmLanding')">CM Landing</div>
+    <div class="tab" id="tabAppointments" onclick="showTab('appointments')">Appointments</div>
+    <div class="tab" id="tabReferrals" onclick="showTab('referrals')">Referrals</div>
+    <div class="tab" id="tabEmergency" onclick="showTab('emergency')">Emergency</div>
+    <div class="tab" id="tabPost" onclick="showTab('postDischarge')">Post-Discharge</div>
+    <div class="tab" id="tabReports" onclick="showTab('reports')">Reports</div>
+    <div class="tab" id="tabSettings" onclick="showTab('settings')">Settings</div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="panel">
+    <div class="card-grid">
+      <div class="card">
+        <h3>Active Cases</h3>
+        <p class="kpi" id="kpiActive">24</p>
+        <p class="small muted">Cases currently active in Disability Management</p>
+      </div>
+      <div class="card">
+        <h3>Pending Admissions</h3>
+        <p class="kpi" id="kpiPending">5</p>
+        <p class="small muted">Admissions awaiting GL or confirmation</p>
+      </div>
+      <div class="card">
+        <h3>GLs Expiring Soon</h3>
+        <p class="kpi" id="kpiGLExp">3</p>
+        <p class="small muted">Guarantee Letters near expiration</p>
+      </div>
+      <div class="card">
+        <h3>Upcoming Appointments (7d)</h3>
+        <p class="kpi" id="kpiAppts">18</p>
+        <p class="small muted">Appointments scheduled in next 7 days</p>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px">
+      <div style="flex:2">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3>Recent Activity</h3>
+            <div class="controls">
+              <input placeholder="Filter activity..." style="padding:8px;border-radius:6px;border:1px solid #e3eefc">
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Time</th><th>Event</th><th>Case/Patient</th><th>By</th><th>Notes</th></tr></thead>
+            <tbody id="activityTbl">
+              <!-- populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <h3>GL Expiry Alerts</h3>
+          <p class="small muted">Auto-alerts are generated based on configured lead time.</p>
+          <table>
+            <thead><tr><th>Patient</th><th>GL Expiry</th><th>Days Left</th><th>Referral Center</th><th>Action</th></tr></thead>
+            <tbody id="glExpiryTbl"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="flex:1">
+        <div class="panel">
+          <h3>Quick Filters</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+            <select id="filterStatus" onchange="applyFilters()">
+              <option value="">All statuses</option>
+              <option value="Active">Active</option>
+              <option value="Pending Admission">Pending Admission</option>
+              <option value="Discharged">Discharged</option>
+            </select>
+            <select id="filterCenter" onchange="applyFilters()">
+              <option value="">All Centers</option>
+              <option>PRPSB Main</option><option>Smart Partner - CityCare</option>
+            </select>
+            <button class="btn" onclick="showTab('referrals')">View Referrals</button>
+            <button class="btn ghost" onclick="showTab('reports')">Open Reports</button>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <h3>Top Alerts</h3>
+          <ul class="timeline" id="alertsList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CM Landing -->
+  <div id="cmLanding" class="panel" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Case Manager — Landing</h2>
+      <div class="actions">
+        <button class="btn" onclick="openModal('addNoteModal')">+ Add Case Note</button>
+        <button class="btn" onclick="openModal('issueGLModal')">Issue GL</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:12px">
+      <div style="flex:1">
+        <div class="panel">
+          <h3>Search / Select Patient</h3>
+          <input placeholder="Search by name, ID, NIC..." id="patientSearch" oninput="searchPatient()">
+          <table style="margin-top:8px">
+            <thead><tr><th>Patient ID</th><th>Name</th><th>Status</th><th>Last Visit</th></tr></thead>
+            <tbody id="patientList"></tbody>
+          </table>
+        </div>
+      </div>
+      <div style="flex:2">
+        <div class="panel" id="patientProfile" style="min-height:320px">
+          <h3 id="pName">Select a patient</h3>
+          <div id="pSummary" style="display:none">
+            <div style="display:flex;justify-content:space-between;gap:12px">
+              <div style="flex:2">
+                <p><strong>Case ID:</strong> <span id="pCase">DM-1023</span></p>
+                <p><strong>Current Status:</strong> <span id="pStatus">Active</span></p>
+                <p><strong>GL:</strong> <span id="pGL">GL-789 (Valid until <span id="pGLExp"></span>)</span></p>
+                <p><strong>Primary Diagnosis:</strong> <span id="pDiag">Right below-knee amputation</span></p>
+                <p><strong>Employment:</strong> <span id="pEmp">Factory Worker — Employer: ABC Industries</span></p>
+              </div>
+              <div style="flex:1;text-align:right">
+                <div class="badge" id="pBadge">Active</div>
+                <div style="margin-top:8px" class="small muted">Last updated: <span id="pUpdated"></span></div>
+              </div>
+            </div>
+
+            <hr style="margin:12px 0">
+
+            <h4>Initial Assessment (summary)</h4>
+            <p id="pAssess" class="small muted"></p>
+
+            <h4 style="margin-top:8px">Configurable Case Notes</h4>
+            <div id="caseNotes" style="max-height:180px;overflow:auto"></div>
+
+            <div style="margin-top:10px;display

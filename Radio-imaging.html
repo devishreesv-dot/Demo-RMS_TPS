@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RMS - Radio-imaging Department</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+        header { background-color: #007bff; color: white; padding: 10px; display: flex; justify-content: space-between; align-items: center; }
+        nav { background-color: #333; color: white; width: 250px; height: 100vh; position: fixed; padding: 10px; overflow-y: auto; }
+        nav ul { list-style-type: none; padding: 0; }
+        nav ul li { margin-bottom: 10px; }
+        nav ul li a { color: white; text-decoration: none; }
+        main { margin-left: 270px; padding: 20px; }
+        footer { background-color: #333; color: white; text-align: center; padding: 10px; position: fixed; bottom: 0; width: 100%; }
+        .tab-links { display: flex; background-color: #ddd; flex-wrap: wrap; }
+        .tab-links button { background-color: inherit; border: none; padding: 10px 20px; cursor: pointer; }
+        .tab-links button.active { background-color: #fff; }
+        .tab-content { display: none; background-color: white; padding: 20px; border: 1px solid #ddd; }
+        .tab-content.active { display: block; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        table th, table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        form { max-width: 600px; }
+        form label { display: block; margin-bottom: 5px; }
+        form input, form select, form textarea { width: 100%; padding: 8px; margin-bottom: 10px; }
+        .alert { color: red; font-weight: bold; }
+        .required::after { content: " *"; color: red; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>RMS</h1>
+        <div>
+            <span>User: Radiologist Oscar</span>
+            <span>Notifications 🔔 (0)</span>
+            <span>Logout</span>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#">📊 Dashboard (Home)</a></li>
+            <li><a href="#">👥 User & Role Management</a></li>
+            <li><a href="#">💰 Billing & Accounts</a></li>
+            <li><a href="#">🏥 Inventory & Medical Store</a></li>
+            <li><a href="#">🚗 Fleet & Logistics</a></li>
+            <li><a href="#">🍽 Food Ordering Module</a></li>
+            <li><a href="#">📄 SOP & Guidelines</a></li>
+            <li><a href="#">❓ User Help/Support</a></li>
+        </ul>
+
+        <h3>Clinical/Department Links</h3>
+        <ul>
+            <li><a href="#">🏨 Medical Department</a></li>
+            <li><a href="#">🩹 Nursing Department</a></li>
+            <li><a href="#">🦿 Prosthetics & Orthotics</a></li>
+            <li><a href="#">👂 Audiology</a></li>
+            <li><a href="#">👁 Optometry & Vision Rehab</a></li>
+            <li><a href="#">🥗 Dietetics</a></li>
+            <li><a href="#">🧠 Clinical Psychology</a></li>
+            <li><a href="#">🗣 Speech Therapy</a></li>
+            <li><a href="#">💪 Physiotherapy/Occupational Therapy</a></li>
+            <li><a href="#">🤖 Smart Rehabilitation</a></li>
+            <li><a href="#">♿ Disability Management</a></li>
+            <li><a href="#">🛠 Vocational Rehabilitation</a></li>
+            <li><a href="#">🚑 Urgent Care</a></li>
+            <li><a href="#">🧪 Lab/Diagnostics</a></li>
+            <li><a href="#" style="font-weight: bold;">📷 Radio-Imaging</a></li>
+            <li><a href="#">🏪 Dispensary</a></li>
+            <li><a href="#">🏥 Clinic/Daycare/Neurophysiology</a></li>
+            <li><a href="#">👥 Customer Service</a></li>
+        </ul>
+
+        <h3>System Settings</h3>
+        <ul>
+            <li><a href="#">⚙️ System Admin</a></li>
+            <li><a href="#">📈 Analytics/BI Dashboards</a></li>
+            <li><a href="#">🔄 Integrations (APIs, HL7-FHIR)</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1>Radio-imaging Department Module</h1>
+        <p>Manage imaging workflows, integrations, reports, and analytics. Current Date: September 22, 2025. Location: Main Hospital, Mumbai. Role: Radiologist (Edit/View Permissions for TPS-integrated features).</p>
+
+        <div class="tab-links">
+            <button class="active" onclick="openTab(event, 'appointment')">a. Appointment Scheduling</button>
+            <button onclick="openTab(event, 'allergy')">b. Allergy Warning</button>
+            <button onclick="openTab(event, 'vitals')">c. Vital Signs</button>
+            <button onclick="openTab(event, 'equipment')">d. Equipment Integration</button>
+            <button onclick="openTab(event, 'uploads')">e. Uploads & Imports</button>
+            <button onclick="openTab(event, 'reports')">f. Imaging Reports & Annotations</button>
+            <button onclick="openTab(event, 'ai')">g. AI Integration</button>
+            <button onclick="openTab(event, 'second-opinion')">h. Second Opinion</button>
+            <button onclick="openTab(event, 'report-gen')">i. Report Generation Integration</button>
+            <button onclick="openTab(event, 'dept-integration')">j. Department Integration</button>
+            <button onclick="openTab(event, 'classifications')">k. Classifications</button>
+            <button onclick="openTab(event, 'dashboard')">l. Statistical Dashboard</button>
+            <button onclick="openTab(event, 'kpi')">m. Individual KPI Tracking</button>
+        </div>
+
+        <div id="appointment" class="tab-content active">
+            <h2>a. Appointment Scheduling</h2>
+            <p>Schedule imaging sessions with calendar integration and billing triggers.</p>
+            <form onsubmit="validateAppointment(event)">
+                <label class="required">Patient Name:</label>
+                <input type="text" id="patientName" placeholder="e.g., John Doe" required>
+                <label class="required">Imaging Type:</label>
+                <select id="imagingType" required>
+                    <option value="">Select Type</option>
+                    <option>X-Ray</option>
+                    <option>MRI</option>
+                    <option>CT Scan</option>
+                    <option>Ultrasound</option>
+                </select>
+                <label class="required">Date/Time:</label>
+                <input type="datetime-local" id="apptDate" min="2025-09-22T00:00" required>
+                <button type="submit">Schedule</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Appt ID</th><th>Patient</th><th>Type</th><th>Date/Time</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>RI-APP-001</td><td>John Doe</td><td>X-Ray</td><td>2025-09-22 14:00</td><td>Scheduled</td><td>Edit | Cancel</td></tr>
+                    <tr><td>RI-APP-002</td><td>Jane Smith</td><td>MRI</td><td>2025-09-23 10:30</td><td>Pending</td><td>Edit | Cancel</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Date must be today (2025-09-22) or future. Patient name alphanumeric only.</p>
+        </div>
+
+        <div id="allergy" class="tab-content">
+            <h2>b. Allergy Warning (on Landing Page)</h2>
+            <p>Prominent display of patient allergies from EMR.</p>
+            <div class="alert">Critical Allergy Alert for Patient PAT-001: Penicillin (Severe), Contrast Dye (Mild Reaction)</div>
+            <form>
+                <label>Add Allergy:</label>
+                <input type="text" placeholder="e.g., Nuts">
+                <button type="submit">Add</button>
+            </form>
+            <p>Data Validation: Allergy entries must be non-empty strings, flagged in red across system.</p>
+        </div>
+
+        <div id="vitals" class="tab-content">
+            <h2>c. Vital Signs</h2>
+            <p>Integrated vital signs display with abnormality highlights.</p>
+            <table>
+                <thead>
+                    <tr><th>Vital</th><th>Value</th><th>Range</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Blood Pressure</td><td>130/85</td><td>90-140/60-90</td><td>Normal</td></tr>
+                    <tr><td>Heart Rate</td><td>92 bpm</td><td>60-100</td><td>Normal</td></tr>
+                    <tr style="color: red;"><td>Temperature</td><td>38.5°C</td><td>36-37.5</td><td>Abnormal</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Values auto-flagged if outside range (e.g., temp >37.5°C in red).</p>
+        </div>
+
+        <div id="equipment" class="tab-content">
+            <h2>d. Equipment Integration</h2>
+            <p>Supports integration with X-Ray, MRI, CT, Ultrasound across sites.</p>
+            <form>
+                <label class="required">Equipment:</label>
+                <select required>
+                    <option>X-Ray</option>
+                    <option>MRI</option>
+                    <option>CT Scan</option>
+                    <option>Ultrasound</option>
+                </select>
+                <label>Location:</label>
+                <select>
+                    <option>Main Hospital, Mumbai</option>
+                    <option>Satellite Centre, Delhi</option>
+                </select>
+                <button type="submit">Connect & Sync</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Equipment ID</th><th>Type</th><th>Location</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>EQU-001</td><td>X-Ray</td><td>Mumbai</td><td>Connected</td></tr>
+                    <tr><td>EQU-002</td><td>MRI</td><td>Delhi</td><td>Offline</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Only supported types allowed; location must match user access.</p>
+        </div>
+
+        <div id="uploads" class="tab-content">
+            <h2>e. Uploads & Imports</h2>
+            <p>Scan/upload external reports, images, videos from USB/CD.</p>
+            <form>
+                <label class="required">File Type:</label>
+                <select required>
+                    <option>Report (PDF)</option>
+                    <option>Image (JPG/PNG)</option>
+                    <option>Video (MP4)</option>
+                </select>
+                <label>Upload File:</label>
+                <input type="file" accept=".pdf,.jpg,.png,.mp4">
+                <button type="submit">Upload</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>File ID</th><th>Type</th><th>Source</th><th>Upload Date</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>UP-001</td><td>PDF Report</td><td>External Scan</td><td>2025-09-22</td><td>View | Delete</td></tr>
+                    <tr><td>UP-002</td><td>JPG Image</td><td>USB Import</td><td>2025-09-21</td><td>View | Delete</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: File size <=50MB, accepted formats only.</p>
+        </div>
+
+        <div id="reports" class="tab-content">
+            <h2>f. Imaging Reports & Annotations</h2>
+            <p>Generate/manage reports with comment sections and annotations.</p>
+            <form>
+                <label class="required">Report ID:</label>
+                <input type="text" placeholder="e.g., REP-001" required>
+                <label>Annotations/Comments:</label>
+                <textarea placeholder="e.g., No abnormalities detected."></textarea>
+                <button type="submit">Save Report</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Report ID</th><th>Patient</th><th>Annotations</th><th>Date</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>REP-001</td><td>John Doe</td><td>Fracture at left arm</td><td>2025-09-22</td><td>Edit | Export</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Report ID unique, alphanumeric; comments max 2000 chars.</p>
+        </div>
+
+        <div id="ai" class="tab-content">
+            <h2>g. AI Integration</h2>
+            <p>AI-powered tools for image analysis.</p>
+            <form>
+                <label class="required">Image File ID:</label>
+                <input type="text" placeholder="e.g., IMG-001" required>
+                <button type="submit">Analyze with AI</button>
+            </form>
+            <p>Sample AI Output: Detected anomaly - Possible tumor (Confidence: 92%). Interpretation: Recommend follow-up MRI.</p>
+            <p>Data Validation: File ID must correspond to existing image.</p>
+        </div>
+
+        <div id="second-opinion" class="tab-content">
+            <h2>h. Second Opinion</h2>
+            <p>Request from PRPSB network radiologists.</p>
+            <form>
+                <label class="required">Report ID:</label>
+                <input type="text" placeholder="e.g., REP-001" required>
+                <label>Panel Radiologist:</label>
+                <select required>
+                    <option>Dr. Alice (PRPSB Network)</option>
+                    <option>Dr. Bob (PRPSB Network)</option>
+                </select>
+                <button type="submit">Request Opinion</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Request ID</th><th>Status</th><th>Response</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>SO-001</td><td>Pending</td><td>N/A</td></tr>
+                    <tr><td>SO-002</td><td>Received</td><td>Confirms fracture</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Only valid report IDs; panel limited to network members.</p>
+        </div>
+
+        <div id="report-gen" class="tab-content">
+            <h2>i. Report Generation Integration</h2>
+            <p>Integrate with medical reports, discharge summaries.</p>
+            <form>
+                <label>Report Type:</label>
+                <select>
+                    <option>Medical Report</option>
+                    <option>Discharge Summary</option>
+                </select>
+                <label>Link Imaging Report ID:</label>
+                <input type="text" placeholder="e.g., REP-001">
+                <button type="submit">Integrate & Generate</button>
+            </form>
+            <p>Sample Integrated Output: Discharge Summary includes X-Ray REP-001: No issues.</p>
+            <p>Data Validation: Ensure linked ID exists in system.</p>
+        </div>
+
+        <div id="dept-integration" class="tab-content">
+            <h2>j. Department Integration</h2>
+            <p>Support holistic case management with other depts.</p>
+            <table>
+                <thead>
+                    <tr><th>Department</th><th>Integration Type</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Medical</td><td>Results Sharing</td><td>Active</td></tr>
+                    <tr><td>Nursing</td><td>Alerts Sync</td><td>Active</td></tr>
+                    <tr><td>Urgent Care</td><td>Real-time Orders</td><td>Active</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Integrations auto-checked for API connectivity.</p>
+        </div>
+
+        <div id="classifications" class="tab-content">
+            <h2>k. ICD-10/ICD-11, ICF, ICHI Classification</h2>
+            <p>Assign classifications to reports.</p>
+            <form>
+                <label>Search Classification:</label>
+                <input type="text" placeholder="e.g., S52.5 (Fracture of radius)">
+                <button type="submit">Assign</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Code</th><th>Type</th><th>Description</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>S52.5</td><td>ICD-11</td><td>Fracture of lower end of radius</td><td>Edit | Remove</td></tr>
+                    <tr><td>b710.2</td><td>ICF</td><td>Mobility of joint functions</td><td>Edit | Remove</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Codes validated against master libraries; multiple selections allowed.</p>
+        </div>
+
+        <div id="dashboard" class="tab-content">
+            <h2>l. Statistical Dashboard</h2>
+            <p>Department-wide stats.</p>
+            <table>
+                <thead>
+                    <tr><th>Metric</th><th>Value (Today: 2025-09-22)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Scans Performed</td><td>28</td></tr>
+                    <tr><td>Avg Report Time</td><td>32 min</td></tr>
+                    <tr><td>Equipment Utilization</td><td>75%</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Metrics aggregated from logged data; real-time updates.</p>
+        </div>
+
+        <div id="kpi" class="tab-content">
+            <h2>m. Individual KPI Tracking</h2>
+            <p>Personal performance tracking.</p>
+            <table>
+                <thead>
+                    <tr><th>KPI</th><th>Your Value</th><th>Target</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Reports Issued</td><td>15</td><td>20</td><td>On Track</td></tr>
+                    <tr><td>AI Usage Rate</td><td>80%</td><td>70%</td><td>Exceeded</td></tr>
+                    <tr style="color: red;"><td>Turnaround Time</td><td>40 min</td><td>30 min</td><td>Needs Improvement</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: KPIs calculated from user-specific logs; flags for below target.</p>
+        </div>
+    </main>
+
+    <footer>
+        © 2025 RMS by [Your Org] | Version 2.0 | Data Retention: Compliant (7-14 years) | Contact Support | Privacy Policy (PDPA Compliant)
+    </footer>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].className = tabcontent[i].className.replace(" active", "");
+            }
+            tablinks = document.getElementsByClassName("tab-links")[0].getElementsByTagName("button");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).className += " active";
+            evt.currentTarget.className += " active";
+        }
+
+        function validateAppointment(event) {
+            event.preventDefault();
+            const dateInput = document.getElementById('apptDate').value;
+            const today = new Date('2025-09-22T00:00');
+            const selectedDate = new Date(dateInput);
+            if (selectedDate < today) {
+                alert('Date must be today or future.');
+                return;
+            }
+            // Additional validations can be added
+            alert('Appointment scheduled successfully.');
+        }
+    </script>
+
+</body>
+</html>

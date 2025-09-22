@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RMS - Urgent Care Department</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+        header { background-color: #007bff; color: white; padding: 10px; display: flex; justify-content: space-between; align-items: center; }
+        nav { background-color: #333; color: white; width: 250px; height: 100vh; position: fixed; padding: 10px; overflow-y: auto; }
+        nav ul { list-style-type: none; padding: 0; }
+        nav ul li { margin-bottom: 10px; }
+        nav ul li a { color: white; text-decoration: none; }
+        main { margin-left: 270px; padding: 20px; }
+        footer { background-color: #333; color: white; text-align: center; padding: 10px; position: fixed; bottom: 0; width: 100%; }
+        .tab-links { display: flex; background-color: #ddd; flex-wrap: wrap; }
+        .tab-links button { background-color: inherit; border: none; padding: 10px 20px; cursor: pointer; }
+        .tab-links button.active { background-color: #fff; }
+        .tab-content { display: none; background-color: white; padding: 20px; border: 1px solid #ddd; }
+        .tab-content.active { display: block; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        table th, table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        form { max-width: 600px; }
+        form label { display: block; margin-bottom: 5px; }
+        form input, form select, form textarea { width: 100%; padding: 8px; margin-bottom: 10px; }
+        .alert { color: red; font-weight: bold; }
+        .required::after { content: " *"; color: red; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>RMS</h1>
+        <div>
+            <span>User: Urgent Care Pat</span>
+            <span>Notifications 🔔 (0)</span>
+            <span>Logout</span>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#">📊 Dashboard (Home)</a></li>
+            <li><a href="#">👥 User & Role Management</a></li>
+            <li><a href="#">💰 Billing & Accounts</a></li>
+            <li><a href="#">🏥 Inventory & Medical Store</a></li>
+            <li><a href="#">🚗 Fleet & Logistics</a></li>
+            <li><a href="#">🍽 Food Ordering Module</a></li>
+            <li><a href="#">📄 SOP & Guidelines</a></li>
+            <li><a href="#">❓ User Help/Support</a></li>
+        </ul>
+
+        <h3>Clinical/Department Links</h3>
+        <ul>
+            <li><a href="#">🏨 Medical Department</a></li>
+            <li><a href="#">🩹 Nursing Department</a></li>
+            <li><a href="#">🦿 Prosthetics & Orthotics</a></li>
+            <li><a href="#">👂 Audiology</a></li>
+            <li><a href="#">👁 Optometry & Vision Rehab</a></li>
+            <li><a href="#">🥗 Dietetics</a></li>
+            <li><a href="#">🧠 Clinical Psychology</a></li>
+            <li><a href="#">🗣 Speech Therapy</a></li>
+            <li><a href="#">💪 Physiotherapy/Occupational Therapy</a></li>
+            <li><a href="#">🤖 Smart Rehabilitation</a></li>
+            <li><a href="#">♿ Disability Management</a></li>
+            <li><a href="#">🛠 Vocational Rehabilitation</a></li>
+            <li><a href="#" style="font-weight: bold;">🚑 Urgent Care</a></li>
+            <li><a href="#">🧪 Lab/Diagnostics</a></li>
+            <li><a href="#">📷 Radio-Imaging</a></li>
+            <li><a href="#">🏪 Dispensary</a></li>
+            <li><a href="#">🏥 Clinic/Daycare/Neurophysiology</a></li>
+            <li><a href="#">👥 Customer Service</a></li>
+        </ul>
+
+        <h3>System Settings</h3>
+        <ul>
+            <li><a href="#">⚙️ System Admin</a></li>
+            <li><a href="#">📈 Analytics/BI Dashboards</a></li>
+            <li><a href="#">🔄 Integrations (APIs, HL7-FHIR)</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1>Urgent Care Department Module</h1>
+        <p>Manage urgent care workflows, triage, integrations, and analytics. Current Date: September 22, 2025. Location: Satellite Centre, Chennai. Role: Urgent Care Staff (Edit/View Permissions for TPS-integrated features).</p>
+
+        <div class="tab-links">
+            <button class="active" onclick="openTab(event, 'a')">a) Appointment Scheduling</button>
+            <button onclick="openTab(event, 'b')">b) Configurable Clinical Entry</button>
+            <button onclick="openTab(event, 'c')">c) Allergy Warning</button>
+            <button onclick="openTab(event, 'd')">d) Vital Signs</button>
+            <button onclick="openTab(event, 'e')">e) Lab / Diagnostic Investigations</button>
+            <button onclick="openTab(event, 'f')">f) Radio-imaging</button>
+            <button onclick="openTab(event, 'g')">g) Medication: inventory, dispensing</button>
+            <button onclick="openTab(event, 'h')">h) System link with equipment for session reporting</button>
+            <button onclick="openTab(event, 'i')">i) ICD-10/ ICD-11, ICF, and ICHI Classification</button>
+            <button onclick="openTab(event, 'j')">j) Outcome measures & analytics</button>
+            <button onclick="openTab(event, 'k')">k) Configurable clinical charts and assessment report</button>
+            <button onclick="openTab(event, 'l')">l) Device and media integration</button>
+            <button onclick="openTab(event, 'm')">m) Procedure Module</button>
+            <button onclick="openTab(event, 'n')">n) Consent</button>
+            <button onclick="openTab(event, 'o')">o) Reporting and report generation</button>
+            <button onclick="openTab(event, 'p')">p) Rehabilitation Action Plan (RAP)</button>
+            <button onclick="openTab(event, 'q')">q) Prescription of Equipment, etc.</button>
+            <button onclick="openTab(event, 'r')">r) Automated Referral Management System</button>
+            <button onclick="openTab(event, 's')">s) Integration with other departments</button>
+            <button onclick="openTab(event, 't')">t) Configurable department specific module</button>
+            <button onclick="openTab(event, 'u')">u) Inventory</button>
+            <button onclick="openTab(event, 'v')">v) Family conference</button>
+            <button onclick="openTab(event, 'w')">w) Community integration program</button>
+            <button onclick="openTab(event, 'x')">x) Telerehabilitation & Teleconsultation</button>
+            <button onclick="openTab(event, 'y')">y) Hospital/clinic appointment schedule and reminder</button>
+            <button onclick="openTab(event, 'z')">z) Rehabilitation schedule</button>
+            <button onclick="openTab(event, 'aa')">aa) Statistical Dashboard</button>
+            <button onclick="openTab(event, 'bb')">bb) Individual KPI Tracking</button>
+        </div>
+
+        <div id="a" class="tab-content active">
+            <h2>a) Appointment Scheduling</h2>
+            <p>Schedule urgent care appointments with priority tagging.</p>
+            <form onsubmit="validateAppointment(event)">
+                <label class="required">Patient ID:</label>
+                <input type="text" id="patientIdA" placeholder="e.g., PAT001" required>
+                <label class="required">Priority:</label>
+                <select id="priority" required>
+                    <option>High</option>
+                    <option>Medium</option>
+                    <option>Low</option>
+                </select>
+                <label class="required">Date/Time:</label>
+                <input type="datetime-local" id="apptDateA" min="2025-09-22T00:00" required>
+                <button type="submit">Schedule</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Appt ID</th><th>Patient</th><th>Priority</th><th>Date/Time</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>UC-APP-001</td><td>John Doe</td><td>High</td><td>2025-09-22 15:00</td><td>Scheduled</td><td>Edit | Cancel</td></tr>
+                    <tr><td>UC-APP-002</td><td>Jane Smith</td><td>Medium</td><td>2025-09-23 09:00</td><td>Pending</td><td>Edit | Cancel</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Patient ID alphanumeric, date today or future.</p>
+        </div>
+
+        <div id="b" class="tab-content">
+            <h2>b) Configurable Clinical Entry</h2>
+            <p>Customizable forms for history, examination, notes.</p>
+            <form>
+                <label class="required">Note Type:</label>
+                <select required>
+                    <option>History</option>
+                    <option>Examination</option>
+                    <option>Management</option>
+                </select>
+                <label>Details:</label>
+                <textarea placeholder="e.g., Patient reports chest pain."></textarea>
+                <button type="submit">Save Entry</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Entry ID</th><th>Type</th><th>Details</th><th>Date</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>CE-001</td><td>History</td><td>Acute onset pain</td><td>2025-09-22</td><td>Edit</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Details max 5000 chars, required fields filled.</p>
+        </div>
+
+        <div id="c" class="tab-content">
+            <h2>c) Allergy Warning (on Landing Page)</h2>
+            <p>Display and manage allergy alerts.</p>
+            <div class="alert">Allergy Alert: Aspirin (Anaphylaxis), Latex</div>
+            <form>
+                <label>Add Allergy:</label>
+                <input type="text" placeholder="e.g., Penicillin">
+                <button type="submit">Add</button>
+            </form>
+            <p>Data Validation: Non-empty strings, auto-flagged in EMR.</p>
+        </div>
+
+        <div id="d" class="tab-content">
+            <h2>d) Vital Signs</h2>
+            <p>Capture and display vitals with flagging.</p>
+            <table>
+                <thead>
+                    <tr><th>Vital</th><th>Value</th><th>Range</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>BP</td><td>140/90</td><td>90-140/60-90</td><td>High</td></tr>
+                    <tr style="color: red;"><td>O2 Sat</td><td>92%</td><td>95-100</td><td>Abnormal</td></tr>
+                </tbody>
+            </table>
+            <form>
+                <label>Add Vital:</label>
+                <input type="text" placeholder="e.g., BP: 120/80">
+                <button type="submit">Record</button>
+            </form>
+            <p>Data Validation: Numeric values within physiological ranges.</p>
+        </div>
+
+        <div id="e" class="tab-content">
+            <h2>e) Lab / Diagnostic Investigations</h2>
+            <p>Order and view lab results.</p>
+            <form>
+                <label class="required">Test Type:</label>
+                <select required>
+                    <option>Blood Test</option>
+                    <option>Urine Analysis</option>
+                </select>
+                <button type="submit">Order</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Test ID</th><th>Type</th><th>Result</th><th>Date</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>LAB-001</td><td>Blood</td><td>Normal</td><td>2025-09-22</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Results parsed via HL7, abnormalities flagged.</p>
+        </div>
+
+        <div id="f" class="tab-content">
+            <h2>f) Radio-imaging</h2>
+            <p>Order and integrate imaging results.</p>
+            <form>
+                <label class="required">Imaging Type:</label>
+                <select required>
+                    <option>X-Ray</option>
+                    <option>CT</option>
+                </select>
+                <button type="submit">Order</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Image ID</th><th>Type</th><th>Result</th><th>Date</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>IMG-001</td><td>X-Ray</td><td>No fracture</td><td>2025-09-22</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Integration via PACS, auto-routing.</p>
+        </div>
+
+        <div id="g" class="tab-content">
+            <h2>g) Medication: inventory, dispensing</h2>
+            <p>Manage and dispense medications.</p>
+            <form>
+                <label class="required">Medication:</label>
+                <input type="text" placeholder="e.g., Ibuprofen" required>
+                <label>Quantity:</label>
+                <input type="number" min="1">
+                <button type="submit">Dispense</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Med ID</th><th>Name</th><th>Stock</th><th>Dispensed</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>MED-001</td><td>Ibuprofen</td><td>100</td><td>10</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Stock check before dispensing, quantity positive integer.</p>
+        </div>
+
+        <div id="h" class="tab-content">
+            <h2>h) System link with equipment for session reporting</h2>
+            <p>Integrate equipment data for reports.</p>
+            <form>
+                <label>Equipment ID:</label>
+                <input type="text" placeholder="e.g., EQ-001">
+                <button type="submit">Sync Data</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Session ID</th><th>Equipment</th><th>Data</th><th>Date</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>SES-001</td><td>Monitor</td><td>HR: 80</td><td>2025-09-22</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: API framework ensures secure data.</p>
+        </div>
+
+        <div id="i" class="tab-content">
+            <h2>i) ICD-10/ ICD-11, ICF, and ICHI Classification</h2>
+            <p>Assign codes to cases.</p>
+            <form>
+                <label>Code Search:</label>
+                <input type="text" placeholder="e.g., J00 (Acute nasopharyngitis)">
+                <button type="submit">Assign</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Code</th><th>Type</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>J00</td><td>ICD-10</td><td>Acute nasopharyngitis</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Codes from master libraries.</p>
+        </div>
+
+        <div id="j" class="tab-content">
+            <h2>j) Outcome measures & analytics</h2>
+            <p>Track outcomes with analytics.</p>
+            <table>
+                <thead>
+                    <tr><th>Measure</th><th>Score</th><th>Analytics</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Pain Scale</td><td>5/10</td><td>Improved 20%</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Scores numeric, within scale.</p>
+        </div>
+
+        <div id="k" class="tab-content">
+            <h2>k) Configurable clinical charts and assessment report</h2>
+            <p>Custom charts for assessments.</p>
+            <form>
+                <label>Chart Type:</label>
+                <select>
+                    <option>Flow Chart</option>
+                    <option>Assessment Report</option>
+                </select>
+                <button type="submit">Generate</button>
+            </form>
+            <p>Sample: Triage Flow - Stable.</p>
+            <p>Data Validation: Templates configurable.</p>
+        </div>
+
+        <div id="l" class="tab-content">
+            <h2>l) Device and media integration</h2>
+            <p>Upload/integrate media from devices.</p>
+            <form>
+                <label>Upload Media:</label>
+                <input type="file">
+                <button type="submit">Integrate</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Media ID</th><th>Type</th><th>Date</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>MED-001</td><td>Photo</td><td>2025-09-22</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: File formats: JPG, MP4, size <50MB.</p>
+        </div>
+
+        <div id="m" class="tab-content">
+            <h2>m) Procedure Module: intubation, etc.</h2>
+            <p>Manage procedures like intubation.</p>
+            <form>
+                <label class="required">Procedure:</label>
+                <select required>
+                    <option>Intubation</option>
+                    <option>Ventilation</option>
+                    <option>Nebulizer</option>
+                    <option>Swab</option>
+                </select>
+                <button type="submit">Record</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Proc ID</th><th>Type</th><th>Outcome</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>PROC-001</td><td>Nebulizer</td><td>Successful</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Templates ensure all fields filled.</p>
+        </div>
+
+        <div id="n" class="tab-content">
+            <h2>n) Consent</h2>
+            <p>Manage digital consents.</p>
+            <form>
+                <label class="required">Consent Type:</label>
+                <select required>
+                    <option>Procedure</option>
+                    <option>Treatment</option>
+                </select>
+                <button type="submit">Obtain Consent</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Consent ID</th><th>Type</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>CONS-001</td><td>Procedure</td><td>Signed</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Digital signature required.</p>
+        </div>
+
+        <div id="o" class="tab-content">
+            <h2>o) Reporting and report generation</h2>
+            <p>Generate structured reports.</p>
+            <form>
+                <label>Report Type:</label>
+                <select>
+                    <option>Initial</option>
+                    <option>Progress</option>
+                </select>
+                <button type="submit">Generate</button>
+            </form>
+            <p>Sample Report: Patient stable, discharged.</p>
+            <p>Data Validation: Auto-populated from entries.</p>
+        </div>
+
+        <div id="p" class="tab-content">
+            <h2>p) Rehabilitation Action Plan (RAP)</h2>
+            <p>Initiate and manage RAP.</p>
+            <form>
+                <label>Plan Details:</label>
+                <textarea placeholder="e.g., Follow-up physio."></textarea>
+                <button type="submit">Create RAP</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>RAP ID</th><th>Details</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>RAP-001</td><td>Rest and meds</td><td>Active</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Linked to EMR.</p>
+        </div>
+
+        <div id="q" class="tab-content">
+            <h2>q) Prescription of Equipment, Orthotics, etc.</h2>
+            <p>Prescribe aids and devices.</p>
+            <form>
+                <label class="required">Item:</label>
+                <input type="text" placeholder="e.g., Crutches" required>
+                <button type="submit">Prescribe</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Pres ID</th><th>Item</th><th>Date</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>PRE-001</td><td>Wheelchair</td><td>2025-09-22</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Inventory check.</p>
+        </div>
+
+        <div id="r" class="tab-content">
+            <h2>r) Automated Referral Management System</h2>
+            <p>Automate referrals.</p>
+            <form>
+                <label>To Department:</label>
+                <select>
+                    <option>Medical</option>
+                    <option>Physio</option>
+                </select>
+                <button type="submit">Refer</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Ref ID</th><th>To Dept</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>REF-001</td><td>Medical</td><td>Pending</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Trigger rules applied.</p>
+        </div>
+
+        <div id="s" class="tab-content">
+            <h2>s) Integration with other department for holistic case management</h2>
+            <p>Shared views with other depts.</p>
+            <table>
+                <thead>
+                    <tr><th>Dept</th><th>Integration</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Nursing</td><td>Notes Share</td><td>Active</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Role-based access.</p>
+        </div>
+
+        <div id="t" class="tab-content">
+            <h2>t) Configurable department specific module/program e.g., fall prevention</h2>
+            <p>Custom programs like isolation protocol.</p>
+            <form>
+                <label>Program:</label>
+                <select>
+                    <option>Fall Prevention</option>
+                    <option>Isolation Protocol</option>
+                </select>
+                <button type="submit">Activate</button>
+            </form>
+            <p>Sample: Fall Risk - High, measures applied.</p>
+            <p>Data Validation: Configurable fields.</p>
+        </div>
+
+        <div id="u" class="tab-content">
+            <h2>u) Inventory</h2>
+            <p>Manage urgent care inventory.</p>
+            <table>
+                <thead>
+                    <tr><th>Item</th><th>Stock</th><th>Alerts</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Gloves</td><td>200</td><td>Low</td></tr>
+                </tbody>
+            </table>
+            <form>
+                <label>Update Stock:</label>
+                <input type="number">
+                <button type="submit">Update</button>
+            </form>
+            <p>Data Validation: Positive integers, low stock alerts.</p>
+        </div>
+
+        <div id="v" class="tab-content">
+            <h2>v) Family conference</h2>
+            <p>Schedule and document conferences.</p>
+            <form>
+                <label>Date:</label>
+                <input type="date">
+                <button type="submit">Schedule</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Conf ID</th><th>Date</th><th>Notes</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>CONF-001</td><td>2025-09-23</td><td>Discussed care</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Future dates.</p>
+        </div>
+
+        <div id="w" class="tab-content">
+            <h2>w) Community integration program</h2>
+            <p>Manage community programs.</p>
+            <form>
+                <label>Program Details:</label>
+                <textarea></textarea>
+                <button type="submit">Enroll</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Prog ID</th><th>Details</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>COMM-001</td><td>Support Group</td><td>Active</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Partner registry check.</p>
+        </div>
+
+        <div id="x" class="tab-content">
+            <h2>x) Telerehabilitation & Teleconsultation</h2>
+            <p>Manage remote sessions.</p>
+            <form>
+                <label>Session Type:</label>
+                <select>
+                    <option>Teleconsult</option>
+                    <option>Telerehab</option>
+                </select>
+                <button type="submit">Start</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Sess ID</th><th>Type</th><th>Date</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>TELE-001</td><td>Consult</td><td>2025-09-22</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Video infra consent.</p>
+        </div>
+
+        <div id="y" class="tab-content">
+            <h2>y) Hospital/clinic appointment schedule and reminder</h2>
+            <p>Manage schedules with reminders.</p>
+            <table>
+                <thead>
+                    <tr><th>Appt ID</th><th>Date</th><th>Reminder</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>HOSP-001</td><td>2025-09-24</td><td>Sent</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Auto-reminders 24h prior.</p>
+        </div>
+
+        <div id="z" class="tab-content">
+            <h2>z) Rehabilitation schedule</h2>
+            <p>Schedule rehab sessions.</p>
+            <form>
+                <label>Date:</label>
+                <input type="datetime-local">
+                <button type="submit">Schedule</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Sched ID</th><th>Date</th><th>Type</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>REHAB-001</td><td>2025-09-25</td><td>Physio</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Recurrence support.</p>
+        </div>
+
+        <div id="aa" class="tab-content">
+            <h2>aa) Statistical Dashboard</h2>
+            <p>Dept stats overview.</p>
+            <table>
+                <thead>
+                    <tr><th>Metric</th><th>Value</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Cases Today</td><td>45</td></tr>
+                    <tr><td>Avg Wait Time</td><td>15 min</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: Real-time aggregation.</p>
+        </div>
+
+        <div id="bb" class="tab-content">
+            <h2>bb) Individual KPI Tracking</h2>
+            <p>Personal KPIs.</p>
+            <table>
+                <thead>
+                    <tr><th>KPI</th><th>Value</th><th>Target</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Cases Handled</td><td>10</td><td>12</td></tr>
+                    <tr><td>Triage Time</td><td>5 min</td><td>10 min</td></tr>
+                </tbody>
+            </table>
+            <p>Data Validation: User-specific logs.</p>
+        </div>
+    </main>
+
+    <footer>
+        © 2025 RMS by [Your Org] | Version 2.0 | Data Retention: Compliant (7-14 years) | Contact Support | Privacy Policy (PDPA Compliant)
+    </footer>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].className = tabcontent[i].className.replace(" active", "");
+            }
+            tablinks = document.getElementsByClassName("tab-links")[0].getElementsByTagName("button");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).className += " active";
+            evt.currentTarget.className += " active";
+        }
+
+        function validateAppointment(event) {
+            event.preventDefault();
+            const patientId = document.getElementById('patientIdA').value;
+            if (!/^[A-Z0-9]+$/.test(patientId)) {
+                alert('Patient ID must be alphanumeric uppercase.');
+                return;
+            }
+            const dateInput = document.getElementById('apptDateA').value;
+            const today = new Date('2025-09-22T00:00');
+            const selectedDate = new Date(dateInput);
+            if (selectedDate < today) {
+                alert('Date must be today or future.');
+                return;
+            }
+            alert('Appointment scheduled.');
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RMS - User Support Module</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+        header { background-color: #007bff; color: white; padding: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: bold; }
+        .user-info { display: flex; align-items: center; }
+        .user-info span { margin-right: 10px; }
+        .sidebar { width: 250px; background-color: #343a40; color: white; position: fixed; height: 100%; padding: 20px; overflow-y: auto; }
+        .sidebar a { color: white; text-decoration: none; display: block; margin-bottom: 10px; }
+        .sidebar h3 { margin-top: 20px; color: #ccc; }
+        .main-content { margin-left: 250px; padding: 20px; }
+        .module-header { background-color: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .module-header h1 { margin: 0; }
+        .actions { margin-top: 10px; }
+        .actions button { margin-right: 10px; padding: 10px 15px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .tabs { display: flex; margin-bottom: 20px; }
+        .tabs button { padding: 10px 20px; background-color: #e9ecef; border: none; cursor: pointer; margin-right: 5px; border-radius: 4px 4px 0 0; }
+        .tabs button.active { background-color: #ffffff; border-bottom: 2px solid #007bff; }
+        .content-section { background-color: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        table th, table td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        table th { background-color: #f8f9fa; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        footer { background-color: #343a40; color: white; text-align: center; padding: 10px; position: fixed; bottom: 0; width: 100%; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">RMS</div>
+        <div class="user-info">
+            <span>User: System Admin</span>
+            <span>Notifications 🔔 (0)</span>
+            <button>Logout</button>
+        </div>
+    </header>
+
+    <div class="sidebar">
+        <a href="#">📊 Dashboard (Home)</a>
+        <a href="#">👥 User & Role Management</a>
+        <a href="#">💰 Billing & Accounts</a>
+        <a href="#">🏥 Inventory & Medical Store</a>
+        <a href="#">🚗 Fleet & Logistics</a>
+        <a href="#">🍽 Food Ordering Module</a>
+        <a href="#">📄 SOP & Guidelines</a>
+        <a href="#">❓ User Help/Support</a>
+
+        <h3>Clinical/Department Links</h3>
+        <a href="#">🏨 Medical Department</a>
+        <a href="#">🩹 Nursing Department</a>
+        <a href="#">🦿 Prosthetics & Orthotics</a>
+        <a href="#">👂 Audiology</a>
+        <a href="#">👁 Optometry & Vision Rehab</a>
+        <a href="#">🥗 Dietetics</a>
+        <a href="#">🧠 Clinical Psychology</a>
+        <a href="#">🗣 Speech Therapy</a>
+        <a href="#">💪 Physiotherapy/Occupational Therapy</a>
+        <a href="#">🤖 Smart Rehabilitation</a>
+        <a href="#">♿ Disability Management</a>
+        <a href="#">🛠 Vocational Rehabilitation</a>
+        <a href="#">🚑 Urgent Care</a>
+        <a href="#">🧪 Lab/Diagnostics</a>
+        <a href="#">📷 Radio-Imaging</a>
+        <a href="#">🏪 Dispensary</a>
+        <a href="#">🏥 Clinic/Daycare/Neurophysiology</a>
+        <a href="#">👥 Customer Service</a>
+
+        <h3>System Settings</h3>
+        <a href="#">⚙️ System Admin</a>
+        <a href="#">📈 Analytics/BI Dashboards</a>
+        <a href="#">🔄 Integrations (APIs, HL7-FHIR)</a>
+    </div>
+
+    <div class="main-content">
+        <div class="module-header">
+            <h1>User Support Module</h1>
+            <p>Manage trouble/support tickets and incident reports for RMS. Track statuses, assign handlers, and integrate facilities tickets with Subcon via JSON. Tailored for Neuro Rehabilitation Centre support.</p>
+            <div class="actions">
+                <button>Create New Ticket</button>
+                <button>Report Incident</button>
+                <button>Export Reports</button>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="active">Tickets List</button>
+            <button>Incidents List</button>
+            <button>Analytics & Dashboards</button>
+            <button>Create/Update Ticket</button>
+        </div>
+
+        <div class="content-section">
+            <!-- Tickets List Section -->
+            <h2>Tickets List (Searchable & Editable)</h2>
+            <input type="text" placeholder="Search Tickets..." style="width: 100%; padding: 10px; margin-bottom: 20px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Assignee</th>
+                        <th>Priority</th>
+                        <th>Last Updated</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>TKT001</td>
+                        <td>EEG Machine Malfunction</td>
+                        <td>Facilities</td>
+                        <td>In Progress</td>
+                        <td>Tech Support Bob</td>
+                        <td>High</td>
+                        <td>Sep 18, 2025</td>
+                        <td>View | Edit | Delete</td>
+                    </tr>
+                    <tr>
+                        <td>TKT002</td>
+                        <td>Therapy Planning Tool Error</td>
+                        <td>IT Support</td>
+                        <td>New</td>
+                        <td>IT Admin Alice</td>
+                        <td>Medium</td>
+                        <td>Sep 17, 2025</td>
+                        <td>View | Edit | Delete</td>
+                    </tr>
+                    <tr>
+                        <td>TKT003</td>
+                        <td>Patient Fall Incident</td>
+                        <td>Clinical Workflow</td>
+                        <td>Solved</td>
+                        <td>Nurse Carol</td>
+                        <td>Urgent</td>
+                        <td>Sep 15, 2025</td>
+                        <td>View | Edit | Delete</td>
+                    </tr>
+                    <!-- Add more rows as needed -->
+                </tbody>
+            </table>
+
+            <!-- Create/Update Ticket Form (Hidden by default, shown on tab switch) -->
+            <div style="display: none;" id="create-update-form">
+                <h2>Create/Update Ticket</h2>
+                <form>
+                    <div class="form-group">
+                        <label for="title">Title:</label>
+                        <input type="text" id="title" placeholder="Enter ticket title">
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description:</label>
+                        <textarea id="description" rows="4" placeholder="Enter detailed description"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category:</label>
+                        <select id="category">
+                            <option>IT Support</option>
+                            <option>Facilities</option>
+                            <option>Clinical Workflow</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="priority">Priority:</label>
+                        <select id="priority">
+                            <option>Low</option>
+                            <option>Medium</option>
+                            <option>High</option>
+                            <option>Urgent</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="assignee">Assignee:</label>
+                        <select id="assignee">
+                            <option>Tech Support Bob</option>
+                            <option>IT Admin Alice</option>
+                            <!-- Add more options from user list -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Status:</label>
+                        <select id="status">
+                            <option>New</option>
+                            <option>In Progress</option>
+                            <option>Solved</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="attachment">Attachment:</label>
+                        <input type="file" id="attachment">
+                    </div>
+                    <button type="submit">Save Ticket</button>
+                </form>
+            </div>
+
+            <!-- Incidents List Section (Hidden by default) -->
+            <div style="display: none;" id="incidents-list">
+                <h2>Incidents List</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Incident ID</th>
+                            <th>Type</th>
+                            <th>Severity</th>
+                            <th>Date</th>
+                            <th>Involved</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>INC001</td>
+                            <td>Safety</td>
+                            <td>4</td>
+                            <td>Sep 16, 2025</td>
+                            <td>Patient ID: PT123, Nurse Frank</td>
+                            <td>View | Edit</td>
+                        </tr>
+                        <!-- Add more rows -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Analytics Section (Hidden by default) -->
+            <div style="display: none;" id="analytics">
+                <h2>Analytics & Dashboards</h2>
+                <p>Ticket Status Breakdown</p>
+                <div style="height: 200px; background-color: #e9ecef; margin-bottom: 20px;">[Pie Chart Placeholder: 40% New, 30% In Progress, 30% Solved]</div>
+                <p>Incident Trends</p>
+                <div style="height: 200px; background-color: #e9ecef; margin-bottom: 20px;">[Line Chart Placeholder]</div>
+                <button>Generate Report</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 RMS by [Your Org] | Version 2.0 | Data Retention: Compliant (7-14 years) | Contact Support | Privacy Policy (PDPA Compliant)
+    </footer>
+
+</body>
+</html>

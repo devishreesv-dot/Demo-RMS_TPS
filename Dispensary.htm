@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RMS - Dispensary Department (Complete Wireframe)</title>
+  <style>
+    :root{
+      --primary:#007bff;
+      --muted:#f4f7fa;
+      --sidebar:#e9ecef;
+      --card:#ffffff;
+      --text:#222;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--muted);color:var(--text);font-family: "Segoe UI", Roboto, Arial, sans-serif;}
+    header{
+      position:fixed;left:0;right:0;top:0;height:60px;background:var(--primary);color:white;
+      display:flex;align-items:center;gap:12px;padding:0 18px;z-index:1000;
+    }
+    .logo{font-weight:700;font-size:20px}
+    .search{flex:1}
+    .search input{width:100%;padding:8px;border-radius:6px;border:none}
+    .user-info{display:flex;align-items:center;gap:12px;font-size:13px}
+    aside{
+      position:fixed;top:60px;left:0;bottom:0;width:260px;background:var(--sidebar);padding:18px;overflow:auto;
+    }
+    aside h4{margin:12px 0 8px;font-size:14px}
+    aside ul{list-style:none;padding:0;margin:0}
+    aside li{margin:6px 0}
+    aside a{display:block;padding:8px;border-radius:6px;color:var(--text);text-decoration:none}
+    aside a.active{background:var(--primary);color:#fff}
+    main{margin-left:260px;padding:80px 28px 28px;box-sizing:border-box}
+    .page-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+    .card{background:var(--card);border-radius:8px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:14px}
+    .grid{display:grid;gap:12px}
+    .cols-3{grid-template-columns:repeat(3,1fr)}
+    .cols-2{grid-template-columns:repeat(2,1fr)}
+    .small{font-size:13px;color:#555}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{padding:8px;border-bottom:1px solid #eee;text-align:left;vertical-align:middle}
+    th{background:#fafafa;font-weight:600}
+    .btn{background:var(--primary);color:#fff;padding:8px 12px;border-radius:6px;border:none;cursor:pointer}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#f1f7ff;color:var(--primary);font-weight:600}
+    .alert{background:#fff4e5;border-left:4px solid #ffb84d;padding:8px;border-radius:6px}
+    .danger{background:#fff0f0;border-left:4px solid #ff6b6b;padding:8px;border-radius:6px;color:#7a1b1b}
+    .muted{color:#666;font-size:13px}
+    .section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .input,select,textarea{padding:8px;border-radius:6px;border:1px solid #d8dee9;width:100%}
+    .tiny{font-size:12px;color:#666}
+    .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+    .tab{padding:8px 12px;border-radius:6px;background:#eef3fb;color:var(--primary);cursor:pointer}
+    .tab.active{background:var(--primary);color:#fff}
+    .right-col{width:320px}
+    .flex{display:flex;gap:8px;align-items:center}
+    .badge{background:#eef5ff;color:var(--primary);padding:6px 10px;border-radius:6px;font-weight:600}
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.35);display:none;align-items:center;justify-content:center;z-index:2000}
+    .modal{width:880px;max-width:95%;background:white;border-radius:8px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,0.2)}
+    .modal .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .close{background:#eee;border:none;border-radius:6px;padding:6px 8px;cursor:pointer}
+    /* responsive */
+    @media (max-width:1000px){
+      aside{width:200px}
+      main{margin-left:200px}
+      .cols-3{grid-template-columns:1fr}
+      .cols-2{grid-template-columns:1fr}
+      .right-col{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">RMS</div>
+    <div class="search"><input id="globalSearch" placeholder="Search patients, rx numbers, medicines, SPUB..."></div>
+    <div class="user-info small">
+      <div>Admin: Aisha Rahman</div>
+      <div>Notifications (3)</div>
+      <button class="btn" onclick="alert('Logging out (mock)')">Logout</button>
+    </div>
+  </header>
+
+  <aside>
+    <h4>Main</h4>
+    <ul>
+      <li><a href="#" class="active">🏪 Dispensary</a></li>
+      <li><a href="#">🧪 Lab/Diagnostics</a></li>
+      <li><a href="#">📷 Radio-Imaging</a></li>
+      <li><a href="#">💰 Billing</a></li>
+      <li><a href="#">👥 Users</a></li>
+      <li><a href="#">⚙️ Settings</a></li>
+    </ul>
+
+    <h4 style="margin-top:14px">Clinical Links</h4>
+    <ul>
+      <li><a href="#">🩺 Medical</a></li>
+      <li><a href="#">🩹 Nursing</a></li>
+      <li><a href="#">💪 Rehab</a></li>
+    </ul>
+
+    <h4 style="margin-top:14px">Locations</h4>
+    <ul>
+      <li><a href="#">Main Hospital, Kuala Lumpur</a></li>
+      <li><a href="#">Satellite Penang</a></li>
+      <li><a href="#">City Clinic, Singapore</a></li>
+      <li><a href="#">Community Hub, Jakarta</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <div class="page-title">
+      <div>
+        <h1 style="margin:0">Dispensary — Department Wireframe</h1>
+        <div class="tiny">Sample data • 22 Sep 2025 • Multi-site demo</div>
+      </div>
+      <div class="flex">
+        <div class="tiny">Site:</div>
+        <select id="siteSelect" class="input" style="width:220px">
+          <option>Main Hospital, Kuala Lumpur</option>
+          <option>Satellite Centre, Penang</option>
+          <option>City Clinic, Singapore</option>
+          <option>Community Hub, Jakarta</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Tabs for dispensary -->
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+      <div id="tabBar" class="tabs">
+        <div class="tab active" data-tab="dashboard" onclick="switchTab('dashboard')">Dashboard</div>
+        <div class="tab" data-tab="appointments" onclick="switchTab('appointments')">Appointments</div>
+        <div class="tab" data-tab="prescriptions" onclick="switchTab('prescriptions')">Prescriptions</div>
+        <div class="tab" data-tab="inventory" onclick="switchTab('inventory')">Inventory</div>
+        <div class="tab" data-tab="spub" onclick="switchTab('spub')">SPUB</div>
+        <div class="tab" data-tab="dispensing" onclick="switchTab('dispensing')">Dispensing</div>
+        <div class="tab" data-tab="reports" onclick="switchTab('reports')">Reports</div>
+        <div class="tab" data-tab="users" onclick="switchTab('users')">Users</div>
+        <div class="tab" data-tab="settings" onclick="switchTab('settings')">Settings</div>
+      </div>
+      <div style="margin-left:auto" class="flex">
+        <button class="btn" onclick="exportCSV()">Export CSV</button>
+        <button class="btn" onclick="openModal('newRx')">New E-Prescription</button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD TAB -->
+    <div id="dashboard" class="tabPanel">
+      <div class="grid cols-3">
+        <div class="card">
+          <div class="section-header">
+            <div><strong>Today's Appointments</strong><div class="tiny">24 Sep 2025 — 09:00–17:00</div></div>
+            <div class="tiny">4 scheduled</div>
+          </div>
+          <table>
+            <thead><tr><th>Time</th><th>Patient</th><th>Type</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>09:30</td><td>Maria Gonzales</td><td>Collect Rx</td><td><button class="btn" onclick="viewPatient('Maria Gonzales')">Open</button></td></tr>
+              <tr><td>10:00</td><td>Kazuki Tanaka</td><td>New Rx</td><td><button class="btn" onclick="viewPatient('Kazuki Tanaka')">Open</button></td></tr>
+              <tr><td>10:30</td><td>Amina Yusuf</td><td>SPUB Pickup</td><td><button class="btn" onclick="viewPatient('Amina Yusuf')">Open</button></td></tr>
+              <tr><td>11:00</td><td>Dr. Lars Müller (collect)</td><td>Prescriber</td><td><button class="btn" onclick="viewPatient('Lars Müller')">Open</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <div><strong>Patient Safety Alerts (Landing)</strong><div class="tiny">Allergy & interaction summary</div></div>
+            <div class="tiny">Auto-check enabled</div>
+          </div>
+          <div class="alert"><strong>Allergy:</strong> Maria Gonzales — <em>Penicillin</em> (Rash/Angioedema). Show visibly and block ordering of beta-lactams.</div>
+          <div style="margin-top:10px" class="alert"><strong>Interaction:</strong> Atorvastatin + Clarithromycin — increased myopathy risk. Pop-up at prescribe.</div>
+          <div style="margin-top:10px" class="tiny">Quick actions: <button class="btn" onclick="openModal('vitals')">View Vitals</button> <button class="btn" onclick="openModal('labs')">View Labs</button></div>
+        </div>
+
+        <div class="card">
+          <div class="section-header"><div><strong>Inventory Snapshot</strong><div class="tiny">Low stock / Expiry highlights</div></div><div class="tiny">As of 22 Sep 2025</div></div>
+          <table>
+            <thead><tr><th>Item</th><th>Stock</th><th>Expiry</th></tr></thead>
+            <tbody>
+              <tr><td>Metformin 500 mg</td><td>420</td><td>2027-03-01</td></tr>
+              <tr><td>Paracetamol 500 mg</td><td>120</td><td>2026-11-15</td></tr>
+              <tr><td>Amoxicillin 500 mg</td><td>0 (Low)</td><td>—</td></tr>
+              <tr><td>Insulin Glargine</td><td>32</td><td>2025-12-05</td></tr>
+            </tbody>
+          </table>
+          <div class="tiny" style="margin-top:8px">Alerts: <span style="color:#c44747">1 expired</span> • <span style="color:#c47a14">2 low stock</span></div>
+        </div>
+      </div>
+
+      <div class="grid cols-2" style="margin-top:12px">
+        <div class="card">
+          <div class="section-header"><strong>Recent Dispensary Activity</strong><div class="tiny">Last 7 days</div></div>
+          <table>
+            <thead><tr><th>Date</th><th>Rx#</th><th>Patient</th><th>Items</th></tr></thead>
+            <tbody>
+              <tr><td>20 Sep 2025</td><td>RX-2025-441</td><td>Siti Nur</td><td>Paracetamol x30</td></tr>
+              <tr><td>19 Sep 2025</td><td>RX-2025-438</td><td>Kamal Singh</td><td>Metformin x60</td></tr>
+              <tr><td>18 Sep 2025</td><td>RX-2025-430</td><td>Omar Haddad</td><td>Warfarin x28</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="section-header"><strong>SPUB Queue (summary)</strong><div class="tiny">Malaysia coordination</div></div>
+          <table>
+            <thead><tr><th>Ref</th><th>Patient</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>SPUB-2025-089</td><td>Amina Yusuf</td><td>Ready for pickup</td></tr>
+              <tr><td>SPUB-2025-091</td><td>Siti Nur</td><td>Awaiting payment</td></tr>
+              <tr><td>SPUB-2025-095</td><td>Kamal Singh</td><td>In transit</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPOINTMENTS TAB -->
+    <div id="appointments" class="tabPanel" style="display:none">
+      <div class="card">
+        <div class="section-header"><strong>Appointments — Full calendar list</strong><div class="tiny">Filter by site / type</div></div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <select id="apptType" class="input" style="width:220px">
+            <option>All Types</option><option>Collect Rx</option><option>New Rx</option><option>SPUB Pickup</option>
+          </select>
+          <input type="date" id="apptDate" class="input" style="width:180px" value="2025-09-24"/>
+          <button class="btn" onclick="filterAppointments()">Filter</button>
+          <button class="btn" onclick="newAppointment()">New Appointment</button>
+        </div>
+        <table>
+          <thead><tr><th>Time</th><th>Patient</th><th>Type</th><th>Prescriber</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>09:30</td><td>Maria Gonzales</td><td>Collect Rx</td><td>-</td><td>Bring ID</td></tr>
+            <tr><td>10:00</td><td>Kazuki Tanaka</td><td>New Rx</td><td>Dr. Hana Sato</td><td>New prescription</td></tr>
+            <tr><td>10:30</td><td>Amina Yusuf</td><td>SPUB Pickup</td><td>-</td><td>Pickup code sent to mobile</td></tr>
+            <tr><td>11:00</td><td>Dr. Lars Müller</td><td>Prescriber</td><td>—</td><td>Doctor collecting sample meds</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PRESCRIPTIONS TAB -->
+    <div id="prescriptions" class="tabPanel" style="display:none">
+      <div class="card">
+        <div class="section-header"><strong>Active Prescriptions</strong><div class="tiny">Search by Rx#, patient, medicine</div></div>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <input id="rxSearch" class="input" placeholder="Search Rx# / Patient / Medicine" />
+          <button class="btn" onclick="searchRx()">Search</button>
+          <button class="btn" onclick="openModal('newRx')">Create New Rx</button>
+        </div>
+        <table>
+          <thead><tr><th>Rx#</th><th>Patient</th><th>Items</th><th>Prescribed</th><th>Status</th></tr></thead>
+          <tbody id="rxTable">
+            <tr><td>RX-2025-447</td><td>Kazuki Tanaka</td><td>Metformin 500 mg x60</td><td>21 Sep 2025 • Dr. Hana Sato</td><td>Ready to Dispense</td></tr>
+            <tr><td>RX-2025-441</td><td>Siti Nur</td><td>Paracetamol 500 mg x30</td><td>20 Sep 2025 • Dr. Ahmad</td><td>Dispensed</td></tr>
+            <tr><td>RX-2025-430</td><td>Omar Haddad</td><td>Warfarin 3 mg x28</td><td>18 Sep 2025 • Dr. Lim</td><td>Hold (INR)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- INVENTORY TAB -->
+    <div id="inventory" class="tabPanel" style="display:none">
+      <div class="card">
+        <div class="section-header"><strong>Medication Inventory</strong><div class="tiny">Real-time balances & expiry</div></div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <input id="invSearch" class="input" placeholder="Search medicine name or SKU" />
+          <button class="btn" onclick="searchInventory()">Search</button>
+          <button class="btn" onclick="openModal('stockMove')">Transfer Stock</button>
+          <button class="btn" onclick="openModal('order')">Create Purchase Order</button>
+        </div>
+        <table>
+          <thead><tr><th>Medicine</th><th>SKU</th><th>Location</th><th>Balance</th><th>Expiry</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td>Metformin 500 mg</td><td>MED-MET-500</td><td>Main Hospital - Dispensary</td><td>420</td><td>2027-03-01</td><td><button class="btn" onclick="openModal('stockMove')">Transfer</button></td></tr>
+            <tr><td>Paracetamol 500 mg</td><td>MED-PARA-500</td><td>Satellite - Penang</td><td>120</td><td>2026-11-15</td><td><button class="btn" onclick="openModal('order')">Order</button></td></tr>
+            <tr><td>Amoxicillin 500 mg</td><td>MED-AMX-500</td><td>Main Hospital - Pharmacy</td><td>0</td><td>—</td><td><button class="btn" onclick="openModal('order')">Order</button></td></tr>
+            <tr><td>Insulin Glargine</td><td>MED-INS-GLA</td><td>City Clinic - Singapore</td><td>32</td><td>2025-12-05</td><td><button class="btn" onclick="openModal('stockMove')">Transfer</button></td></tr>
+          </tbody>
+        </table>
+        <div class="tiny" style="margin-top:8px">Auto-reorder: threshold set per item. Expiry notifications: 90/30/7 days.</div>
+      </div>
+    </div>
+
+    <!-- SPUB TAB -->
+    <div id="spub" class="tabPanel" style="display:none">
+      <div class="card">
+        <div class="section-header"><strong>SPUB Management</strong><div class="tiny">Malaysia SPUB coordination / pickup codes</div></div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <input id="spubSearch" class="input" placeholder="Search SPUB reference or patient" />
+          <button class="btn" onclick="searchSPUB()">Search</button>
+          <button class="btn" onclick="openModal('newSPUB')">Create SPUB Request</button>
+        </div>
+        <table>
+          <thead><tr><th>SPUB Ref</th><th>Patient</th><th>Collection Site</th><th>Status</th><th>Pickup Code</th></tr></thead>
+          <tbody>
+            <tr><td>SPUB-2025-089</td><td>Amina Yusuf</td><td>Satellite Clinic, Penang</td><td>Ready</td><td>PC-9873</td></tr>
+            <tr><td>SPUB-2025-091</td><td>Siti Nur</td><td>Main Hospital, KL</td><td>Awaiting Payment</td><td>PC-9931</td></tr>
+            <tr><td>SPUB-2025-095</td><td>Kamal Singh</td><td>Community Hub, Jakarta</td><td>In Transit</td><td>PC-1012</td></tr>
+          </tbody>
+        </table>
+        <div class="tiny" style="margin-top:8px">Mobile integration: send pickup code & ETA to patient app. Option: auto-locate nearest collection facility.</div>
+      </div>
+    </div>
+
+    <!-- DISPENSING TAB -->
+    <div id="dispensing" class="tabPanel" style="display:none">
+      <div class="card">
+        <div class="section-header"><strong>Dispensing Counter</strong><div class="tiny">Scan RX / Print labels / Charge</div></div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <input id="rxScan" class="input" placeholder="Scan Rx# or search patient" />
+          <button class="btn" onclick="simulateScan()">Scan</button>
+          <button class="btn" onclick="openModal('labelPrint')">Label Templates</button>
+        </div>
+
+        <table>
+          <thead><tr><th>Rx#</th><th>Patient</th><th>Items</th><th>Charge</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>RX-2025-447</td><td>Kazuki Tanaka</td><td>Metformin 500 mg x60</td><td>MYR 42.50</td><td><button class="btn" onclick="dispense('RX-2025-447')">Dispense & Charge</button></td></tr>
+            <tr><td>RX-2025-441</td><td>Siti Nur</td><td>Paracetamol 500 mg x30</td><td>MYR 15.00</td><td><button class="btn" onclick="dispense('RX-2025-441')">Dispense</button></td></tr>
+            <tr><td>RX-2025-430</td><td>Omar Haddad</td><td>Warfarin 3 mg x28</td><td>MYR 28.00</td><td><button class="btn" onclick="dispense('RX-2025-430')">Hold / Review</button></td></tr>
+          </tbody>
+        </table>
+
+        <div class="tiny" style="margin-top:8px">Features: barcode scanning, serial tracking, label/sticker printing, postage handling & auto-charge to billing account.</div>
+      </div>
+    </div>
+
+    <!-- REPORTS TAB -->
+    <div id="reports" class="tabPanel" style="display:none">
+      <div class="card">
+        <div class="section-header"><strong>Reports</strong><div class="tiny">Export / regulatory submissions</div></div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <select class="input" id="reportType" style="width:280px">
+            <option>Monthly Dispensed Summary</option>
+            <option>Expired Medications</option>
+            <option>Adverse Event Reports</option>
+            <option>SPUB Activity</option>
+          </select>
+          <input type="month" id="reportMonth" class="input" style="width:180px" value="2025-09"/>
+          <button class="btn" onclick="generateReport()">Generate</button>
+          <button class="btn" onclick="exportCSV()">Export CSV</button>
+        </div>
+
+        <div id="reportResult" class="card" style="padding:12px">
+          <strong>Sample: Monthly Dispensed Summary — Sep 2025</strong>
+          <div class="tiny" style="margin-top:8px">
+            Total Prescriptions: 1,342 • Dispensed: 1,200 • Postage: 142 • Expired items removed: 6
+          </div>
+          <div style="margin-top:10px">
+            <button class="btn" onclick="alert('Downloading PDF (mock)')">Download PDF</button>
+            <button class="btn" onclick="alert('Send to Regulator (mock)')">Send to Regulator</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USERS TAB -->
+    <div id="users" class="tabPanel" style="display:none">
+      <div class="card">
+        <div class="section-header"><strong>Dispensary Users & Roles</strong><div class="tiny">RBAC for dispensary tasks</div></div>
+        <table>
+          <thead><tr><th>User</th><th>Role</th><th>Location</th><th>Type</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td>Samir Khan</td><td>Pharmacist</td><td>Main Hospital, KL</td><td>Internal</td><td><button class="btn" onclick="alert('Edit user (mock)')">Edit</button></td></tr>
+            <tr><td>Nur Aisyah</td><td>Dispensary Assistant</td><td>Penang</td><td>Internal</td><td><button class="btn" onclick="alert('Edit user (mock)')">Edit</button></td></tr>
+            <tr><td>Rizal Ahmad</td><td>Inventory Admin</td><td>City Clinic, Singapore</td><td>Internal</td><td><button class="btn" onclick="alert('Edit user (mock)')">Edit</button></td></tr>
+            <tr><td>External: PharmBuddy</td><td>Smart Partner</td><td>Outsourced</td><td>External</td><td><button class="btn" onclick="alert('Edit user (mock)')">Edit</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div id="settings" class="tabPanel" style="display:none">
+      <div class="card">
+        <div class="section-header"><strong>Dispensary Settings</strong><div class="tiny">Thresholds, label templates, SPUB toggles</div></div>
+
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+          <div class="card">
+            <label class="tiny">Low stock threshold (days / units)</label>
+            <div style="display:flex;gap:8px;margin-top:6px"><input class="input" value="30" /><input class="input" value="10" /></div>
+            <div class="tiny" style="margin-top:6px">Expiry alerts: 90 / 30 / 7 days (set in system)</div>
+          </div>
+
+          <div class="card">
+            <label class="tiny">Label Template</label>
+            <select class="input"><option>Standard Sticker</option><option>Pill Box Label</option><option>Multilingual Label (EN/MY)</option></select>
+            <div style="margin-top:8px"><button class="btn">Save Settings</button></div>
+          </div>
+
+          <div class="card">
+            <label class="tiny">SPUB Integration</label>
+            <div style="margin-top:8px"><label><input type="checkbox" checked /> Enable SPUB coordination</label></div>
+            <div class="tiny" style="margin-top:6px">Mobile push: enabled • Auto-suggest nearest collection facility: enabled</div>
+          </div>
+
+          <div class="card">
+            <label class="tiny">E-Prescription Rules</label>
+            <div class="tiny" style="margin-top:6px">Auto-bill for paid items, insurance flags, patch/liquid billing mapping</div>
+            <div style="margin-top:8px"><button class="btn">Edit Rules</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card tiny">
+      <strong>Notes</strong>
+      <div class="muted">This is a front-end wireframe (HTML/CSS/JS only). Replace sample names and values with API-driven data. If you'd like, I can add deeper interactions: modal forms that actually update tables, CSV exports, or simulated barcode scanning behaviors.</div>
+    </div>
+
+  </main>
+
+  <!-- Modals -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="header">
+        <div id="modalTitle"><strong>Modal</strong></div>
+        <div><button class="close" onclick="closeModal()">✕</button></div>
+      </div>
+      <div id="modalBody">
+        <!-- dynamic -->
+      </div>
+      <div style="margin-top:12px;text-align:right">
+        <button class="btn" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching
+    function switchTab(tabId){
+      document.querySelectorAll('.tab').forEach(t=> t.classList.remove('active'));
+      document.querySelectorAll('.tabPanel').forEach(p=> p.style.display = 'none');
+      document.querySelector('.tab[data-tab="'+tabId+'"]').classList.add('active');
+      document.getElementById(tabId).style.display = '';
+    }
+
+    // Simple actions (mock)
+    function newAppointment(){
+      openModal('newAppointment');
+    }
+    function createRx(){
+      openModal('newRx');
+    }
+    function requestSPUB(){
+      openModal('newSPUB');
+    }
+    function openModal(type){
+      const body = document.getElementById('modalBody');
+      const title = document.getElementById('modalTitle');
+      body.innerHTML = '';
+      if(type==='vitals'){
+        title.innerHTML = '<strong>Vitals — Maria Gonzales</strong>';
+        body.innerHTML = '<p>BP 132/82 mmHg • HR 78 bpm • Temp 36.7℃</p>';
+      } else if(type==='labs'){
+        title.innerHTML = '<strong>Lab Results — Maria Gonzales</strong>';
+        body.innerHTML = '<p>HbA1c: 7.2% (01 Sep 2025)<br>Creatinine: 0.9 mg/dL (05 Sep 2025)</p>';
+      } else if(type==='rad'){
+        title.innerHTML = '<strong>Radiology Report</strong>';
+        body.innerHTML = '<p>Chest X-ray: No acute cardiopulmonary process. (05 Sep 2025)</p>';
+      } else if(type==='newRx'){
+        title.innerHTML = '<strong>Create New E-Prescription</strong>';
+        body.innerHTML = `
+          <div style="display:grid;gap:8px">
+            <label>Patient</label><input class="input" value="Kazuki Tanaka" />
+            <label>Medicine (search)</label><input class="input" placeholder="Paracetamol 500 mg" />
+            <label>Form / Qty / Dosing</label><input class="input" placeholder="Tablet • 30 • 1 tab TDS" />
+            <label>Notes</label><textarea class="input" rows="3"></textarea>
+            <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="saveRx()">Save & Send</button></div>
+          </div>`;
+      } else if(type==='stockMove'){
+        title.innerHTML = '<strong>Stock Transfer / Move</strong>';
+        body.innerHTML = `
+          <div style="display:grid;gap:8px">
+            <label>Item</label><input class="input" value="Metformin 500 mg" />
+            <label>From</label><select class="input"><option>Main Hospital - Dispensary</option><option>Satellite - Penang</option></select>
+            <label>To</label><select class="input"><option>Satellite - Penang</option><option>City Clinic - Singapore</option></select>
+            <label>Qty</label><input type="number" class="input" value="50" />
+            <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="alert('Transfer created (mock)')">Create Transfer</button></div>
+          </div>`;
+      } else if(type==='order'){
+        title.innerHTML = '<strong>Create Purchase Order</strong>';
+        body.innerHTML = `
+          <div style="display:grid;gap:8px">
+            <label>Supplier</label><input class="input" value="Pharma Supply Sdn Bhd" />
+            <label>Item</label><input class="input" value="Amoxicillin 500 mg" />
+            <label>Qty</label><input class="input" value="500" />
+            <label>ETA</label><input type="date" class="input" value="2025-10-15" />
+            <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="alert('PO created (mock)')">Create PO</button></div>
+          </div>`;
+      } else if(type==='newSPUB'){
+        title.innerHTML = '<strong>Create SPUB Request</strong>';
+        body.innerHTML = `
+          <div style="display:grid;gap:8px">
+            <label>Patient</label><input class="input" value="Amina Yusuf" />
+            <label>Collection Site</label><select class="input"><option>Satellite Clinic, Penang</option><option>Main Hospital, KL</option></select>
+            <label>Items</label><textarea class="input" rows="2">Metformin 500 mg x60\nAtorvastatin 20 mg x30</textarea>
+            <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="alert('SPUB request created (mock)')">Create SPUB</button></div>
+          </div>`;
+      } else if(type==='labelPrint'){
+        title.innerHTML = '<strong>Label Templates</strong>';
+        body.innerHTML = `
+          <div style="display:grid;gap:8px">
+            <label>Choose Template</label><select class="input"><option>Standard Sticker</option><option>Pill Box</option><option>Large Multilingual</option></select>
+            <label>Preview</label><div style="padding:8px;border:1px solid #eee">[Label preview mock]</div>
+            <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="alert('Print (mock)')">Print</button></div>
+          </div>`;
+      } else if(type==='newAppointment'){
+        title.innerHTML = '<strong>New Appointment</strong>';
+        body.innerHTML = `
+          <div style="display:grid;gap:8px">
+            <label>Patient</label><input class="input" />
+            <label>Date & Time</label><input type="datetime-local" class="input" value="2025-09-24T09:30" />
+            <label>Type</label><select class="input"><option>Collect Rx</option><option>New Rx</option><option>SPUB Pickup</option></select>
+            <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="alert('Appointment saved (mock)')">Save</button></div>
+          </div>`;
+      } else {
+        title.innerHTML = '<strong>Modal</strong>';
+        body.innerHTML = '<p>Content</p>';
+      }
+      document.getElementById('modalBackdrop').style.display = 'flex';
+    }
+
+    function closeModal(){
+      document.getElementById('modalBackdrop').style.display = 'none';
+    }
+
+    function viewPatient(name){
+      openModal('vitals');
+      // update modal header to show patient name (example)
+      document.getElementById('modalTitle').innerHTML = '<strong>Patient: ' + name + '</strong>';
+    }
+
+    function saveRx(){
+      alert('E-Prescription saved & sent to pharmacy (mock)');
+      closeModal();
+    }
+
+    function dispense(rx){
+      alert('Dispensed ' + rx + ' (mock). Charged to billing.');
+    }
+
+    function simulateScan(){
+      const value = document.getElementById('rxScan').value || 'RX-2025-447';
+      alert('Scanned: ' + value + ' (mock)');
+    }
+
+    function filterAppointments(){
+      alert('Appointments filtered (mock)');
+    }
+
+    function searchRx(){
+      alert('Search RX (mock): ' + document.getElementById('rxSearch').value);
+    }
+
+    function searchInventory(){
+      alert('Search inventory (mock): ' + document.getElementById('invSearch').value);
+    }
+
+    function searchSPUB(){
+      alert('Search SPUB (mock): ' + document.getElementById('spubSearch').value);
+    }
+
+    function exportCSV(){
+      alert('Exporting CSV (mock)');
+    }
+
+    function generateReport(){
+      alert('Generating report (mock)');
+    }
+
+    // init
+    (function(){
+      // default tab already set to dashboard
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RMS - Rehabilitation Management System Landing Page Wireframe</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f7fa; color: #333; }
+        header { background-color: #007bff; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; z-index: 1000; }
+        .logo { font-size: 24px; font-weight: bold; }
+        .search-bar { flex: 1; margin: 0 20px; }
+        .search-bar input { width: 100%; padding: 8px; border: none; border-radius: 4px; }
+        .user-profile { display: flex; align-items: center; }
+        .user-profile span { margin-right: 10px; }
+        .notifications { margin-left: 10px; cursor: pointer; }
+        
+        aside { background-color: #e9ecef; width: 250px; position: fixed; top: 60px; bottom: 0; overflow-y: auto; padding: 20px; }
+        aside ul { list-style: none; padding: 0; }
+        aside li { margin-bottom: 10px; }
+        aside a { text-decoration: none; color: #333; display: block; padding: 8px; border-radius: 4px; }
+        aside a:hover { background-color: #dee2e6; }
+        .section-title { font-weight: bold; margin-top: 20px; }
+        
+        main { margin-left: 250px; padding: 80px 20px 50px; }
+        .welcome-banner { background-color: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .welcome-banner h2 { margin: 0 0 10px; }
+        .quick-actions button { margin-right: 10px; padding: 8px 16px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background-color: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .card h3 { margin-top: 0; }
+        .chart-placeholder { background-color: #f8f9fa; height: 150px; display: flex; align-items: center; justify-content: center; border: 1px dashed #ccc; margin-bottom: 10px; }
+        .mis-reports { list-style: none; padding: 0; }
+        .mis-reports li { margin-bottom: 5px; }
+        .quick-actions-card button { margin-right: 10px; padding: 6px 12px; background-color: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        
+        footer { background-color: #e9ecef; text-align: center; padding: 10px; position: fixed; bottom: 0; width: 100%; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">RMS</div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search Patients/Users/Departments...">
+        </div>
+        <div class="user-profile">
+            <span>User: Admin (Dr. Jane Doe)</span>
+            <span>Notifications 🔔 (3)</span>
+            <button>Logout</button>
+        </div>
+    </header>
+    
+    <aside>
+        <ul>
+            <li><a href="#">📊 Dashboard (Home)</a></li>
+            <li><a href="#">👥 User & Role Management</a></li>
+            <li><a href="#">💰 Billing & Accounts</a></li>
+            <li><a href="#">🏥 Inventory & Medical Store</a></li>
+            <li><a href="#">🚗 Fleet & Logistics</a></li>
+            <li><a href="#">🍽 Food Ordering Module</a></li>
+            <li><a href="#">📄 SOP & Guidelines</a></li>
+            <li><a href="#">❓ User Help/Support</a></li>
+        </ul>
+        <div class="section-title">Clinical/Department Links</div>
+        <ul>
+            <li><a href="#">🏨 Medical Department</a></li>
+            <li><a href="#">🩹 Nursing Department</a></li>
+            <li><a href="#">🦿 Prosthetics & Orthotics</a></li>
+            <li><a href="#">👂 Audiology</a></li>
+            <li><a href="#">👁 Optometry & Vision Rehab</a></li>
+            <li><a href="#">🥗 Dietetics</a></li>
+            <li><a href="#">🧠 Clinical Psychology</a></li>
+            <li><a href="#">🗣 Speech Therapy</a></li>
+            <li><a href="#">💪 Physiotherapy/Occupational Therapy</a></li>
+            <li><a href="#">🤖 Smart Rehabilitation</a></li>
+            <li><a href="#">♿ Disability Management</a></li>
+            <li><a href="#">🛠 Vocational Rehabilitation</a></li>
+            <li><a href="#">🚑 Urgent Care</a></li>
+            <li><a href="#">🧪 Lab/Diagnostics</a></li>
+            <li><a href="#">📷 Radio-Imaging</a></li>
+            <li><a href="#">🏪 Dispensary</a></li>
+            <li><a href="#">🏥 Clinic/Daycare/Neurophysiology</a></li>
+            <li><a href="#">👥 Customer Service</a></li>
+        </ul>
+        <div class="section-title">System Settings</div>
+        <ul>
+            <li><a href="#">⚙️ System Admin</a></li>
+            <li><a href="#">📈 Analytics/BI Dashboards</a></li>
+            <li><a href="#">🔄 Integrations (APIs, HL7-FHIR)</a></li>
+        </ul>
+    </aside>
+    
+    <main>
+        <div class="welcome-banner">
+            <h2>Welcome to RMS - Rehabilitation Management System</h2>
+            <p>Quick Stats (as of Sep 14, 2025): Patients: 1,250 | Active Sessions: 320 | Revenue YTD: $450K</p>
+            <div class="quick-actions">
+                <button>Create New Patient</button>
+                <button>Schedule Appointment</button>
+                <button>View Alerts</button>
+            </div>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>Revenue & Billing Overview</h3>
+                <div class="chart-placeholder">Bar Chart: Monthly Revenue</div>
+                <ul class="mis-reports">
+                    <li>(1) Collection Efficiency: 92%</li>
+                    <li>(2) Revenue Leakage: $5K</li>
+                    <li>(3) Denial Trends: 15%</li>
+                </ul>
+                <div class="quick-actions-card">
+                    <button>Generate Invoice</button>
+                    <button>View Claims</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Patient & Utilization Metrics</h3>
+                <div class="chart-placeholder">Pie Chart: Department Utilization</div>
+                <ul class="mis-reports">
+                    <li>(1) Patient Throughput/Day: 150</li>
+                    <li>(2) Case Volumes: 500/month</li>
+                    <li>(3) Staffing Efficiency: 1:8</li>
+                </ul>
+                <div class="quick-actions-card">
+                    <button>Search Patient Master</button>
+                    <button>Sync Demographics</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Inventory & Logistics Alerts</h3>
+                <div class="chart-placeholder">Line Graph: Inventory Turnover</div>
+                <ul class="mis-reports">
+                    <li>(1) Stockout Report: 2 incidents</li>
+                    <li>(2) Supplier Performance: 95%</li>
+                    <li>(3) Fleet Utilization: 75%</li>
+                </ul>
+                <div class="quick-actions-card">
+                    <button>Order Stock</button>
+                    <button>Book Fleet</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Clinical Outcomes Snapshot</h3>
+                <div class="chart-placeholder">Progress Bars: Key Outcomes</div>
+                <ul class="mis-reports">
+                    <li>(1) Functional Improvement: +25%</li>
+                    <li>(2) Recovery Timelines: 45 days</li>
+                    <li>(3) Placement Success: 85%</li>
+                </ul>
+                <div class="quick-actions-card">
+                    <button>View Therapy Plans</button>
+                    <button>Export Outcomes</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>System Health & Support</h3>
+                <div class="chart-placeholder">Status Indicators</div>
+                <ul class="mis-reports">
+                    <li>Uptime: 99.9%</li>
+                    <li>Pending Tickets: 4</li>
+                </ul>
+                <div class="quick-actions-card">
+                    <button>Open Ticket</button>
+                    <button>Access SOPs</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        © 2025 RMS by [Your Org] | Version 2.0 | Data Retention: Compliant (7-14 years) | Contact Support | Privacy Policy (PDPA Compliant)
+    </footer>
+</body>
+</html>

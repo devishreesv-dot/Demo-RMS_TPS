@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Appointments — Clinic/Daycare/Neuro</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{ --sidebar-w:250px; --accent:#007bff; --muted:#e9ecef; --card-bg:#fff; --text:#222; }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, Roboto, Arial; background:#f4f7fa;color:var(--text)}
+    header{position:fixed;left:0;right:0;top:0;height:60px;background:linear-gradient(180deg,var(--accent),#0062d1);color:white;display:flex;align-items:center;padding:0 18px;z-index:1200}
+    aside{position:fixed;top:60px;left:0;bottom:0;width:var(--sidebar-w);background:var(--muted);padding:18px;overflow:auto}
+    main{margin-left:var(--sidebar-w);padding:86px 28px 28px}
+    .logo{font-weight:700}
+    .topbar{display:flex;gap:10px;margin-bottom:16px}
+    .tab{padding:10px 14px;background:#e9ecef;border-radius:6px;font-weight:600;cursor:pointer;text-decoration:none;color:#222}
+    .active{background:var(--card-bg); border-bottom:3px solid var(--accent)}
+    .card{background:var(--card-bg);padding:16px;border-radius:8px;box-shadow:0 6px 18px rgba(20,30,60,0.06)}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
+    th{background:#fafafa;font-weight:700}
+    .badge{padding:4px 8px;border-radius:12px;color:#fff;font-size:12px}
+    .confirmed{background:#28a745}.pending{background:#f0ad4e}.completed{background:#6c757d}
+    .controls{margin-top:12px;display:flex;gap:8px}
+    .btn{padding:8px 12px;border-radius:6px;border:none;cursor:pointer}
+    .primary{background:var(--accent);color:#fff}
+    footer{position:fixed;bottom:0;left:var(--sidebar-w);right:0;height:36px;background:#f1f3f5;display:flex;align-items:center;padding:0 12px;font-size:12px}
+    a.nav{color:inherit;text-decoration:none;display:block;padding:8px;border-radius:6px}
+    a.nav.active{background:rgba(0,123,255,0.12)}
+  </style>
+</head>
+<body>
+  <header><div class="logo">RMS • Clinic/Daycare/Neuro</div><div style="flex:1;margin-left:20px"><input placeholder="Search patients, appt., procedures..." style="width:100%;padding:8px;border-radius:6px;border:none"/></div><div>User: Admin ▪ 🔔</div></header>
+
+  <aside>
+    <div style="font-weight:800;margin-bottom:8px">GLOBAL MENU</div>
+    <a class="nav" href="appointments.html">📅 Appointments</a>
+    <a class="nav" href="clinical_notes.html">📝 Clinical Notes</a>
+    <a class="nav" href="investigations.html">🧪 Investigations</a>
+    <a class="nav" href="procedures.html">🩺 Procedures</a>
+    <a class="nav" href="rehab_plan.html">🦾 Rehab Plan</a>
+    <a class="nav" href="reports.html">📊 Reports/Dashboard</a>
+
+    <div style="margin-top:14px;font-weight:700">Clinical/Department Links</div>
+    <a class="nav" href="#">🏨 Medical Department</a>
+    <a class="nav" href="#">🏥 Clinic/Daycare/Neurophysiology</a>
+
+    <div style="margin-top:14px;font-weight:700">System Settings</div>
+    <a class="nav" href="#">⚙️ System Admin</a>
+    <a class="nav" href="#">🔄 Integrations</a>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <a class="tab active" href="appointments.html">Appointments</a>
+      <a class="tab" href="clinical_notes.html">Clinical Notes</a>
+      <a class="tab" href="investigations.html">Investigations</a>
+      <a class="tab" href="procedures.html">Procedures</a>
+      <a class="tab" href="rehab_plan.html">Rehab Plan</a>
+      <a class="tab" href="reports.html">Reports/Dashboard</a>
+    </div>
+
+    <div class="card">
+      <h2>Appointments — Today (Sample)</h2>
+      <table>
+        <thead><tr><th>Patient ID</th><th>Name</th><th>Visit Type</th><th>Doctor</th><th>Date/Time</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>P001</td><td>John Smith</td><td>OPD Consult</td><td>Dr. Rao</td><td>19-Sep-2025 10:00</td><td><span class="badge confirmed">Confirmed</span></td></tr>
+          <tr><td>P002</td><td>Sara Lee</td><td>EEG</td><td>Dr. Patel</td><td>19-Sep-2025 11:00</td><td><span class="badge pending">Pending</span></td></tr>
+          <tr><td>P003</td><td>Mark Tan</td><td>Botox Injection (Daycare)</td><td>Dr. Kumar</td><td>19-Sep-2025 14:00</td><td><span class="badge completed">Completed</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="controls">
+        <button class="btn primary" onclick="openNewAppt()">New Appointment</button>
+        <button class="btn" onclick="exportCSV()">Export CSV</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2025 RMS — Appointments Screen</footer>
+
+<script>
+  function openNewAppt(){
+    alert('Open appointment creation modal (mock).');
+  }
+  function exportCSV(){
+    const rows = [['Patient ID','Name','Visit Type','Doctor','Date/Time','Status'],
+                  ['P001','John Smith','OPD Consult','Dr. Rao','19-Sep-2025 10:00','Confirmed']];
+    const csv = rows.map(r => r.join(',')).join('\\n');
+    const blob = new Blob([csv], {type:'text/csv'}), url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'appointments.csv'; a.click();
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>

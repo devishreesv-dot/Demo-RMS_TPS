@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PRPSB — Radio-Imaging Department Wireframe</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --aside-w:260px;
+      --accent:#0b63d6;
+      --muted:#6b7280;
+      --bg:#f5f7fb;
+      --card:#fff;
+      --danger:#c62828;
+      --success:#15803d;
+    }
+    *{box-sizing:border-box;font-family:Inter,Segoe UI,Arial,sans-serif}
+    body{margin:0;background:var(--bg);color:#0b1220}
+    header{
+      position:fixed;left:0;right:0;top:0;height:60px;background:linear-gradient(90deg,var(--accent),#064eb2);
+      color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:40;
+      box-shadow:0 2px 8px rgba(2,6,23,0.12)
+    }
+    header .brand{display:flex;gap:12px;align-items:center;font-weight:700}
+    aside{
+      position:fixed;top:60px;left:0;bottom:0;width:var(--aside-w);background:#fff;padding:18px;border-right:1px solid #e6eefb;overflow:auto;
+    }
+    main{margin-left:var(--aside-w);padding:84px 28px 40px;min-height:calc(100vh - 160px)}
+    .card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 20px rgba(19,39,76,0.03);margin-bottom:14px}
+    .tabs{display:flex;gap:8px;margin-bottom:12px}
+    .tabs button{padding:8px 12px;border-radius:8px;border:1px solid transparent;background:#eef5ff;cursor:pointer}
+    .tabs button.active{background:#fff;border-color:var(--accent);color:var(--accent)}
+    .module{display:none}
+    .module.active{display:block}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{padding:8px;border-bottom:1px solid #eef2ff;text-align:left}
+    th{background:#fbfdff;color:var(--muted);font-weight:600}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    label{font-size:13px;color:#273241;display:block;margin-bottom:6px}
+    input[type=text],input[type=datetime-local],select,textarea,input[type=number]{width:100%;padding:8px;border:1px solid #dce7ff;border-radius:8px}
+    textarea{min-height:90px}
+    .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+    .btn{padding:9px 12px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid #e6eefb;color:var(--accent)}
+    .small{font-size:12px;color:var(--muted)}
+    .warn{background:#fff7f6;border-left:4px solid var(--danger);padding:10px;border-radius:8px;color:#8b1d1d}
+    .info{background:#f1f9ff;border-left:4px solid var(--accent);padding:10px;border-radius:8px;color:#0b4fa6}
+    .kpis{display:flex;gap:12px}
+    .kpi{flex:1;padding:12px;border-radius:8px;background:linear-gradient(180deg,#fff,#fbfdff);text-align:center}
+    .num{font-weight:800;font-size:20px}
+    .file-list{font-size:13px;color:var(--muted);margin-top:6px}
+    @media (max-width:980px){
+      aside{display:none}
+      main{margin-left:0;padding:84px 12px}
+      .form-grid{grid-template-columns:1fr}
+      .kpis{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div style="width:36px;height:36px;border-radius:6px;background:#fff;color:var(--accent);display:grid;place-items:center;font-weight:800">RI</div>
+    <div>
+      <div style="font-size:14px">PRPSB Clinical Portal</div>
+      <div style="font-size:12px;opacity:0.9">Radio-Imaging Department</div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;align-items:center">
+    <input id="search" placeholder="Search patient / study / report..." style="padding:8px;border-radius:8px;border:none;min-width:300px">
+    <div style="color:#fff;font-size:13px">Admin</div>
+  </div>
+</header>
+
+<aside>
+  <nav>
+    <h4 style="margin:0 0 8px;color:var(--muted)">Global Menu</h4>
+    <ul style="list-style:none;padding:0;margin:0">
+      <li style="margin:8px 0"><a href="#" onclick="return false" style="text-decoration:none;color:inherit;display:flex;gap:8px;align-items:center"><span>🏠</span> Dashboard</a></li>
+      <li style="margin:8px 0"><a href="#" onclick="showTab('appointments')" style="text-decoration:none;color:inherit;display:flex;gap:8px;align-items:center"><span>📅</span> Appointment Scheduling</a></li>
+      <li style="margin:8px 0"><a href="#" onclick="showTab('vitals')" style="text-decoration:none;color:inherit;display:flex;gap:8px;align-items:center"><span>❤️</span> Vitals / Allergy</a></li>
+      <li style="margin:8px 0"><a href="#" onclick="showTab('upload')" style="text-decoration:none;color:inherit;display:flex;gap:8px;align-items:center"><span>📤</span> Upload / Import</a></li>
+      <li style="margin:8px 0"><a href="#" onclick="showTab('reports')" style="text-decoration:none;color:inherit;display:flex;gap:8px;align-items:center"><span>🧾</span> Reports & Annotations</a></li>
+      <li style="margin:8px 0"><a href="#" onclick="showTab('integrations')" style="text-decoration:none;color:inherit;display:flex;gap:8px;align-items:center"><span>🔗</span> Integrations</a></li>
+      <li style="margin:8px 0"><a href="#" onclick="showTab('ai')" style="text-decoration:none;color:inherit;display:flex;gap:8px;align-items:center"><span>🤖</span> AI & 2nd Opinion</a></li>
+      <li style="margin:8px 0"><a href="#" onclick="showTab('dashboard')" style="text-decoration:none;color:inherit;display:flex;gap:8px;align-items:center"><span>📊</span> Dashboard & KPIs</a></li>
+      <li style="margin:8px 0"><a href="#" onclick="return false" style="text-decoration:none;color:inherit;display:flex;gap:8px;align-items:center"><span>⚙️</span> System Admin</a></li>
+    </ul>
+    <div style="margin-top:18px;font-size:12px;color:var(--muted)">Quick actions</div>
+    <div style="margin-top:8px;display:flex;gap:8px;flex-direction:column">
+      <button class="btn" onclick="openNewAppointment()">+ New Appointment</button>
+      <button class="btn ghost" onclick="document.getElementById('upload_files').click()">+ Quick Upload</button>
+    </div>
+  </nav>
+</aside>
+
+<main>
+  <!-- Header area -->
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <h2 style="margin:0 0 6px">Radio-Imaging — Module Wireframe</h2>
+      <div class="small">Focused features: scheduling, allergy landing, vitals, device & PACS integration, uploads, reporting, AI, second opinion, classification (ICD/ICF/ICHI), dashboards & KPI tracking.</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div class="small">Current Site: Main Hospital</div>
+      <button class="btn ghost" onclick="alert('Export CSV (demo)')">Export</button>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="card">
+    <div class="tabs" role="tablist">
+      <button class="active" data-target="appointments" onclick="switchTab(event)">Appointments</button>
+      <button data-target="vitals" onclick="switchTab(event)">Allergy & Vitals</button>
+      <button data-target="upload" onclick="switchTab(event)">Upload / Import</button>
+      <button data-target="reports" onclick="switchTab(event)">Reports & Annotations</button>
+      <button data-target="integrations" onclick="switchTab(event)">Device & Systems</button>
+      <button data-target="ai" onclick="switchTab(event)">AI & 2nd Opinion</button>
+      <button data-target="dashboard" onclick="switchTab(event)">Dashboard & KPIs</button>
+    </div>
+
+    <!-- Appointments -->
+    <div id="appointments" class="module active">
+      <div class="info">Schedule appointments, view calendar slots, and manage bookings. (Prototype: list + quick create.)</div>
+      <div style="margin-top:12px;display:flex;gap:12px;align-items:flex-start">
+        <div style="flex:1">
+          <form id="aptForm" onsubmit="return saveAppointment(event)">
+            <div class="form-grid">
+              <div>
+                <label>Patient Name</label>
+                <input id="apt_patient" type="text" required placeholder="e.g. Anita Verma">
+              </div>
+              <div>
+                <label>Modality / Study</label>
+                <select id="apt_study">
+                  <option>CT — Head</option><option>MRI — Spine</option><option>X-Ray — Chest</option><option>Ultrasound — Abdomen</option>
+                </select>
+              </div>
+              <div>
+                <label>Appointment Date & Time</label>
+                <input id="apt_datetime" type="datetime-local" required>
+              </div>
+              <div>
+                <label>Priority</label>
+                <select id="apt_priority"><option>Routine</option><option>Urgent</option><option>Stat</option></select>
+              </div>
+              <div class="full">
+                <label>Referring Clinician</label>
+                <input id="apt_ref" placeholder="Dr. Name / Dept">
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn" type="submit">Save Appointment</button>
+              <button class="btn ghost" type="button" onclick="document.getElementById('aptForm').reset()">Reset</button>
+            </div>
+            <div id="aptMsg" style="margin-top:8px"></div>
+          </form>
+        </div>
+
+        <div style="width:420px">
+          <strong>Upcoming Appointments (sample)</strong>
+          <table aria-label="appointments" style="margin-top:8px">
+            <thead><tr><th>Patient</th><th>Study</th><th>When</th><th>Priority</th></tr></thead>
+            <tbody id="aptTable">
+              <tr><td>R. Gupta</td><td>MRI — Brain</td><td>2025-09-23 10:00</td><td>Routine</td></tr>
+              <tr><td>S. Iyer</td><td>CT — Chest</td><td>2025-09-23 11:30</td><td>Urgent</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Allergy & Vitals -->
+    <div id="vitals" class="module">
+      <div class="info">Landing displays allergy warnings prominently. Quick vitals capture for visit record.</div>
+
+      <div style="margin-top:12px" class="form-grid">
+        <div>
+          <label>Patient</label>
+          <input id="pat_name" type="text" placeholder="Select or type patient" />
+        </div>
+        <div>
+          <label>Recorded Allergy (visible on landing)</label>
+          <input id="pat_allergy" type="text" placeholder="e.g. Contrast: Iodinated (Penicillin)">
+        </div>
+
+        <div>
+          <label>Temperature (°C)</label>
+          <input id="pat_temp" type="number" step="0.1" min="30" max="45">
+        </div>
+        <div>
+          <label>Pulse (bpm)</label>
+          <input id="pat_pulse" type="number" min="20" max="220">
+        </div>
+
+        <div>
+          <label>BP Systolic</label><input id="pat_sys" type="number" min="40" max="260">
+        </div>
+        <div>
+          <label>BP Diastolic</label><input id="pat_dia" type="number" min="20" max="160">
+        </div>
+
+        <div>
+          <label>Respiratory Rate</label><input id="pat_rr" type="number" min="5" max="60">
+        </div>
+        <div>
+          <label>SpO₂ (%)</label><input id="pat_spo2" type="number" min="50" max="100">
+        </div>
+
+        <div class="full">
+          <label>Notes</label>
+          <textarea id="pat_notes"></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" onclick="saveLandingVitals()">Save Vitals & Allergy</button>
+        <button class="btn ghost" onclick="document.getElementById('vitals').querySelectorAll('input,textarea').forEach(i=>i.value='')">Clear</button>
+      </div>
+
+      <div id="landingMsg" style="margin-top:12px"></div>
+
+      <div style="margin-top:12px">
+        <strong>Visible Allergy Banner (landing preview)</strong>
+        <div id="landingAllergy" class="warn" style="margin-top:8px">No allergy recorded</div>
+      </div>
+
+      <div style="margin-top:12px">
+        <strong>Recent Vitals (sample)</strong>
+        <table style="margin-top:8px">
+          <thead><tr><th>Patient</th><th>Temp</th><th>Pulse</th><th>BP</th><th>SpO₂</th><th>Time</th></tr></thead>
+          <tbody id="vitalsTable">
+            <tr><td>Devika Patel</td><td>36.7</td><td>78</td><td>120/80</td><td>98</td><td>2025-09-10 09:10</td></tr>
+            <tr><td>Ravi Kumar</td><td>37.9</td><td>92</td><td>130/86</td><td>95</td><td>2025-09-10 09:22</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Upload / Import -->
+    <div id="upload" class="module">
+      <div class="info">Scanning & import: DICOM (.dcm), images, videos; USB / CD import simulated (client demo). File type and size (50MB) validated client-side.</div>
+
+      <form id="uploadForm" onsubmit="return handleUpload(event)" style="margin-top:12px">
+        <div class="form-grid">
+          <div>
+            <label>Patient</label><input id="u_patient" required>
+          </div>
+          <div>
+            <label>Study / Modality</label>
+            <select id="u_modality"><option>CT</option><option>MRI</option><option>X-Ray</option><option>Ultrasound</option><option>Other</option></select>
+          </div>
+          <div>
+            <label>Source</label>
+            <select id="u_source"><option>Main PACS</option><option>Partner Centre (USB)</option><option>External Scanned</option></select>
+          </div>
+          <div>
+            <label>Upload Files (DICOM, JPG, PNG, MP4) — max 50MB each</label>
+            <input id="upload_files" type="file" multiple accept=".dcm,image/*,video/*">
+            <div class="file-list" id="u_filelist">No files chosen</div>
+          </div>
+
+          <div class="full">
+            <label>Clinical Notes</label><textarea id="u_notes"></textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" type="submit">Validate & Stage</button>
+          <button class="btn ghost" type="button" onclick="document.getElementById('uploadForm').reset()">Reset</button>
+        </div>
+        <div id="uploadMsg" style="margin-top:8px"></div>
+      </form>
+
+      <div style="margin-top:12px">
+        <strong>Recent Uploads (sample)</strong>
+        <table style="margin-top:8px">
+          <thead><tr><th>Patient</th><th>Files</th><th>Source</th><th>Time</th></tr></thead>
+          <tbody id="uploadTable">
+            <tr><td>Ajay Mehta</td><td>CT_head.dcm</td><td>Main PACS</td><td>2025-09-09 14:15</td></tr>
+            <tr><td>Sunita Rao</td><td>XR_CHEST.jpg</td><td>External Scanned</td><td>2025-09-10 08:22</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Reports & Annotations -->
+    <div id="reports" class="module">
+      <div class="info">Generate/manage imaging reports. Includes comment/annotation field per image and request second opinion flow.</div>
+
+      <form id="reportForm" onsubmit="return saveReport(event)" style="margin-top:12px">
+        <div class="form-grid">
+          <div>
+            <label>Patient</label><input id="r_patient" required>
+          </div>
+          <div>
+            <label>Study</label><input id="r_study" placeholder="e.g. CT — Head">
+          </div>
+          <div>
+            <label>Report Type</label>
+            <select id="r_type"><option>Preliminary</option><option>Final</option><option>Amendment</option></select>
+          </div>
+          <div>
+            <label>Report Status</label>
+            <select id="r_status"><option>Draft</option><option>Signed</option><option>Reviewed</option></select>
+          </div>
+
+          <div>
+            <label>ICD-10 / ICD-11 / ICHI / ICF code (basic check)</label>
+            <input id="r_code" placeholder="e.g. K35.2 or AB01.00 or ICF example">
+            <div class="small">This demo uses basic validation for ICD-10; ICD-11/ICHI/ICF entries are accepted but not strictly validated (use authoritative validation in production).</div>
+          </div>
+
+          <div>
+            <label>Attach image snapshot (optional)</label>
+            <input id="r_attach" type="file" accept="image/*,video/*">
+          </div>
+
+          <div class="full">
+            <label>Structured Findings</label>
+            <textarea id="r_body" required placeholder="Findings, Impression, Recommendations"></textarea>
+          </div>
+
+          <div>
+            <label>Annotation / Comment (per image)</label>
+            <input id="r_annot" placeholder="e.g. Marked opacity at RLL, circle coordinates (x,y,w,h) optional">
+          </div>
+
+          <div>
+            <label>Request Second Opinion</label>
+            <select id="r_second"><option>No</option><option>Internal Panel</option><option>External Specialist</option></select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" type="submit">Save Report</button>
+          <button class="btn ghost" type="button" onclick="document.getElementById('reportForm').reset()">Reset</button>
+        </div>
+        <div id="reportMsg" style="margin-top:8px"></div>
+      </form>
+
+      <div style="margin-top:12px">
+        <strong>Recent Reports (sample)</strong>
+        <table style="margin-top:8px">
+          <thead><tr><th>Patient</th><th>Study</th><th>Type</th><th>Status</th><th>Author</th></tr></thead>
+          <tbody id="reportTable">
+            <tr><td>Ajay Mehta</td><td>CT—Head</td><td>Final</td><td>Signed</td><td>Dr. Oscar</td></tr>
+            <tr><td>Sunita Rao</td><td>X-Ray Chest</td><td>Preliminary</td><td>Draft</td><td>Dr. Oscar</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Integrations -->
+    <div id="integrations" class="module">
+      <div class="info">Connect to X-Ray, MRI, CT, Ultrasound devices across centres; PACS; HL7/FHIR; report gen systems; USB/CD imports.</div>
+
+      <div style="margin-top:12px;display:flex;gap:12px;align-items:flex-start">
+        <div style="flex:1">
+          <label>Enable / Configure Integrations</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <label><input type="checkbox" id="cfg_pacs"> PACS</label>
+            <label><input type="checkbox" id="cfg_hl7"> HL7 (ADT/ORM/ORU)</label>
+            <label><input type="checkbox" id="cfg_fhir"> FHIR</label>
+            <label><input type="checkbox" id="cfg_modbus"> Device Bridge</label>
+            <label><input type="checkbox" id="cfg_usb"> USB / CD Import</label>
+            <label><input type="checkbox" id="cfg_reportgen"> Report Generation</label>
+          </div>
+
+          <div style="margin-top:12px">
+            <label>Default PACS Endpoint</label>
+            <input id="pacs_endpoint" placeholder="ae-title@pacs.example.local:104">
+            <div class="small">In production include authentication, certificates, and endpoint validation.</div>
+          </div>
+
+          <div class="actions" style="margin-top:12px">
+            <button class="btn" onclick="saveIntegrationSettings()">Save</button>
+            <button class="btn ghost" onclick="document.querySelectorAll('#integrations input[type=text]').forEach(i=>i.value='')">Reset</button>
+          </div>
+          <div id="intMsg" style="margin-top:8px"></div>
+        </div>
+
+        <div style="width:360px">
+          <strong>Connected Devices (sample)</strong>
+          <table style="margin-top:8px">
+            <thead><tr><th>Device</th><th>Facility</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>CT Scanner — Philips</td><td>Main Hospital</td><td>Online</td></tr>
+              <tr><td>MRI — Siemens</td><td>Partner Centre A</td><td>Online</td></tr>
+              <tr><td>XR — Canon</td><td>Clinic B</td><td>Offline</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI & Second Opinion -->
+    <div id="ai" class="module">
+      <div class="info">Toggle AI assistance, auto-analysis on upload, and manage second-opinion workflow for panel review.</div>
+
+      <div style="display:flex;gap:12px;align-items:center">
+        <div style="flex:1">
+          <label>AI Provider</label>
+          <select id="ai_provider"><option>RadiAI</option><option>DeepScan</option><option>Custom</option></select>
+
+          <div style="margin-top:8px">
+            <label>Auto-analyze on upload?</label>
+            <select id="ai_auto"><option>Yes</option><option>No</option></select>
+          </div>
+
+          <div style="margin-top:8px">
+            <label>Confidence Threshold (0-1)</label>
+            <input id="ai_thresh" type="number" step="0.01" min="0" max="1" value="0.8">
+          </div>
+
+          <div class="actions" style="margin-top:12px">
+            <button class="btn" onclick="saveAISettings()">Save AI Settings</button>
+          </div>
+          <div id="aiMsg" style="margin-top:8px"></div>
+        </div>
+
+        <div style="width:420px">
+          <strong>AI Scan (simulated)</strong>
+          <div id="aiResult" class="info" style="margin-top:8px">No recent AI results</div>
+          <div style="margin-top:8px">
+            <button class="btn ghost" onclick="simulateAI()">Simulate AI Analysis</button>
+            <button class="btn ghost" onclick="requestSecondOpinion('Internal Panel')">Request 2nd Opinion — Internal</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <strong>Second Opinion Queue (sample)</strong>
+        <table style="margin-top:8px">
+          <thead><tr><th>Study</th><th>Patient</th><th>Requested</th><th>Status</th></tr></thead>
+          <tbody id="soTable">
+            <tr><td>CT—Head</td><td>Ajay Mehta</td><td>2025-09-10</td><td>Pending</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Dashboard & KPIs -->
+    <div id="dashboard" class="module">
+      <div class="info">Statistical dashboard and individual KPI tracking for radiologists.</div>
+
+      <div style="margin-top:12px" class="kpis">
+        <div class="kpi">
+          <div class="small">Studies Today</div>
+          <div class="num" id="k_studies">142</div>
+          <div class="small">Compared to daily target: 210</div>
+        </div>
+        <div class="kpi">
+          <div class="small">Pending Reports</div>
+          <div class="num" id="k_pending">24</div>
+          <div class="small">Turnaround improvement needed</div>
+        </div>
+        <div class="kpi">
+          <div class="small">Avg Turnaround (hrs)</div>
+          <div class="num" id="k_tat">6.2</div>
+          <div class="small">Target &lt;4 hrs</div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <strong>Individual KPI Tracking (sample)</strong>
+        <table style="margin-top:8px">
+          <thead><tr><th>Radiologist</th><th>Reports/day</th><th>Avg TAT</th><th>Quality Score</th></tr></thead>
+          <tbody>
+            <tr><td>Dr. Oscar</td><td>18</td><td>4.8</td><td>92%</td></tr>
+            <tr><td>Dr. Neha</td><td>12</td><td>6.5</td><td>88%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:12px">
+        <strong>Classification Support</strong>
+        <div class="small" style="margin-top:6px">ICD-10 basic validation is included in reporting. The system accepts ICD-11, ICF and ICHI codes (in production these should be validated against authoritative code services).</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="small" style="text-align:center">Prototype Wireframe • Client-side demo only • Use as UI spec for development</footer>
+</main>
+
+<script>
+  // Tab switching
+  function switchTab(e){
+    document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+    e.currentTarget.classList.add('active');
+    const target = e.currentTarget.dataset.target;
+    document.querySelectorAll('.module').forEach(m=>m.classList.remove('active'));
+    document.getElementById(target).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function showTab(id){
+    // show via left menu quick links
+    document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+    const btn = Array.from(document.querySelectorAll('.tabs button')).find(b=>b.dataset.target===id);
+    if(btn){ btn.classList.add('active'); }
+    document.querySelectorAll('.module').forEach(m=>m.classList.remove('active'));
+    const el = document.getElementById(id);
+    if(el) el.classList.add('active');
+  }
+
+  // Appointments: save (client demo)
+  function saveAppointment(e){
+    e.preventDefault();
+    const p = document.getElementById('apt_patient').value.trim();
+    const dt = document.getElementById('apt_datetime').value;
+    const study = document.getElementById('apt_study').value;
+    const pr = document.getElementById('apt_priority').value;
+    if(!p || !dt){ document.getElementById('aptMsg').innerHTML='<div style="color:#c62828">Patient & Date/time required</div>'; return false; }
+    const tbl = document.getElementById('aptTable');
+    const tr = document.createElement('tr');
+    const when = dt.replace('T',' ');
+    tr.innerHTML = `<td>${escapeHtml(p)}</td><td>${escapeHtml(study)}</td><td>${escapeHtml(when)}</td><td>${escapeHtml(pr)}</td>`;
+    tbl.prepend(tr);
+    document.getElementById('aptMsg').innerHTML = '<div style="color:var(--success)">Appointment saved (demo)</div>';
+    return false;
+  }
+
+  // Landing vitals & allergy
+  function saveLandingVitals(){
+    const name = document.getElementById('pat_name').value.trim();
+    if(!name){ document.getElementById('landingMsg').innerHTML = '<div style="color:#c62828">Patient required</div>'; return; }
+    const allergy = document.getElementById('pat_allergy').value.trim();
+    const temp = parseFloat(document.getElementById('pat_temp').value || NaN);
+    const pulse = parseInt(document.getElementById('pat_pulse').value || NaN);
+    const sys = parseInt(document.getElementById('pat_sys').value || NaN);
+    const dia = parseInt(document.getElementById('pat_dia').value || NaN);
+    const spo2 = parseInt(document.getElementById('pat_spo2').value || NaN);
+    // simple validations
+    const errs = [];
+    if(!isNaN(temp) && (temp<30 || temp>45)) errs.push('Temperature out of range (30–45°C)');
+    if(!isNaN(pulse) && (pulse<20 || pulse>220)) errs.push('Pulse out of range (20–220 bpm)');
+    if((!isNaN(sys) && (sys<40 || sys>260)) || (!isNaN(dia) && (dia<20 || dia>160))) errs.push('BP values out of expected range');
+    if(!isNaN(spo2) && (spo2<50 || spo2>100)) errs.push('SpO₂ must be between 50 and 100');
+
+    if(errs.length){ document.getElementById('landingMsg').innerHTML = '<div style="color:#c62828">'+errs.join('<br>')+'</div>'; return; }
+    // show allergy banner
+    document.getElementById('landingAllergy').textContent = allergy ? `Allergy: ${allergy}` : 'No allergy recorded';
+    document.getElementById('landingMsg').innerHTML = '<div style="color:var(--success)">Vitals & allergy saved (demo)</div>';
+
+    // prepend into vitals table
+    const tbl = document.getElementById('vitalsTable');
+    const now = new Date().toISOString().slice(0,16).replace('T',' ');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${escapeHtml(name)}</td><td>${isNaN(temp)?'-':temp.toFixed(1)}</td><td>${isNaN(pulse)?'-':pulse}</td><td>${isNaN(sys)?'-':sys}/${isNaN(dia)?'-':dia}</td><td>${isNaN(spo2)?'-':spo2}</td><td>${now}</td>`;
+    tbl.prepend(tr);
+  }
+
+  // Upload handling
+  document.getElementById('upload_files').addEventListener('change', function(){
+    const list = Array.from(this.files).map(f=>`${f.name} (${(f.size/1024/1024).toFixed(1)} MB)`);
+    document.getElementById('u_filelist').textContent = list.length? list.join('; ') : 'No files chosen';
+  });
+
+  function handleUpload(e){
+    e.preventDefault();
+    const files = document.getElementById('upload_files').files;
+    const patient = document.getElementById('u_patient').value.trim();
+    if(!patient){ document.getElementById('uploadMsg').innerHTML = '<div style="color:#c62828">Patient required</div>'; return false; }
+    if(!files || files.length===0){ document.getElementById('uploadMsg').innerHTML = '<div style="color:#c62828">Select files to upload</div>'; return false; }
+
+    const errs = [];
+    for(const f of files){
+      if(f.size > 50 * 1024 * 1024) errs.push(`${f.name} exceeds 50MB`);
+      const lc = f.name.toLowerCase();
+      if(!(lc.endsWith('.dcm') || f.type.startsWith('image/') || f.type.startsWith('video/'))) errs.push(`${f.name} unsupported type`);
+    }
+    if(errs.length){ document.getElementById('uploadMsg').innerHTML = '<div style="color:#c62828">'+errs.join('<br>')+'</div>'; return false; }
+
+    // add to sample upload table
+    const tbody = document.getElementById('uploadTable');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${escapeHtml(patient)}</td><td>${escapeHtml(files[0].name)}</td><td>${escapeHtml(document.getElementById('u_source').value)}</td><td>${new Date().toISOString().slice(0,16).replace('T',' ')}</td>`;
+    tbody.prepend(tr);
+    document.getElementById('uploadMsg').innerHTML = '<div style="color:var(--success)">Files validated & staged (demo)</div>';
+    return false;
+  }
+
+  // Reports & ICD basic validation
+  function saveReport(e){
+    e.preventDefault();
+    const patient = document.getElementById('r_patient').value.trim();
+    if(!patient){ document.getElementById('reportMsg').innerHTML = '<div style="color:#c62828">Patient required</div>'; return false; }
+    const code = document.getElementById('r_code').value.trim();
+    // Simple ICD-10 check: letter + 2 digits optionally + . + up to 4 alnum (basic)
+    const icd10 = /^[A-TV-Z][0-9]{2}(?:\.[0-9A-TV-Z]{1,4})?$/i;
+    if(code && !icd10.test(code)){
+      // accept as "unvalidated" for ICD-11/ICF/ICHI entries but warn
+      document.getElementById('reportMsg').innerHTML = '<div style="color:#c62828">Code did not match ICD-10 pattern. If using ICD-11/ICF/ICHI ensure authoritative validation in production. Report saved as draft (demo).</div>';
+    } else {
+      const tbody = document.getElementById('reportTable');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${escapeHtml(patient)}</td><td>${escapeHtml(document.getElementById('r_study').value)}</td><td>${escapeHtml(document.getElementById('r_type').value)}</td><td>${escapeHtml(document.getElementById('r_status').value)}</td><td>Dr. Demo</td>`;
+      tbody.prepend(tr);
+      document.getElementById('reportMsg').innerHTML = '<div style="color:var(--success)">Report saved (demo)</div>';
+    }
+    return false;
+  }
+
+  // Integrations save
+  function saveIntegrationSettings(){
+    const enabled = [];
+    ['cfg_pacs','cfg_hl7','cfg_fhir','cfg_modbus','cfg_usb','cfg_reportgen'].forEach(id=>{
+      if(document.getElementById(id).checked) enabled.push(id.replace('cfg_','').toUpperCase());
+    });
+    document.getElementById('intMsg').innerHTML = enabled.length ? `<div style="color:var(--success)">Enabled: ${enabled.join(', ')}</div>` : '<div style="color:#c62828">No integrations selected</div>';
+  }
+
+  // AI simulate and second opinion
+  function simulateAI(){
+    document.getElementById('aiResult').textContent = 'Running simulated analysis...';
+    setTimeout(()=>{
+      document.getElementById('aiResult').innerHTML = '<div style="color:#0b4fa6">AI Finding (simulated): Possible small consolidation RLL (score 0.86). Recommend radiologist review / request 2nd opinion.</div>';
+    },900);
+  }
+  function requestSecondOpinion(panel){
+    const tbody = document.getElementById('soTable');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>Study (demo)</td><td>Patient (demo)</td><td>${new Date().toISOString().slice(0,10)}</td><td>Requested (${escapeHtml(panel)})</td>`;
+    tbody.prepend(tr);
+    document.getElementById('aiMsg').innerHTML = '<div style="color:var(--success)">Second opinion requested (demo)</div>';
+  }
+  function requestSecondOpinionInline(){ requestSecondOpinion('Internal Panel'); }
+
+  // Helpers
+  function escapeHtml(s){ return (s||'').toString().replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+  // Quick actions
+  function openNewAppointment(){
+    showTab('appointments');
+    document.getElementById('apt_patient').focus();
+  }
+
+  // initialize
+  document.addEventListener('DOMContentLoaded',()=>{
+    // nothing else required for demo
+  });
+
+</script>
+</body>
+</html>

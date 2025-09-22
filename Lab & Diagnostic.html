@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RMS — Lab & Diagnostic Investigations Wireframe</title>
+  <style>
+    :root{--brand:#0b78d1;--muted:#f4f6f8;--panel:#fff;--danger:#ff6b6b;--ok:#2bb673}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; margin:0;background:var(--muted);color:#222}
+    header{position:fixed;top:0;left:0;right:0;height:64px;background:linear-gradient(90deg,var(--brand),#1673c7);color:#fff;display:flex;align-items:center;padding:10px 18px;gap:12px;z-index:1000}
+    .logo{font-weight:700;font-size:18px}
+    .dept-select{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.12);padding:6px 10px;border-radius:6px;color:#fff}
+    .global-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+    .btn{background:#fff;color:var(--brand);padding:8px 12px;border-radius:6px;border:none;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.18)}
+    .btn.warn{background:var(--danger);color:#fff}
+    aside{position:fixed;top:64px;left:0;width:240px;height:calc(100vh - 64px);background:#fff;padding:18px;border-right:1px solid #e6e9ee;overflow:auto}
+    aside h4{margin:0 0 8px 0;font-size:13px;color:#555}
+    nav ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+    nav a{display:flex;gap:10px;align-items:center;padding:8px;border-radius:6px;color:#333;text-decoration:none}
+    nav a.active{background:#eef7ff;font-weight:600;border:1px solid #cfe6ff}
+    main{margin-left:240px;padding:90px 24px 40px}
+    .panel{background:var(--panel);padding:14px;border-radius:8px;border:1px solid #eef2f7;margin-bottom:14px}
+    .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+    .kpi{font-size:26px;font-weight:700}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:8px;border-bottom:1px solid #f1f5f9;text-align:left;font-size:13px}
+    th{background:#fbfdff;font-weight:700}
+    input,select,textarea{padding:8px;border-radius:6px;border:1px solid #dbe6f3;width:100%;box-sizing:border-box}
+    .small{font-size:12px;color:#666}
+    .badge{padding:4px 8px;border-radius:999px;background:#eef6ff;color:var(--brand);font-weight:700}
+    .badge.warn{background:#fff6e6;color:#b06e00}
+    .timeline{list-style:none;padding:0;margin:0}
+    .timeline li{background:#fff;padding:10px;border-radius:8px;border:1px solid #eef2f7;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+    .muted{color:#666;font-size:13px}
+    .spark{height:36px;width:120px}
+    footer{margin-top:24px;color:#777;font-size:12px}
+    @media (max-width:1000px){.grid-3{grid-template-columns:1fr 1fr}aside{width:200px}main{margin-left:200px}}
+    @media (max-width:700px){aside{display:none}main{margin-left:0;padding-top:120px}}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">RMS</div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <select class="dept-select" id="deptSelect" onchange="deptChanged()">
+      <option>Lab & Diagnostic Investigations</option>
+      <option>Pathology</option>
+      <option>Radiology</option>
+      <option>Phlebotomy</option>
+    </select>
+    <div class="muted" style="margin-left:8px;font-size:13px">Module: Lab / Diagnostic Investigations</div>
+  </div>
+
+  <div class="global-actions">
+    <button class="btn" onclick="openModal('registerPatient')">+ Register Patient</button>
+    <button class="btn" onclick="openModal('newInvestigation')">+ New Investigation</button>
+    <button class="btn ghost" onclick="openModal('importReport')">Import Report</button>
+    <button class="btn warn" onclick="openModal('aiScan')">Run AI Scan</button>
+  </div>
+</header>
+
+<aside>
+  <h4>Lab Menu</h4>
+  <nav>
+    <ul>
+      <li><a href="#" class="active" onclick="showTab('dashboard')">📊 Dashboard</a></li>
+      <li><a href="#" onclick="showTab('registration')">🧾 Patient Registration</a></li>
+      <li><a href="#" onclick="showTab('investigations')">🧪 Investigations</a></li>
+      <li><a href="#" onclick="showTab('reports')">📄 Serial Reports</a></li>
+      <li><a href="#" onclick="showTab('inventory')">📦 Inventory</a></li>
+      <li><a href="#" onclick="showTab('ai')">🤖 AI Alerts</a></li>
+      <li><a href="#" onclick="showTab('integrations')">🔗 Integrations</a></li>
+      <li><a href="#" onclick="showTab('settings')">⚙️ Settings</a></li>
+    </ul>
+  </nav>
+  <hr style="margin:12px 0">
+  <div class="small muted">Standards</div>
+  <ul style="padding-left:0">
+    <li>ICD-10 / ICD-11</li>
+    <li>ICF / ICHI</li>
+  </ul>
+</aside>
+
+<main>
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="panel">
+    <div class="grid-3" style="margin-bottom:12px">
+      <div class="panel">
+        <h4>Daily Tests</h4>
+        <div class="kpi" id="kpiTests">128</div>
+        <div class="small muted">Tests processed today</div>
+      </div>
+      <div class="panel">
+        <h4>Pending Results</h4>
+        <div class="kpi" id="kpiPending">12</div>
+        <div class="small muted">Awaiting equipment or manual entry</div>
+      </div>
+      <div class="panel">
+        <h4>Critical Alerts</h4>
+        <div class="kpi" id="kpiAlerts">2</div>
+        <div class="small muted">AI / manual flagged abnormal results</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:12px">
+      <h3>Recent Activity</h3>
+      <table>
+        <thead><tr><th>Time</th><th>Event</th><th>Patient</th><th>By</th></tr></thead>
+        <tbody id="activityTbl"></tbody>
+      </table>
+    </div>
+
+    <div class="grid-3">
+      <div class="panel">
+        <h4>Top Investigations (7d)</h4>
+        <ul class="timeline" id="topTests"></ul>
+      </div>
+      <div class="panel">
+        <h4>Inventory Snapshot</h4>
+        <table><thead><tr><th>Item</th><th>Qty</th></tr></thead><tbody id="inventoryTbl"></tbody></table>
+      </div>
+      <div class="panel">
+        <h4>KPIs</h4>
+        <div><strong>Turnaround Time (avg):</strong> <span id="kpiTAT">18 hrs</span></div>
+        <div><strong>Auto-flag rate:</strong> <span id="kpiFlag">1.6%</span></div>
+        <div style="margin-top:8px"><button class="btn" onclick="showTab('reports')">Open Reports</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTRATION -->
+  <div id="registration" class="panel" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Patient Registration</h2>
+      <div class="small muted">Register patients for lab investigations</div>
+    </div>
+
+    <div style="display:flex;gap:12px;margin-top:12px">
+      <div style="flex:1">
+        <div class="panel">
+          <h4>Search / Register</h4>
+          <input id="regSearch" placeholder="Search by name or ID..." oninput="renderRegistrations()">
+          <table style="margin-top:8px"><thead><tr><th>ID</th><th>Name</th><th>DOB</th><th>Action</th></tr></thead><tbody id="regTable"></tbody></table>
+        </div>
+      </div>
+      <div style="flex:1">
+        <div class="panel">
+          <h4>Selected Patient</h4>
+          <div id="regProfile" style="display:none">
+            <p><strong>ID:</strong> <span id="regId"></span></p>
+            <p><strong>Name:</strong> <span id="regName"></span></p>
+            <p><strong>Contact:</strong> <span id="regContact"></span></p>
+            <p><strong>Insurance / Scheme:</strong> <span id="regScheme"></span></p>
+            <div style="margin-top:8px"><button class="btn" onclick="openModal('newInvestigation')">Add Investigation</button></div>
+          </div>
+          <div id="regEmpty" class="small muted">No patient selected</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVESTIGATIONS -->
+  <div id="investigations" class="panel" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Investigations</h2>
+      <div class="small muted">Interface with lab equipment — simulate auto-populate</div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:12px">
+      <div style="flex:2">
+        <div class="panel">
+          <h4>Pending Investigations</h4>
+          <table><thead><tr><th>ID</th><th>Patient</th><th>Test</th><th>Requested</th><th>Status</th><th>Action</th></tr></thead><tbody id="investTable"></tbody></table>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <h4>Investigation Details / Results</h4>
+          <div id="investDetail" class="small muted">Select an investigation to view details</div>
+        </div>
+      </div>
+
+      <div style="flex:1">
+        <div class="panel">
+          <h4>Equipment Interface</h4>
+          <p class="small muted">Simulate incoming results from equipment</p>
+          <select id="equipSelect"></select>
+          <div style="margin-top:8px"><button class="btn" onclick="simulateEquipment()">Simulate Push</button></div>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <h4>Billing</h4>
+          <p class="small">Auto-charge when result validated</p>
+          <table><thead><tr><th>Invoice</th><th>Patient</th><th>Amount</th></tr></thead><tbody id="billingTbl"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERIAL REPORTS -->
+  <div id="reports" class="panel" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Serial Reports & Trends</h2>
+      <div class="small muted">View results over time and manually add values</div>
+    </div>
+
+    <div style="display:flex;gap:12px;margin-top:12px">
+      <div style="flex:1">
+        <div class="panel">
+          <label>Select patient</label>
+          <select id="srPatient" onchange="renderSerialList()"></select>
+          <div style="margin-top:8px">
+            <table><thead><tr><th>Test</th><th>Latest</th><th>Trend</th><th>Action</th></tr></thead><tbody id="serialTbl"></tbody></table>
+          </div>
+        </div>
+      </div>
+      <div style="flex:1">
+        <div class="panel">
+          <h4 id="trendTitle">Trend Chart</h4>
+          <div id="trendChart" style="min-height:160px"></div>
+          <div style="margin-top:8px"><button class="btn" onclick="openModal('manualEntry')">+ Manual Entry</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVENTORY -->
+  <div id="inventory" class="panel" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Inventory — Consumables</h2>
+      <div class="small muted">Track stock levels and reorder thresholds</div>
+    </div>
+    <table style="margin-top:8px"><thead><tr><th>Item</th><th>Qty</th><th>Reorder</th><th>Action</th></tr></thead><tbody id="inventoryTable"></tbody></table>
+  </div>
+
+  <!-- AI Alerts -->
+  <div id="ai" class="panel" style="display:none">
+    <h2>AI Alerts & Interpretations</h2>
+    <p class="small muted">AI scans results and flags abnormal values; generates suggested interpretation</p>
+    <table style="margin-top:8px"><thead><tr><th>Alert ID</th><th>Patient</th><th>Test</th><th>Flag</th><th>AI Note</th><th>Action</th></tr></thead><tbody id="aiTbl"></tbody></table>
+  </div>
+
+  <!-- INTEGRATIONS -->
+  <div id="integrations" class="panel" style="display:none">
+    <h2>Integrations</h2>
+    <p class="small muted">Connectors for equipment (HL7/LIS), EMR, reporting, and third-party uploads</p>
+    <ul>
+      <li>HL7 / ASTM feeds</li>
+      <li>CSV / PDF import</li>
+      <li>API endpoints for external EMR</li>
+    </ul>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="settings" class="panel" style="display:none">
+    <h2>Settings</h2>
+    <div style="display:flex;gap:12px">
+      <div style="flex:1" class="panel">
+        <h4>AI Thresholds</h4>
+        <label>Critical Hb (g/dL)</label><input id="th_hb" type="number" value="7">
+        <label style="margin-top:8px">Flag lead time for trending</label><input id="th_lead" type="number" value="7">
+        <div style="margin-top:8px"><button class="btn" onclick="saveSettings()">Save</button></div>
+      </div>
+      <div style="flex:1" class="panel">
+        <h4>Classification</h4>
+        <label>ICD code</label><input id="icdCode" placeholder="E11.9 / ...">
+        <label style="margin-top:8px">ICF / ICHI tag</label><input id="icf" placeholder="e.g., d450">
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 RMS — Lab Wireframe | Sample data only</footer>
+</main>
+
+<!-- MODAL -->
+<div id="modal" style="display:none;position:fixed;inset:0;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);z-index:2000">
+  <div style="background:#fff;padding:16px;border-radius:8px;min-width:360px;max-width:92%">
+    <div id="modalContent"></div>
+    <div style="text-align:right;margin-top:8px"><button class="btn ghost" onclick="closeModal()">Close</button></div>
+  </div>
+</div>
+
+<script>
+/* ---------- Sample data ---------- */
+const patients = [
+  {id:'P-2001', name:'Nur Aina', dob:'1985-06-12', contact:'010-555-1234', scheme:'PERKESO', notes:[], investigations:[]},
+  {id:'P-2002', name:'Hassan Ali', dob:'1972-03-04', contact:'011-222-3344', scheme:'Private', notes:[], investigations:[]},
+];
+
+const equipment = [
+  {id:'EQ-01', name:'Hematology Analyzer (SysX)', feedSample:{'WBC':6.2,'RBC':4.5,'Hb':11.2,'HCT':35}},
+  {id:'EQ-02', name:'Chemistry Analyzer (ChemPro)', feedSample:{'Glucose':8.6,'Urea':6.1,'Creatinine':90}},
+];
+
+const investigations = [
+  {id:'I-3001', patientId:'P-2001', test:'Full Blood Count', requested:'2025-09-17 09:10', status:'Pending', results:null},
+  {id:'I-3002', patientId:'P-2002', test:'Liver Function', requested:'2025-09-17 10:45', status:'Pending', results:null},
+];
+
+const referrals = []; // not primary for lab but kept for exports
+const billing = [];
+const inventory = [
+  {item:'Vacutainer (EDTA)', qty:120, reorder:50},
+  {item:'Glucose reagent', qty:8, reorder:20},
+  {item:'Urine cup', qty:200, reorder:50},
+];
+
+let aiAlerts = [];
+let activities = [
+  {time:'2025-09-18 09:00', event:'Patient registered', patient:'Nur Aina', by:'Clerk'},
+  {time:'2025-09-18 09:12', event:'Investigation requested', patient:'Nur Aina', by:'Dr. Lim'}
+];
+
+/* ---------- Helpers ---------- */
+function showTab(id){
+  const tabs = ['dashboard','registration','investigations','reports','inventory','ai','integrations','settings'];
+  tabs.forEach(t=> document.getElementById(t).style.display = (t===id)?'block':'none');
+  // update active link visually
+  document.querySelectorAll('aside nav a').forEach(a=> a.classList.remove('active'));
+  document.querySelectorAll('aside nav a').forEach(a=>{ if(a.onclick && a.getAttribute('onclick').includes(id)) a.classList.add('active'); });
+}
+
+/* ---------- Renderers ---------- */
+function populateDashboard(){
+  document.getElementById('kpiTests').innerText = investigations.length + 120; // demo
+  document.getElementById('kpiPending').innerText = investigations.filter(i=>i.status!=='Completed').length;
+  document.getElementById('kpiAlerts').innerText = aiAlerts.length;
+  const act = document.getElementById('activityTbl'); act.innerHTML='';
+  activities.forEach(a=> act.innerHTML += `<tr><td>${a.time}</td><td>${a.event}</td><td>${a.patient||''}</td><td>${a.by||''}</td></tr>`);
+  const top = document.getElementById('topTests'); top.innerHTML='';
+  ['Full Blood Count','Liver Function','Glucose'].forEach(t=> top.innerHTML += `<li style="padding:8px;border-radius:6px;border:1px solid #eef2f7;margin-bottom:6px">${t}</li>`);
+  const inv = document.getElementById('inventoryTbl'); inv.innerHTML=''; inventory.forEach(i=> inv.innerHTML += `<tr><td>${i.item}</td><td>${i.qty}</td></tr>`);
+  document.getElementById('kpiTAT').innerText = '18 hrs';
+  document.getElementById('kpiFlag').innerText = (aiAlerts.length>0? ((aiAlerts.length/investigations.length)*100).toFixed(2) : '0.00') + '%';
+}
+
+function renderRegistrations(){
+  const tbody = document.getElementById('regTable'); tbody.innerHTML='';
+  const q = (document.getElementById('regSearch').value||'').toLowerCase();
+  patients.filter(p=> p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q)).forEach(p=>{
+    tbody.innerHTML += `<tr><td>${p.id}</td><td>${p.name}</td><td>${p.dob}</td><td><button class="btn" onclick="selectReg('${p.id}')">Select</button></td></tr>`;
+  });
+}
+
+function selectReg(id){
+  const p = patients.find(x=>x.id===id);
+  document.getElementById('regProfile').style.display='block';
+  document.getElementById('regEmpty').style.display='none';
+  document.getElementById('regId').innerText = p.id;
+  document.getElementById('regName').innerText = p.name;
+  document.getElementById('regContact').innerText = p.contact;
+  document.getElementById('regScheme').innerText = p.scheme;
+  activities.unshift({time:'2025-09-18 10:00', event:'Selected patient', patient:p.name, by:'CM'});
+  populateDashboard();
+}
+
+/* Investigations list */
+function renderInvestigations(){
+  const tbody = document.getElementById('investTable'); tbody.innerHTML='';
+  investigations.forEach(i=>{
+    const p = patients.find(x=>x.id===i.patientId);
+    tbody.innerHTML += `<tr><td>${i.id}</td><td>${p? p.name : i.patientId}</td><td>${i.test}</td><td>${i.requested}</td><td>${i.status}</td><td><button class="btn" onclick="openInvest('${i.id}')">Open</button></td></tr>`;
+  });
+  // equipment list
+  const eq = document.getElementById('equipSelect'); eq.innerHTML=''; equipment.forEach(e=> eq.innerHTML += `<option value="${e.id}">${e.name}</option>`);
+  const bill = document.getElementById('billingTbl'); bill.innerHTML=''; billing.forEach(b=> bill.innerHTML += `<tr><td>${b.inv}</td><td>${b.patient}</td><td>${b.amount}</td></tr>`);
+}
+
+/* Open investigation */
+function openInvest(id){
+  const inv = investigations.find(x=>x.id===id);
+  const p = patients.find(x=>x.id===inv.patientId);
+  const container = document.getElementById('investDetail');
+  container.innerHTML = `<h4>${inv.test} — ${p? p.name : inv.patientId}</h4><div class="small muted">Requested: ${inv.requested} | Status: ${inv.status}</div><div id="resultsBlock" style="margin-top:8px"></div>`;
+  const resultsBlock = document.getElementById('resultsBlock');
+  if(!inv.results){
+    resultsBlock.innerHTML = `<p class="small muted">No results yet. You can simulate equipment push or add manual entry.</p>`;
+  } else {
+    // display results table and sparkline
+    let html = '<table><thead><tr><th>Parameter</th><th>Value</th><th>Reference</th></tr></thead><tbody>';
+    Object.entries(inv.results).forEach(([k,v])=> html += `<tr><td>${k}</td><td>${v}</td><td class="small muted">ref</td></tr>`);
+    html += '</tbody></table>';
+    resultsBlock.innerHTML = html + `<div style="margin-top:8px"><button class="btn" onclick="validateResults('${id}')">Validate & Auto-Charge</button> <button class="btn ghost" onclick="openModal('manualEntryFor:${id}')">Add Manual Value</button></div>`;
+  }
+}
+
+/* Simulate equipment result push */
+function simulateEquipment(){
+  const eqId = document.getElementById('equipSelect').value;
+  const eq = equipment.find(e=>e.id===eqId);
+  if(!eq){ alert('Select equipment'); return; }
+  // pick a pending investigation to push to
+  const inv = investigations.find(i=> i.status!=='Completed');
+  if(!inv){ alert('No pending investigations'); return; }
+  inv.results = JSON.parse(JSON.stringify(eq.feedSample)); // copy sample results
+  inv.status = 'Result Received';
+  activities.unshift({time:new Date().toISOString().slice(0,16).replace('T',' '), event:'Result auto-populated', patient: patients.find(p=>p.id===inv.patientId)?.name, by:eq.name});
+  // AI scan
+  const alerts = runAIScanFor(inv);
+  aiAlerts = aiAlerts.concat(alerts);
+  populateDashboard();
+  renderInvestigations();
+  alert('Equipment pushed results to '+inv.id);
+}
+
+/* Manual entry modal and action */
+function openModal(type){
+  const modal = document.getElementById('modal'); const content = document.getElementById('modalContent');
+  content.innerHTML = ''; modal.style.display = 'flex';
+  if(type==='registerPatient'){
+    content.innerHTML = `<h3>Register Patient</h3>
+      <label>Name</label><input id="new_name">
+      <label>DOB</label><input id="new_dob" type="date">
+      <label>Contact</label><input id="new_contact">
+      <label>Scheme</label><input id="new_scheme" value="Private">
+      <div style="text-align:right;margin-top:8px"><button class="btn" onclick="saveRegister()">Save</button></div>`;
+  }
+  if(type==='newInvestigation'){
+    content.innerHTML = `<h3>New Investigation</h3>
+      <label>Patient</label><select id="inv_patient">${patients.map(p=>`<option value="${p.id}">${p.name} — ${p.id}</option>`).join('')}</select>
+      <label>Test</label><select id="inv_test"><option>Full Blood Count</option><option>Glucose</option><option>Liver Function</option></select>
+      <div style="text-align:right;margin-top:8px"><button class="btn" onclick="saveInvest()">Create</button></div>`;
+  }
+  if(type==='importReport'){
+    content.innerHTML = `<h3>Import Report (PDF/CSV)</h3><p class="small muted">Upload or paste content (demo)</p><textarea id="imp_text" rows="6"></textarea><div style="text-align:right;margin-top:8px"><button class="btn" onclick="saveImport()">Import</button></div>`;
+  }
+  if(type==='aiScan'){
+    content.innerHTML = `<h3>Run AI Scan</h3><p class="small muted">Scan all un-scanned results and flag abnormalities</p><div style="text-align:right;margin-top:8px"><button class="btn" onclick="runAIScan()">Run Scan</button></div>`;
+  }
+  if(type==='manualEntry'){
+    content.innerHTML = `<h3>Manual Entry</h3><p class="small muted">Add manual value for patient's serial trend</p>
+      <label>Patient</label><select id="me_patient">${patients.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}</select>
+      <label>Test</label><input id="me_test" value="Hb">
+      <label>Value</label><input id="me_value" type="number">
+      <label>Date</label><input id="me_date" type="date" value="2025-09-18">
+      <div style="text-align:right;margin-top:8px"><button class="btn" onclick="saveManualEntry()">Save</button></div>`;
+  }
+  if(type.startsWith('manualEntryFor:')){
+    const id = type.split(':')[1];
+    content.innerHTML = `<h3>Manual Entry for ${id}</h3><label>Parameter</label><input id="me_param" value="Hb"><label>Value</label><input id="me_val" type="number"><div style="text-align:right;margin-top:8px"><button class="btn" onclick="saveManualFor('${id}')">Save</button></div>`;
+  }
+  modal.dataset.type = type;
+}
+
+function closeModal(){ document.getElementById('modal').style.display='none'; document.getElementById('modalContent').innerHTML=''; }
+
+/* Save register */
+function saveRegister(){
+  const id = 'P-'+(2000 + patients.length + 1);
+  const name = document.getElementById('new_name').value || 'New Patient';
+  patients.push({id, name, dob:document.getElementById('new_dob').value, contact:document.getElementById('new_contact').value, scheme:document.getElementById('new_scheme').value, notes:[], investigations:[]});
+  activities.unshift({time:new Date().toISOString().slice(0,16).replace('T',' '), event:'Patient registered', patient:name, by:'Clerk'});
+  renderRegistrations(); populateDashboard(); closeModal(); alert('Registered '+name);
+}
+
+/* Save investigation */
+function saveInvest(){
+  const pid = document.getElementById('inv_patient').value;
+  const test = document.getElementById('inv_test').value;
+  const id = 'I-'+(3000 + investigations.length + 1);
+  investigations.push({id, patientId:pid, test, requested:new Date().toISOString().slice(0,16).replace('T',' '), status:'Pending', results:null});
+  activities.unshift({time:new Date().toISOString().slice(0,16).replace('T',' '), event:'Investigation requested', patient:patients.find(p=>p.id===pid).name, by:'Clinician'});
+  renderInvestigations(); populateDashboard(); closeModal(); alert('Investigation created: '+id);
+}
+
+/* Import (demo) */
+function saveImport(){
+  const txt = document.getElementById('imp_text').value;
+  activities.unshift({time:new Date().toISOString().slice(0,16).replace('T',' '), event:'Report imported', patient:'(imported)', by:'Import'});
+  closeModal(); populateDashboard(); alert('Imported (demo)');
+}
+
+/* AI Scan over investigations */
+function runAIScan(){
+  const newAlerts = [];
+  investigations.forEach(inv=>{
+    if(inv.results){
+      const alerts = runAIScanFor(inv);
+      newAlerts.push(...alerts);
+    }
+  });
+  aiAlerts = aiAlerts.concat(newAlerts);
+  activities.unshift({time:new Date().toISOString().slice(0,16).replace('T',' '), event:'AI scan completed', by:'AI Module'});
+  populateDashboard(); renderAI(); closeModal(); alert('AI scan completed: '+newAlerts.length+' alerts');
+}
+
+function runAIScanFor(inv){
+  const alerts = [];
+  // simple demo rules: Hb < 8 critical, Glucose >11 flagged
+  if(inv.results){
+    if(inv.results.Hb !== undefined && inv.results.Hb < parseFloat(document.getElementById('th_hb').value || 7)){
+      const a = {id:'AL-'+(1000+aiAlerts.length+alerts.length+1), patient: patients.find(p=>p.id===inv.patientId)?.name, test:inv.test, flag:'Critical Hb', note:'Recommend urgent review'};
+      alerts.push(a);
+    }
+    if(inv.results.Glucose !== undefined && inv.results.Glucose > 11){
+      const a = {id:'AL-'+(1000+aiAlerts.length+alerts.length+1), patient: patients.find(p=>p.id===inv.patientId)?.name, test:inv.test, flag:'Hyperglycemia', note:'Consider insulin review'};
+      alerts.push(a);
+    }
+  }
+  return alerts;
+}
+
+/* Validate results & auto-charge */
+function validateResults(invId){
+  const inv = investigations.find(x=>x.id===invId);
+  if(!inv || !inv.results) return alert('No results');
+  inv.status = 'Completed';
+  const patient = patients.find(p=>p.id===inv.patientId);
+  const amount = 120; // demo fixed charge
+  billing.push({inv: 'INV-'+(1000+billing.length+1), patient: patient.name, amount: amount});
+  activities.unshift({time:new Date().toISOString().slice(0,16).replace('T',' '), event:'Result validated & billed', patient:patient.name, by:'Lab'});
+  populateDashboard(); renderInvestigations(); renderBilling();
+  alert('Results validated and charged (INV demo)');
+}
+
+/* Manual entry save */
+function saveManualEntry(){
+  const pid = document.getElementById('me_patient').value;
+  const test = document.getElementById('me_test').value;
+  const val = document.getElementById('me_value').value;
+  const dt = document.getElementById('me_date').value;
+  // attach as a small "serial report" - simple demo
+  const key = test;
+  const sr = {patientId:pid, test:key, date:dt, value:parseFloat(val)};
+  // store in patient's investigations list for demo
+  const p = patients.find(p=>p.id===pid);
+  p.investigations.push(sr);
+  activities.unshift({time:new Date().toISOString().slice(0,16).replace('T',' '), event:'Manual entry added', patient:p.name, by:'CM'});
+  populateDashboard(); closeModal(); alert('Manual value saved');
+}
+
+/* Manual entry for specific investigation */
+function saveManualFor(invId){
+  const inv = investigations.find(x=>x.id===invId);
+  const param = document.getElementById('me_param').value;
+  const val = parseFloat(document.getElementById('me_val').value);
+  if(!inv.results) inv.results = {};
+  inv.results[param] = val;
+  activities.unshift({time:new Date().toISOString().slice(0,16).replace('T',' '), event:'Manual result added', patient:patients.find(p=>p.id===inv.patientId).name, by:'Lab'});
+  populateDashboard(); renderInvestigations(); closeModal(); alert('Manual result added to '+invId);
+}
+
+/* Render billing and inventory */
+function renderBilling(){ const b = document.getElementById('billingTbl'); b.innerHTML=''; billing.forEach(x=> b.innerHTML += `<tr><td>${x.inv}</td><td>${x.patient}</td><td>${x.amount}</td></tr>`); }
+function renderInventory(){ const tbody = document.getElementById('inventoryTable'); tbody.innerHTML=''; inventory.forEach((i,idx)=> tbody.innerHTML += `<tr><td>${i.item}</td><td>${i.qty}</td><td>${i.reorder}</td><td><button class="btn" onclick="consumeItem(${idx})">Use 1</button></td></tr>`); document.getElementById('inventoryTbl').innerHTML = inventory.map(i=>`<tr><td>${i.item}</td><td>${i.qty}</td></tr>`).join(''); }
+
+function consumeItem(idx){
+  inventory[idx].qty = Math.max(0, inventory[idx].qty - 1);
+  activities.unshift({time:new Date().toISOString().slice(0,16).replace('T',' '), event:'Inventory consumed', patient:'', by:inventory[idx].item});
+  renderInventory(); populateDashboard();
+}
+
+/* Render serial list & sparkline (simple) */
+function renderSerialList(){
+  const sel = document.getElementById('srPatient'); sel.innerHTML = patients.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+  const pid = sel.value || patients[0].id;
+  const p = patients.find(x=>x.id===pid);
+  const tbody = document.getElementById('serialTbl'); tbody.innerHTML='';
+  // find unique test keys in p.investigations
+  const tests = Array.from(new Set((p.investigations||[]).map(i=>i.test)));
+  tests.forEach(t=>{
+    const vals = (p.investigations||[]).filter(i=>i.test===t).slice(-4).map(x=>x.value);
+    const latest = vals.length? vals[vals.length-1] : '-';
+    tbody.innerHTML += `<tr><td>${t}</td><td>${latest}</td><td>${renderSpark(vals)}</td><td><button class="btn" onclick="openModal('manualEntry')">Add</button></td></tr>`;
+  });
+  if(tests.length===0) tbody.innerHTML = `<tr><td colspan="4" class="small muted">No serial data — add manual entries</td></tr>`;
+  document.getElementById('trendTitle').innerText = `Trend Chart — ${p.name}`;
+  renderTrendChart(p);
+}
+
+/* small sparkline renderer returns inline SVG */
+function renderSpark(values){
+  if(!values || values.length===0) return '<span class="small muted">—</span>';
+  const max = Math.max(...values), min = Math.min(...values);
+  const w = 120, h = 36, gap = values.length>1 ? (w/(values.length-1)) : w;
+  const points = values.map((v,i)=> {
+    const x = i * gap;
+    const y = max===min ? h/2 : h - ((v-min)/(max-min))*h;
+    return `${x},${y}`;
+  }).join(' ');
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${points}" fill="none" stroke="#0b78d1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+
+/* render larger trend chart as SVG */
+function renderTrendChart(p){
+  const div = document.getElementById('trendChart'); div.innerHTML='';
+  const tests = Array.from(new Set((p.investigations||[]).map(i=>i.test)));
+  if(tests.length===0){ div.innerHTML = '<div class="small muted">No data to chart</div>'; return; }
+  // show first test series
+  const t = tests[0];
+  const vals = (p.investigations||[]).filter(i=>i.test===t).slice(-8);
+  if(vals.length===0){ div.innerHTML = '<div class="small muted">No data to chart</div>'; return; }
+  const w = 400, h = 160;
+  const max = Math.max(...vals.map(v=>v.value)), min = Math.min(...vals.map(v=>v.value));
+  const path = vals.map((v,i)=> {
+    const x = (i/(vals.length-1))*(w-20)+10;
+    const y = max===min ? h/2 : h - ((v.value-min)/(max-min))*(h-20) -10;
+    return `${i===0 ? 'M' : 'L'} ${x} ${y}`;
+  }).join(' ');
+  const labels = vals.map(v=>v.date).join(', ');
+  div.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%"><path d="${path}" stroke="#0b78d1" fill="none" stroke-width="2"/><g font-size="11" fill="#222">${vals.map((v,i)=>`<text x="${(i/(vals.length-1))*(w-20)+6}" y="${h-4}">${v.date}</text>`).join('')}</g></svg><div class="small muted">Dates: ${labels}</div>`;
+}
+
+/* Render AI alerts and tables */
+function renderAI(){
+  const t = document.getElementById('aiTbl'); t.innerHTML='';
+  aiAlerts.forEach(a=> t.innerHTML += `<tr><td>${a.id}</td><td>${a.patient}</td><td>${a.test}</td><td class="badge warn">${a.flag}</td><td>${a.note}</td><td><button class="btn" onclick="ackAlert('${a.id}')">Acknowledge</button></td></tr>`);
+}
+
+/* acknowledge */
+function ackAlert(id){
+  aiAlerts = aiAlerts.filter(a=>a.id!==id);
+  renderAI(); populateDashboard(); alert('Acknowledged '+id);
+}
+
+/* render billing / inventory */
+function renderBilling(){ const b = document.getElementById('billingTbl'); b.innerHTML=''; billing.forEach(x=> b.innerHTML += `<tr><td>${x.inv}</td><td>${x.patient}</td><td>${x.amount}</td></tr>`); }
+function renderInventory(){ const tbody = document.getElementById('inventoryTable'); tbody.innerHTML=''; inventory.forEach((i,idx)=> tbody.innerHTML += `<tr><td>${i.item}</td><td>${i.qty}</td><td>${i.reorder}</td><td><button class="btn" onclick="consumeItem(${idx})">Use 1</button></td></tr>`); document.getElementById('inventoryTbl').innerHTML = inventory.map(i=>`<tr><td>${i.item}</td><td>${i.qty}</td></tr>`).join(''); }
+
+function consumeItem(idx){
+  inventory[idx].qty = Math.max(0, inventory[idx].qty - 1);
+  activities.unshift({time:new Date().toISOString().slice(0,16).replace('T',' '), event:'Inventory consumed', patient:'', by:inventory[idx].item});
+  renderInventory(); populateDashboard();
+}
+
+/* initial render */
+populateDashboard(); renderRegistrations(); renderInvestigations(); renderSerialList(); renderInvestigations(); renderBilling(); renderInventory(); renderAI();
+
+/* helpers for nav */
+function deptChanged(){ alert('Switched department context (demo)'); }
+</script>
+
+</body>
+</html>

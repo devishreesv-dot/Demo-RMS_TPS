@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RMS - Lab / Diagnostic Investigations Department Module</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; display: flex; }
+        header { background-color: #1976d2; color: white; padding: 10px; position: fixed; width: 100%; z-index: 1000; display: flex; align-items: center; }
+        header h1 { margin: 0; flex-grow: 1; }
+        .notifications { margin: 0 10px; }
+        .drawer { width: 240px; background-color: #f4f4f4; height: 100vh; position: fixed; overflow-y: auto; padding-top: 60px; }
+        .drawer ul { list-style: none; padding: 0; }
+        .drawer li { padding: 10px; cursor: pointer; }
+        .drawer li.selected { background-color: #ddd; }
+        .main { margin-left: 240px; padding: 80px 20px 60px; width: calc(100% - 240px); }
+        .tabs { display: flex; border-bottom: 1px solid #ccc; }
+        .tab { padding: 10px 20px; cursor: pointer; }
+        .tab.active { border-bottom: 2px solid #1976d2; font-weight: bold; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        form { margin: 20px 0; }
+        input, select, textarea { width: 100%; margin: 10px 0; padding: 8px; }
+        button { background-color: #1976d2; color: white; border: none; padding: 8px 16px; margin: 5px; cursor: pointer; }
+        .alert { background-color: #e3f2fd; padding: 10px; margin: 10px 0; }
+        footer { background-color: #f4f4f4; text-align: center; padding: 10px; position: fixed; bottom: 0; width: 100%; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>RMS</h1>
+        <span>User: Lab Technician Nora (Lab/Diagnostics)</span>
+        <span class="notifications">Notifications 🔔 (2)</span>
+        <button>Logout</button>
+    </header>
+
+    <!-- Side Menu (Drawer) -->
+    <div class="drawer">
+        <ul>
+            <li>📊 Dashboard (Home)</li>
+            <li>👥 User & Role Management</li>
+            <li>💰 Billing & Accounts</li>
+            <li>🏥 Inventory & Medical Store</li>
+            <li>🚗 Fleet & Logistics</li>
+            <li>🍽 Food Ordering Module</li>
+            <li>📄 SOP & Guidelines</li>
+            <li>❓ User Help/Support</li>
+            <!-- Clinical Links -->
+            <li>🏨 Medical Department</li>
+            <li>🩹 Nursing Department</li>
+            <li>🦿 Prosthetics & Orthotics</li>
+            <li>👂 Audiology</li>
+            <li>👁 Optometry & Vision Rehab</li>
+            <li>🥗 Dietetics</li>
+            <li>🧠 Clinical Psychology</li>
+            <li>🗣 Speech Therapy</li>
+            <li>💪 Physiotherapy/Occupational Therapy</li>
+            <li>🤖 Smart Rehabilitation</li>
+            <li>♿ Disability Management</li>
+            <li>🛠 Vocational Rehabilitation</li>
+            <li>🚑 Urgent Care</li>
+            <li class="selected">🧪 Lab/Diagnostics</li>
+            <li>📷 Radio-Imaging</li>
+            <li>🏪 Dispensary</li>
+            <li>🏥 Clinic/Daycare/Neurophysiology</li>
+            <li>👥 Customer Service</li>
+            <!-- System Settings -->
+            <li>⚙️ System Admin</li>
+            <li>📈 Analytics/BI Dashboards</li>
+            <li>🔄 Integrations (APIs, HL7-FHIR)</li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" onclick="openTab(0)">Dashboard</div>
+            <div class="tab" onclick="openTab(1)">Clients</div>
+            <div class="tab" onclick="openTab(2)">Investigations</div>
+            <div class="tab" onclick="openTab(3)">Reports</div>
+            <div class="tab" onclick="openTab(4)">Inventory</div>
+            <div class="tab" onclick="openTab(5)">Billing</div>
+            <div class="tab" onclick="openTab(6)">Integrations & Classifications</div>
+            <div class="tab" onclick="openTab(7)">KPIs</div>
+        </div>
+
+        <!-- Tab Contents -->
+        <div class="tab-content active">
+            <h2>Dashboard Overview - Lab / Diagnostic Investigations</h2>
+            <div class="alert">Pending Investigations: 15 | Completed Today: 42 | Abnormal Findings (AI-Flagged): 5 | Inventory Low Stock Alerts: 3 | Daily Revenue: $2,500</div>
+            <div class="alert">AI Notifications: Abnormal Alert: Patient ID 12345 (John Doe) - High WBC Count (15.2 K/uL).</div>
+            <table>
+                <thead><tr><th>Investigation ID</th><th>Patient Name</th><th>Test Type</th><th>Date/Time</th><th>Status</th><th>AI Interpretation</th></tr></thead>
+                <tbody>
+                    <tr><td>INV-001</td><td>John Doe</td><td>Full Blood Count</td><td>2025-09-21 10:00</td><td>Completed</td><td>Abnormal - High WBC [Flag]</td></tr>
+                    <tr><td>INV-002</td><td>Jane Smith</td><td>Urine Analysis</td><td>2025-09-21 11:30</td><td>Pending</td><td>Normal (Pending)</td></tr>
+                    <tr><td>INV-003</td><td>Alice Johnson</td><td>Blood Glucose</td><td>2025-09-20 09:45</td><td>Completed</td><td>Normal</td></tr>
+                </tbody>
+            </table>
+            <button>Refresh</button>
+            <button>Export Dashboard (PDF/Excel)</button>
+        </div>
+
+        <div class="tab-content">
+            <h2>Clients List</h2>
+            <table>
+                <thead><tr><th>Client ID</th><th>Name</th><th>Registration Date</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                    <tr><td>CLI-001</td><td>John Doe</td><td>2025-09-15</td><td>Main Hospital, Mumbai</td><td>Active</td><td><button>Edit</button> <button>View Investigations</button></td></tr>
+                    <tr><td>CLI-002</td><td>Jane Smith</td><td>2025-09-18</td><td>Satellite Centre, Delhi</td><td>Pending</td><td><button>Edit</button> <button>View Investigations</button></td></tr>
+                    <tr><td>CLI-003</td><td>Alice Johnson</td><td>2025-09-20</td><td>City Mall Clinic, Bangalore</td><td>Inactive</td><td><button>Edit</button> <button>View Investigations</button></td></tr>
+                </tbody>
+            </table>
+            <form>
+                <h3>Add/Edit Client Registration</h3>
+                <input type="text" placeholder="Name">
+                <input type="date" placeholder="Date of Birth">
+                <input type="text" placeholder="Contact">
+                <select><option>Main Hospital, Mumbai</option></select>
+                <button>Save Client</button>
+            </form>
+            <button>Add New Client</button>
+            <button>Search Clients</button>
+            <button>Export List (PDF/Excel)</button>
+        </div>
+
+        <div class="tab-content">
+            <h2>Investigations List</h2>
+            <table>
+                <thead><tr><th>Inv ID</th><th>Patient Name</th><th>Test Type</th><th>Date</th><th>Results</th><th>AI Flag</th><th>Actions</th></tr></thead>
+                <tbody>
+                    <tr><td>INV-001</td><td>John Doe</td><td>Full Blood Count</td><td>2025-09-21</td><td>WBC: 15.2 (High), RBC: 4.5 (Normal)</td><td>Abnormal</td><td><button>Edit</button> <button>View Trend</button></td></tr>
+                    <tr><td>INV-002</td><td>Jane Smith</td><td>Urine Analysis</td><td>2025-09-21</td><td>Protein: Trace (Normal)</td><td>Normal</td><td><button>Edit</button> <button>View Trend</button></td></tr>
+                    <tr><td>INV-003</td><td>Alice Johnson</td><td>Blood Glucose</td><td>2025-09-20</td><td>120 mg/dL (Normal)</td><td>Normal</td><td><button>Edit</button> <button>View Trend</button></td></tr>
+                </tbody>
+            </table>
+            <form>
+                <h3>New/Edit Investigation</h3>
+                <select><option>Patient: John Doe</option></select>
+                <select><option>Full Blood Count</option><option>Urine Analysis</option><option>Blood Glucose</option></select>
+                <textarea placeholder="Results (Auto-Populate or Manual/Upload External)"></textarea>
+                <input type="checkbox"> Enable AI
+                <button>Save Investigation</button> <button>Trigger Notification</button>
+            </form>
+            <button>New Investigation</button>
+            <button>Interface with Equipment</button>
+            <button>Search Investigations</button>
+            <button>Export (PDF/Excel)</button>
+        </div>
+
+        <div class="tab-content">
+            <h2>Reports List</h2>
+            <table>
+                <thead><tr><th>Report ID</th><th>Patient Name</th><th>Type</th><th>Date Generated</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                    <tr><td>REP-001</td><td>John Doe</td><td>Serial FBC</td><td>2025-09-21</td><td>Completed</td><td><button>View</button> <button>Export</button></td></tr>
+                    <tr><td>REP-002</td><td>Jane Smith</td><td>Discharge Summary</td><td>2025-09-20</td><td>Draft</td><td><button>View</button> <button>Export</button></td></tr>
+                </tbody>
+            </table>
+            <form>
+                <h3>Generate Report</h3>
+                <select><option>Patient: John Doe</option></select>
+                <select><option>Serial Investigation</option><option>Discharge Summary</option><option>Medical Report</option></select>
+                <input type="checkbox"> Include Trends/Charts
+                <input type="checkbox"> Include External Data
+                <button>Generate</button> <button>Save as Draft</button>
+            </form>
+            <button>Generate Report</button>
+            <button>Export (PDF/Excel)</button>
+            <button>Integrate to EMR</button>
+        </div>
+
+        <div class="tab-content">
+            <h2>Inventory List</h2>
+            <table>
+                <thead><tr><th>Item ID</th><th>Name</th><th>Quantity</th><th>Low Stock Threshold</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                    <tr><td>ITM-001</td><td>Reagent Kits</td><td>10</td><td>20</td><td>Low [Alert]</td><td><button>Edit</button> <button>Reorder</button></td></tr>
+                    <tr><td>ITM-002</td><td>Test Tubes</td><td>150</td><td>50</td><td>Normal</td><td><button>Edit</button> <button>Reorder</button></td></tr>
+                    <tr><td>ITM-003</td><td>Gloves</td><td>500</td><td>100</td><td>Normal</td><td><button>Edit</button> <button>Reorder</button></td></tr>
+                </tbody>
+            </table>
+            <form>
+                <h3>Add/Edit Inventory Item</h3>
+                <input type="text" placeholder="Name">
+                <input type="number" placeholder="Quantity">
+                <input type="number" placeholder="Threshold">
+                <input type="checkbox"> Auto-Track Usage
+                <button>Save Item</button>
+            </form>
+            <button>Add Item</button>
+            <button>Search Inventory</button>
+            <button>Export List (PDF/Excel)</button>
+            <button>Reorder</button>
+        </div>
+
+        <div class="tab-content">
+            <h2>Billing List (Auto-Charged on Service Rendered)</h2>
+            <table>
+                <thead><tr><th>Bill ID</th><th>Patient Name</th><th>Service</th><th>Amount</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                    <tr><td>BIL-001</td><td>John Doe</td><td>Full Blood Count</td><td>$50</td><td>2025-09-21</td><td>Paid</td><td><button>View Invoice</button></td></tr>
+                    <tr><td>BIL-002</td><td>Jane Smith</td><td>Urine Analysis</td><td>$30</td><td>2025-09-21</td><td>Pending</td><td><button>View Invoice</button></td></tr>
+                    <tr><td>BIL-003</td><td>Alice Johnson</td><td>Blood Glucose</td><td>$20</td><td>2025-09-20</td><td>Paid</td><td><button>View Invoice</button></td></tr>
+                </tbody>
+            </table>
+            <form>
+                <h3>Auto-Charge Settings</h3>
+                <select><option>On Completion</option></select>
+                <input type="checkbox"> Integrate with RMS Billing
+                <button>Manual Override</button>
+            </form>
+            <button>View Charges</button>
+            <button>Export Invoices (PDF/Excel)</button>
+        </div>
+
+        <div class="tab-content">
+            <h2>Integrations List (Holistic Case Mgmt)</h2>
+            <table>
+                <thead><tr><th>Int ID</th><th>Patient Name</th><th>Linked Dept</th><th>Data Shared</th><th>Date</th><th>Actions</th></tr></thead>
+                <tbody>
+                    <tr><td>INT-001</td><td>John Doe</td><td>Medical</td><td>FBC Results</td><td>2025-09-21</td><td><button>View</button> <button>Share</button></td></tr>
+                    <tr><td>INT-002</td><td>Jane Smith</td><td>Nursing</td><td>Urine Results</td><td>2025-09-21</td><td><button>View</button> <button>Share</button></td></tr>
+                </tbody>
+            </table>
+            <form>
+                <h3>Classifications Form (ICD-10/11, ICF, ICHI)</h3>
+                <select><option>Patient: John Doe</option></select>
+                <input type="text" placeholder="Code Search">
+                <select><option>D50 (Anemia)</option></select>
+                <button>Save Codes</button>
+            </form>
+            <button>Add Code</button>
+            <button>Search Integrations</button>
+            <button>Export (PDF/Excel)</button>
+        </div>
+
+        <div class="tab-content">
+            <h2>KPIs List</h2>
+            <table>
+                <thead><tr><th>KPI ID</th><th>Staff Name</th><th>Metric</th><th>Value</th><th>Date</th><th>Actions</th></tr></thead>
+                <tbody>
+                    <tr><td>KPI-001</td><td>Nora</td><td>Tests Completed</td><td>42</td><td>2025-09-21</td><td><button>View</button></td></tr>
+                    <tr><td>KPI-002</td><td>Lab Team</td><td>Accuracy Rate</td><td>98%</td><td>2025-09-21</td><td><button>View</button></td></tr>
+                </tbody>
+            </table>
+            <button>Track KPI</button>
+            <button>Export (PDF/Excel)</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 RMS | Version 2.0 | Contact Support | Privacy Policy (PDPA Compliant)
+    </footer>
+
+    <script>
+        function openTab(index) {
+            var tabs = document.getElementsByClassName('tab');
+            var contents = document.getElementsByClassName('tab-content');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+                contents[i].classList.remove('active');
+            }
+            tabs[index].classList.add('active');
+            contents[index].classList.add('active');
+        }
+    </script>
+</body>
+</html>

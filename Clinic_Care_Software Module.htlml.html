@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rehab Center Software Module Wireframe</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .tab-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            background: #eee;
+        }
+        .tab-button {
+            padding: 15px 20px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .tab-button:hover {
+            background: #ddd;
+        }
+        .tab-button.active {
+            background: white;
+            border-bottom: 2px solid #007bff;
+        }
+        .tab-content {
+            padding: 20px;
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+        .feature-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .feature-item {
+            background: #f9f9f9;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+        }
+        .feature-title {
+            font-weight: bold;
+            color: #007bff;
+        }
+        .wireframe-box {
+            border: 1px dashed #aaa;
+            padding: 15px;
+            margin: 10px 0;
+            background: #fff;
+            text-align: center;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="tab-container">
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(event, 'scheduling')">1. Patient Scheduling & Intake</button>
+            <button class="tab-button" onclick="openTab(event, 'documentation')">2. Clinical Documentation</button>
+            <button class="tab-button" onclick="openTab(event, 'treatment')">3. Treatment & Procedures</button>
+            <button class="tab-button" onclick="openTab(event, 'integration')">4. Integration & Workflow</button>
+            <button class="tab-button" onclick="openTab(event, 'extended')">5. Extended Care</button>
+            <button class="tab-button" onclick="openTab(event, 'analytics')">6. Analytics & Performance</button>
+        </div>
+
+        <div id="scheduling" class="tab-content active">
+            <h2>Patient Scheduling and Intake Features</h2>
+            <div class="wireframe-box">Dashboard Header: Welcome to Clinic Module | User: Admin | Logout</div>
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-title">a) Appointment Scheduling</span><br>
+                    Calendar view with slots. Button: Book Appointment.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">aa) Hospital/clinic appointment schedule and reminder</span><br>
+                    Notification panel with SMS/Email options.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">bb) Rehabilitation schedule</span><br>
+                    Timetable grid for therapies.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">c) Allergy Warning (on Landing Page)</span><br>
+                    Alert banner at top.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">d) Vital Signs</span><br>
+                    Form fields for BP, HR, etc., with charts.
+                </li>
+            </ul>
+            <div class="wireframe-box">Footer: Copyright © 2025 Rehab Software</div>
+        </div>
+
+        <div id="documentation" class="tab-content">
+            <h2>Clinical Documentation and Assessment Features</h2>
+            <div class="wireframe-box">Patient Record Sidebar: Search Patient | New Entry</div>
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-title">b) Configurable Clinical Entry</span><br>
+                    Custom form builder interface.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">e) Lab / Diagnostic Investigations</span><br>
+                    Order form and results table.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">f) Radio-imaging</span><br>
+                    Image viewer with annotations.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">i) ICD-10/ ICD-11, ICF, and ICHI Classification</span><br>
+                    Dropdown search for codes.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">k) Configurable clinical charts and assessment report</span><br>
+                    Graph widgets and report generator.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">n) Consent</span><br>
+                    E-signature form.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">o) Reporting and report generation</span><br>
+                    Export buttons for PDF/Word.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">p) Rehabilitation Action Plan (RAP)</span><br>
+                    Goal tracker timeline.
+                </li>
+            </ul>
+        </div>
+
+        <div id="treatment" class="tab-content">
+            <h2>Treatment and Procedure Features</h2>
+            <div class="wireframe-box">Procedure Toolbar: Select Procedure | Start Session</div>
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-title">g) Medication</span><br>
+                    Prescription pad with interaction checker.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">m) Procedure Module</span><br>
+                    Step-by-step wizard for TMS, etc.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">q) Prescription of Equipment</span><br>
+                    Catalog browser with order form.
+                </li>
+            </ul>
+        </div>
+
+        <div id="integration" class="tab-content">
+            <h2>Integration and Workflow Features</h2>
+            <div class="wireframe-box">Integration Panel: Connect Devices | API Settings</div>
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-title">h) System link with entry/equipment</span><br>
+                    Device sync button.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">l) Device and media integration</span><br>
+                    Upload/media player.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">r) Automated Referral Management</span><br>
+                    Referral workflow diagram.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">s) Integration with other departments</span><br>
+                    Cross-module links.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">t) Configurable department specific module</span><br>
+                    Admin customization dashboard.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">u) Inventory</span><br>
+                    Stock table with alerts.
+                </li>
+            </ul>
+        </div>
+
+        <div id="extended" class="tab-content">
+            <h2>Extended Care and Community Features</h2>
+            <div class="wireframe-box">Community Program Map: View Visits | Schedule</div>
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-title">v) Family conference</span><br>
+                    Meeting scheduler.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">w) Home visit/school visit/work visit</span><br>
+                    Visit log form.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">x) Community integration program</span><br>
+                    Activity tracker.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">y) Home rehabilitation program</span><br>
+                    Patient app preview.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">z) Telerehabilitation & Teleconsultation</span><br>
+                    Video call interface.
+                </li>
+            </ul>
+        </div>
+
+        <div id="analytics" class="tab-content">
+            <h2>Analytics and Performance Features</h2>
+            <div class="wireframe-box">Analytics Header: Select Metrics | Generate Report</div>
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-title">j) Outcome measures & analytics</span><br>
+                    Dashboard charts.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">cc) Statistical Dashboard</span><br>
+                    Real-time metrics view.
+                </li>
+                <li class="feature-item">
+                    <span class="feature-title">dd) Individual KPI Tracking</span><br>
+                    Progress bars and reports.
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tabbuttons;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            tabbuttons = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tabbuttons.length; i++) {
+                tabbuttons[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>

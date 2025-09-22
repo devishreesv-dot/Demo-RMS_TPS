@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Clinical Notes — Clinic/Daycare/Neuro</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{ --sidebar-w:250px; --accent:#007bff; --muted:#e9ecef; --card-bg:#fff; --text:#222 }
+    body{margin:0;font-family:Inter, Roboto, Arial;background:#f4f7fa;color:var(--text)}
+    header{position:fixed;left:0;right:0;top:0;height:60px;background:linear-gradient(180deg,var(--accent),#0062d1);color:white;display:flex;align-items:center;padding:0 18px;z-index:1200}
+    aside{position:fixed;top:60px;left:0;bottom:0;width:var(--sidebar-w);background:var(--muted);padding:18px;overflow:auto}
+    main{margin-left:var(--sidebar-w);padding:86px 28px 28px}
+    .topbar{display:flex;gap:10px;margin-bottom:16px}
+    .tab{padding:10px 14px;background:#e9ecef;border-radius:6px;font-weight:600}
+    .active{background:var(--card-bg); border-bottom:3px solid var(--accent)}
+    .card{background:var(--card-bg);padding:16px;border-radius:8px}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
+    footer{position:fixed;bottom:0;left:var(--sidebar-w);right:0;height:36px;background:#f1f3f5;display:flex;align-items:center;padding:0 12px;font-size:12px}
+    .btn{padding:8px 12px;border-radius:6px;border:none;cursor:pointer}
+    .primary{background:var(--accent);color:#fff}
+    .kv{font-weight:700;color:#333}
+    .alert{background:#fff3cd;padding:10px;border-radius:6px;border:1px solid #ffeeba;margin-bottom:10px}
+  </style>
+</head>
+<body>
+  <header><div style="font-weight:700">RMS • Clinic/Daycare/Neuro</div><div style="flex:1;margin-left:20px"><input placeholder="Search..." style="width:100%;padding:8px;border-radius:6px;border:none" /></div><div>User: Admin</div></header>
+
+  <aside>
+    <div style="font-weight:800;margin-bottom:8px">GLOBAL MENU</div>
+    <a href="appointments.html">📅 Appointments</a>
+    <a href="clinical_notes.html" style="background:rgba(0,123,255,0.12);border-radius:6px">📝 Clinical Notes</a>
+    <a href="investigations.html">🧪 Investigations</a>
+    <a href="procedures.html">🩺 Procedures</a>
+    <a href="rehab_plan.html">🦾 Rehab Plan</a>
+    <a href="reports.html">📊 Reports/Dashboard</a>
+    <div style="margin-top:14px;font-weight:700">System Settings</div>
+    <a href="#">⚙️ System Admin</a>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <a class="tab" href="appointments.html">Appointments</a>
+      <a class="tab active" href="clinical_notes.html">Clinical Notes</a>
+      <a class="tab" href="investigations.html">Investigations</a>
+      <a class="tab" href="procedures.html">Procedures</a>
+      <a class="tab" href="rehab_plan.html">Rehab Plan</a>
+      <a class="tab" href="reports.html">Reports</a>
+    </div>
+
+    <div class="card">
+      <h2>Clinical Notes — Patient Summary</h2>
+
+      <div class="alert"><strong>Allergy Alert:</strong> Penicillin — Severe rash (shows on landing)</div>
+
+      <div style="display:flex;gap:18px">
+        <div style="flex:1">
+          <div><span class="kv">Patient:</span> John Smith (P001)</div>
+          <div style="margin-top:8px"><span class="kv">Vitals:</span> BP 120/80 · HR 78 · SpO₂ 97% · Temp 36.6°C</div>
+          <div style="margin-top:8px"><span class="kv">Diagnosis (ICD-10):</span> G44.2</div>
+
+          <h3 style="margin-top:14px">Notes (Recent)</h3>
+          <div style="background:#fbfbfb;padding:10px;border-radius:6px;margin-bottom:8px">
+            <div style="font-size:13px;color:#444">19-Sep-2025 09:45 — Patient reports mild headache; neurological exam unremarkable. Plan: conservative management & analgesia PRN.</div>
+          </div>
+
+          <button class="btn primary" onclick="addNote()">Add Note</button>
+        </div>
+
+        <div style="width:360px">
+          <h3>Structured Entry (Template)</h3>
+          <div style="background:#fff;padding:10px;border-radius:6px">
+            <div><strong>Template:</strong> Neurology - OPD</div>
+            <div style="margin-top:6px"><strong>HPI:</strong> Gradual onset</div>
+            <div style="margin-top:6px"><strong>ICF:</strong> d450 Walking — moderate limitation</div>
+            <div style="margin-top:8px"><button class="btn" onclick="openEMR()">Open Full EMR</button></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>© 2025 RMS — Clinical Notes</footer>
+
+<script>
+  function addNote(){ alert('Open new note editor (mock)'); }
+  function openEMR(){ alert('Open full EMR view (mock)'); }
+</script>
+</body>
+</html>

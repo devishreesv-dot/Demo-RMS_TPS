@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>TPS / Audiology Module — Mock Wireframe</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    /* ---------- Layout ---------- */
+    :root{
+      --sidebar-w:260px;
+      --accent:#0b79d0;
+      --muted:#6b7280;
+      --card-bg:#ffffff;
+      --bg:#f4f7fb;
+      --radius:8px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: #1f2937;
+    }
+    html,body{height:100%; margin:0; background:var(--bg);}
+    header{
+      position:fixed; top:0; left:0; right:0; height:64px;
+      background:linear-gradient(90deg,var(--accent), #147ccf);
+      color:white; display:flex; align-items:center; gap:16px; padding:0 20px; z-index:40;
+      box-shadow:0 2px 6px rgba(3,47,84,0.12);
+    }
+    .logo{font-weight:700; font-size:18px; letter-spacing:0.4px;}
+    .header-center{flex:1; display:flex; align-items:center; gap:12px;}
+    .search{flex:1}
+    .search input{width:100%; padding:8px 12px; border-radius:6px; border:none; outline:none;}
+    .header-actions{display:flex; gap:10px; align-items:center;}
+    .header-actions button{background:transparent; border:1px solid rgba(255,255,255,0.18); color:white; padding:6px 10px; border-radius:6px; cursor:pointer}
+    aside{
+      width:var(--sidebar-w); position:fixed; top:64px; bottom:0; left:0; padding:18px;
+      background:#f8fafc; border-right:1px solid #e6eef6; overflow:auto;
+    }
+    aside .menu-section{margin-bottom:18px}
+    aside a{display:block; color:var(--muted); text-decoration:none; padding:8px 10px; border-radius:6px; margin-bottom:6px;}
+    aside a.active, aside a:hover{background:var(--accent); color:white; font-weight:600;}
+    main{margin-left:var(--sidebar-w); padding:88px 28px 28px; min-height:calc(100vh - 88px);}
+    .page-title{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+    .card{background:var(--card-bg); border-radius:var(--radius); padding:16px; box-shadow:0 2px 8px rgba(20,44,85,0.04); margin-bottom:16px;}
+    .grid{display:grid; gap:12px;}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr);}
+    .tiny{font-size:12px; color:var(--muted);}
+    /* Tabs */
+    .tabs{display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap;}
+    .tabs button{padding:8px 12px; background:transparent; border:1px solid #e6eef6; border-bottom:3px solid transparent; border-radius:8px; cursor:pointer;}
+    .tabs button.active{background:white; border-color:var(--accent); border-bottom-color:var(--accent); color:var(--accent); font-weight:600;}
+    /* Table */
+    table{width:100%; border-collapse:collapse; font-size:13px;}
+    th,td{padding:8px 10px; border-bottom:1px solid #eef4fb; text-align:left;}
+    th{background:#fbfdff; color:#374151; font-weight:600; position:sticky; top:0;}
+    .pill{display:inline-block; padding:4px 8px; border-radius:999px; background:#eef6ff; color:var(--accent); font-weight:600; font-size:12px;}
+    /* Forms */
+    form .row{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+    label{font-size:13px; font-weight:600; margin-bottom:6px; color:#0f172a}
+    input[type=text], input[type=email], input[type=number], select, textarea, input[type=datetime-local], input[type=date], input[type=time]{
+      width:100%; padding:8px 10px; border:1px solid #d2e4f7; border-radius:6px; outline:none;
+    }
+    input:invalid{border-color:#ff6b6b}
+    textarea{min-height:80px; resize:vertical;}
+    .btn{padding:8px 12px; background:var(--accent); color:white; border:none; border-radius:6px; cursor:pointer;}
+    .btn.ghost{background:transparent; color:var(--accent); border:1px solid #dbeefe;}
+    /* Dashboard */
+    .kpi{display:flex; gap:12px;}
+    .kpi .item{flex:1; padding:14px; border-radius:8px; background:#fff; box-shadow:0 1px 4px rgba(11,121,208,0.06)}
+    .small{font-size:12px; color:var(--muted)}
+    .chart-placeholder{height:140px;border-radius:8px;background:linear-gradient(90deg,#eef7ff,#f8fbff);display:flex;align-items:center;justify-content:center;color:#6b7280}
+    /* responsive */
+    @media (max-width:980px){
+      .grid.cols-3{grid-template-columns:1fr;}
+      aside{display:none}
+      main{margin-left:0; padding:108px 12px 12px}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">TPS • Audiology</div>
+    <div class="header-center">
+      <div class="search"><input id="globalSearch" placeholder="Search patients, appointments, devices, reports..." /></div>
+      <div class="tiny">Clinic Module: Audiology • v1.0 (Mock)</div>
+    </div>
+    <div class="header-actions">
+      <div class="tiny">User: Dr. Sofia Martinez</div>
+      <button title="Notifications">🔔</button>
+      <button title="Help">❓</button>
+      <button>Logout</button>
+    </div>
+  </header>
+
+  <aside>
+    <div class="menu-section">
+      <a href="#" class="active">📋 Dashboard</a>
+      <a href="#">📅 Appointments</a>
+      <a href="#">🩺 Clinical Entry</a>
+      <a href="#">🔊 Audiometry / Tests</a>
+      <a href="#">🧭 Vestibular</a>
+      <a href="#">🔌 Device Integration</a>
+      <a href="#">🧰 Inventory</a>
+      <a href="#">📝 Reports</a>
+      <a href="#">📊 Analytics</a>
+      <a href="#">🏠 TeleRehab</a>
+      <a href="#">⚙️ Settings</a>
+    </div>
+
+    <div class="menu-section">
+      <div class="tiny">Quick Actions</div>
+      <a href="#" id="btnNewAppt">+ New Appointment</a>
+      <a href="#" id="btnNewDevice">+ Add Device</a>
+      <a href="#" id="btnNewPlan">+ New Rehab Plan</a>
+    </div>
+
+    <div class="menu-section tiny">Connections</div>
+    <a href="#" class="tiny">HL7-FHIR</a>
+    <a href="#" class="tiny">Equipment APIs</a>
+    <a href="#" class="tiny">External Panel Providers</a>
+
+  </aside>
+
+  <main>
+    <div class="page-title">
+      <div>
+        <h2 style="margin:0">Audiology Department — Dashboard</h2>
+        <div class="tiny">Overview • Appointments • Device Fittings • Rehab • KPI</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn ghost" onclick="downloadSampleReport()">Download Sample Report</button>
+        <button class="btn" onclick="openTab('appointments')">Open Appointments</button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div style="margin-top:12px" class="card">
+      <div class="tabs" id="mainTabs">
+        <button class="active" data-tab="overview" onclick="switchTab(event)">Overview</button>
+        <button data-tab="appointments" onclick="switchTab(event)">Appointments</button>
+        <button data-tab="clinical" onclick="switchTab(event)">Clinical Entry</button>
+        <button data-tab="devices" onclick="switchTab(event)">Devices & Inventory</button>
+        <button data-tab="rehab" onclick="switchTab(event)">Rehab Plans</button>
+        <button data-tab="reports" onclick="switchTab(event)">Reports</button>
+        <button data-tab="analytics" onclick="switchTab(event)">Analytics</button>
+        <button data-tab="telerehab" onclick="switchTab(event)">Telerehab</button>
+      </div>
+
+      <!-- ========== OVERVIEW ========== -->
+      <div id="overview" class="tabContent">
+        <div class="grid cols-3">
+          <div class="card">
+            <div class="small">Today's appointments</div>
+            <div style="display:flex;align-items:baseline;gap:10px">
+              <h3 style="margin:6px 0 0">18</h3>
+              <div class="tiny">Checked-in: 7 • Tele: 3</div>
+            </div>
+            <div class="tiny" style="margin-top:8px">Next: Mr. Amir Rahman — 11:30 AM — Hearing Aid Fitting</div>
+          </div>
+
+          <div class="card">
+            <div class="small">Devices due for maintenance (30 days)</div>
+            <h3 style="margin:6px 0 0">4</h3>
+            <div class="tiny" style="margin-top:8px">HA-Model S12 (SN: HA2345) — Next: 2025-10-15</div>
+          </div>
+
+          <div class="card">
+            <div class="small">Active Rehab Plans</div>
+            <h3 style="margin:6px 0 0">22</h3>
+            <div class="tiny" style="margin-top:8px">Home Exercise Compliance: 78%</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px" class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="small">Quick stats (7-day)</div>
+              <h3 style="margin:6px 0 0">Appointments: 125 • Tests: 94 • Fittings: 17</h3>
+            </div>
+            <div style="width:320px">
+              <div class="chart-placeholder">[Mini trend chart]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4 style="margin:0 0 8px">Recent actions</h4>
+          <table>
+            <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Patient</th></tr></thead>
+            <tbody id="recentActions">
+              <tr><td>09:14</td><td>Dr. Sofia Martinez</td><td>Signed-off Report</td><td>Li Wei</td></tr>
+              <tr><td>08:52</td><td>Technician: Marco</td><td>Audiometry - Uploaded</td><td>Amir Rahman</td></tr>
+              <tr><td>08:30</td><td>Admin: Priya</td><td>New Appointment Created</td><td>Helen O'Connor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ========== APPOINTMENTS ========== -->
+      <div id="appointments" class="tabContent" style="display:none">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3 style="margin:0">Appointments — List</h3>
+            <div style="display:flex;gap:8px">
+              <input id="apptFilter" placeholder="Filter by name, service, mode" />
+              <button class="btn" onclick="showNewAppt()">+ New</button>
+            </div>
+          </div>
+
+          <table style="margin-top:12px">
+            <thead>
+              <tr><th>Time</th><th>Patient</th><th>Service</th><th>Mode</th><th>Clinician</th><th>Location</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="apptTableBody">
+              <!-- sample rows -->
+              <tr>
+                <td>10:00</td><td>Amir Rahman</td><td>Hearing Aid Fitting</td><td>In-person</td><td>Dr. Sofia Martinez</td><td>Main Clinic</td><td><span class="pill">Scheduled</span></td>
+                <td><button onclick="openAppt(1)">Open</button></td>
+              </tr>
+              <tr>
+                <td>10:30</td><td>Elena Petrova</td><td>Tinnitus Management</td><td>Teleconsult</td><td>Dr. Sofia Martinez</td><td>Remote</td><td><span class="pill" style="background:#fff2e6;color:#b45309">Tele</span></td>
+                <td><button onclick="openAppt(2)">Open</button></td>
+              </tr>
+              <tr>
+                <td>11:30</td><td>Mr. John Smith</td><td>Vestibular Assessment</td><td>In-person</td><td>Technician: Marco</td><td>Clinic B</td><td><span class="pill">Checked-in</span></td>
+                <td><button onclick="openAppt(3)">Open</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Appointment form modal (hidden until needed) -->
+        <div id="newApptCard" class="card" style="margin-top:12px; display:none">
+          <h3>New Appointment</h3>
+          <form id="apptForm" onsubmit="return saveAppointment(event)" novalidate>
+            <div class="row">
+              <div>
+                <label>Patient Name</label>
+                <input id="apptPatient" type="text" required pattern="^[A-Za-zÀ-ÖØ-öø-ÿ' \-\.]{2,80}$" title="Use letters, spaces, hyphens.">
+              </div>
+              <div>
+                <label>Email (optional)</label>
+                <input id="apptEmail" type="email" placeholder="patient@example.com" />
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:8px">
+              <div>
+                <label>Service</label>
+                <select id="apptService" required>
+                  <option value="">-- select --</option>
+                  <option>Pure Tone Audiometry</option>
+                  <option>Tinnitus Management</option>
+                  <option>Hearing Aid Fitting</option>
+                  <option>Vestibular Assessment</option>
+                  <option>Electrophysiology</option>
+                </select>
+              </div>
+              <div>
+                <label>Mode</label>
+                <select id="apptMode" required>
+                  <option>In-person</option><option>Teleconsult</option><option>Home Visit</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:8px">
+              <div>
+                <label>Date & Time</label>
+                <input id="apptDateTime" type="datetime-local" required />
+              </div>
+              <div>
+                <label>Assigned Clinician</label>
+                <select id="apptClinician" required>
+                  <option>Dr. Sofia Martinez</option>
+                  <option>Technician: Marco</option>
+                  <option>Audiologist: Hana</option>
+                  <option>Therapist: Lucas</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-top:12px; display:flex; gap:8px; align-items:center">
+              <button class="btn" type="submit">Save</button>
+              <button type="button" class="btn ghost" onclick="closeNewAppt()">Cancel</button>
+              <div class="tiny" style="margin-left:auto">Validation: patient name required; datetime must be future; service & clinician required.</div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ========== CLINICAL ENTRY ========== -->
+      <div id="clinical" class="tabContent" style="display:none">
+        <div class="card">
+          <h3>Clinical Entry / Assessment</h3>
+          <form id="clinicalForm" onsubmit="return saveClinical(event)" novalidate>
+            <div class="row">
+              <div>
+                <label>Patient</label>
+                <input id="clPatient" type="text" required pattern="^[A-Za-zÀ-ÖØ-öø-ÿ' \-\.]{2,80}$" />
+              </div>
+              <div>
+                <label>Date</label>
+                <input id="clDate" type="date" required />
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:8px">
+              <div>
+                <label>Allergies (landing alert)</label>
+                <input id="clAllergy" type="text" placeholder="e.g., No known allergies" />
+              </div>
+              <div>
+                <label>Vitals</label>
+                <input id="clVitals" type="text" placeholder="BP 120/78; HR 72; Temp 36.7" pattern="^[A-Za-z0-9\/\s\-\:\.]{1,80}$" />
+              </div>
+            </div>
+
+            <div style="margin-top:8px">
+              <label>Clinical Notes (configurable templates allowed)</label>
+              <textarea id="clNotes" placeholder="Subjective, Objective, Assessment, Plan (SOAP)"></textarea>
+            </div>
+
+            <div style="margin-top:8px" class="grid">
+              <div class="card">
+                <div class="small">Audiometry Integration</div>
+                <div style="margin-top:6px">
+                  <label>Upload Audiogram (JPG/PDF)</label>
+                  <input id="clAudiogram" type="file" accept=".jpg,.jpeg,.png,.pdf" />
+                  <div class="tiny" style="margin-top:6px">System will parse audiogram metadata if device-integrated.<br>Allowed: jpg,png,pdf • Max 5MB</div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="small">Electrophysiology / Vestibular</div>
+                <div style="margin-top:6px">
+                  <label>Attach Report</label>
+                  <input id="clEphys" type="file" accept=".pdf,.xml" />
+                  <div class="tiny">Viewer supports image & DICOM link for radioimaging (viewer integration placeholder).</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px; display:flex; gap:8px;align-items:center">
+              <button class="btn" type="submit">Save Clinical Entry</button>
+              <button type="button" class="btn ghost" onclick="clearClinical()">Clear</button>
+              <div class="tiny" style="margin-left:auto">Validations: patient, date, attachments size & types checked client-side.</div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ========== DEVICES & INVENTORY ========== -->
+      <div id="devices" class="tabContent" style="display:none">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <h3>Devices & Inventory</h3>
+            <div style="display:flex; gap:8px;">
+              <input id="deviceSearch" placeholder="Search device model/SN" />
+              <button class="btn" onclick="showNewDevice()">Add Device</button>
+            </div>
+          </div>
+
+          <table style="margin-top:12px">
+            <thead><tr><th>Device</th><th>Model</th><th>Serial #</th><th>Batch</th><th>Fitted To</th><th>Location</th><th>Maintenance</th><th>Actions</th></tr></thead>
+            <tbody id="deviceTable">
+              <tr>
+                <td>Hearing Aid</td><td>HA-Model S12</td><td>HA2345</td><td>BT-998</td><td>Amir Rahman</td><td>Main Clinic</td><td>2025-10-15</td>
+                <td><button onclick="openDevice('HA2345')">View</button></td>
+              </tr>
+              <tr>
+                <td>Cochlear Processor</td><td>CP-X</td><td>CP8012</td><td>BT-371</td><td>Elena Petrova</td><td>Clinic B</td><td>2026-01-05</td>
+                <td><button onclick="openDevice('CP8012')">View</button></td>
+              </tr>
+              <tr>
+                <td>Vestibular Chair</td><td>Vest-900</td><td>VST009</td><td>BN-555</td><td>-</td><td>Main Clinic</td><td>2025-12-01</td>
+                <td><button onclick="openDevice('VST009')">View</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="newDeviceCard" class="card" style="display:none; margin-top:12px">
+          <h3>Add Device / Inventory Item</h3>
+          <form id="deviceForm" onsubmit="return saveDevice(event)" novalidate>
+            <div class="row">
+              <div>
+                <label>Device Name</label>
+                <input id="devName" type="text" required />
+              </div>
+              <div>
+                <label>Model</label>
+                <input id="devModel" type="text" required />
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:8px">
+              <div>
+                <label>Serial Number</label>
+                <input id="devSN" type="text" required pattern="^[A-Za-z0-9\-]{3,40}$" />
+              </div>
+              <div>
+                <label>Batch Number</label>
+                <input id="devBatch" type="text" />
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:8px">
+              <div>
+                <label>Location</label>
+                <select id="devLoc" required>
+                  <option>Main Clinic</option><option>Clinic B</option><option>Outreach</option>
+                </select>
+              </div>
+              <div>
+                <label>Next Maintenance Date</label>
+                <input id="devMaint" type="date" required />
+              </div>
+            </div>
+
+            <div style="margin-top:12px; display:flex; gap:8px; align-items:center">
+              <button class="btn" type="submit">Add Device</button>
+              <button type="button" class="btn ghost" onclick="closeNewDevice()">Cancel</button>
+              <div class="tiny" style="margin-left:auto">Validations: SN format, maintenance date must be ≥ today.</div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- ========== REHAB PLANS ========== -->
+      <div id="rehab" class="tabContent" style="display:none">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3>Rehabilitation Action Plans (RAP)</h3>
+            <button class="btn" onclick="showNewPlan()">+ New Plan</button>
+          </div>
+
+          <table style="margin-top:12px">
+            <thead><tr><th>Plan ID</th><th>Patient</th><th>Program</th><th>Equipment</th><th>Start</th><th>End</th><th>Compliance</th><th>Actions</th></tr></thead>
+            <tbody id="rapTable">
+              <tr><td>RAP-001</td><td>Amir Rahman</td><td>Hearing Aid Rehab</td><td>HA-Model S12</td><td>2025-08-20</td><td>2025-11-20</td><td>82%</td><td><button onclick="openRAP('RAP-001')">Open</button></td></tr>
+              <tr><td>RAP-012</td><td>Elena Petrova</td><td>Tinnitus CBT</td><td>-</td><td>2025-09-01</td><td>2026-02-01</td><td>75%</td><td><button onclick="openRAP('RAP-012')">Open</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="newPlanCard" class="card" style="display:none; margin-top:12px">
+          <h3>Create Rehabilitation Plan</h3>
+          <form id="planForm" onsubmit="return savePlan(event)" novalidate>
+            <div class="row">
+              <div>
+                <label>Patient</label>
+                <input id="planPatient" type="text" required />
+              </div>
+              <div>
+                <label>Program Type</label>
+                <select id="planType" required>
+                  <option>Hearing Aid Rehab</option>
+                  <option>Tinnitus Management</option>
+                  <option>Vestibular Home Exercises</option>
+                  <option>Auditory Training Program</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:8px">
+              <div>
+                <label>Equipment (optional)</label>
+                <input id="planEquip" type="text" placeholder="HA-Model S12, etc." />
+              </div>
+              <div>
+                <label>Start Date</label>
+                <input id="planStart" type="date" required />
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:8px">
+              <div>
+                <label>End Date</label>
+                <input id="planEnd" type="date" required />
+              </div>
+              <div>
+                <label>Expected Sessions/week</label>
+                <input id="planFreq" type="number" min="1" max="14" value="3" required />
+              </div>
+            </div>
+
+            <div style="margin-top:12px; display:flex; gap:8px">
+              <button class="btn" type="submit">Create Plan</button>
+              <button type="button" class="btn ghost" onclick="closeNewPlan()">Cancel</button>
+              <div class="tiny" style="margin-left:auto">Validation: end date must be ≥ start date; freq between 1-14.</div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- ========== REPORTS ========== -->
+      <div id="reports" class="tabContent" style="display:none">
+        <div class="card">
+          <h3>Report Generation</h3>
+          <div class="tiny">Generate configurable clinical charts, export PDF, include device logs, audiometry graphs, and automated conclusions based on ICD/ICF/ICHI codes.</div>
+
+          <div style="display:flex; gap:12px; margin-top:12px">
+            <div style="flex:1">
+              <label>Patient</label>
+              <input id="rptPatient" type="text" placeholder="e.g., Li Wei" />
+            </div>
+            <div style="width:220px">
+              <label>Report Type</label>
+              <select id="rptType">
+                <option>Clinical Summary (PDF)</option>
+                <option>Audiometry Report (PDF + JPG)</option>
+                <option>Device Fitting Report</option>
+                <option>Rehab Progress</option>
+              </select>
+            </div>
+            <div style="width:200px">
+              <label>Include</label>
+              <select id="rptInclude" multiple style="height:80px">
+                <option selected>Clinical Notes</option><option selected>Audiogram</option><option>Device Log</option><option>Outcome Measures</option>
+              </select>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; justify-content:flex-end">
+              <button class="btn" style="height:40px" onclick="generateReport()">Generate</button>
+              <button class="btn ghost" style="height:40px" onclick="generateSamplePDF()">Generate Sample</button>
+            </div>
+          </div>
+
+          <div id="rptMessage" class="tiny" style="margin-top:8px; color:var(--muted)">Tip: Reports capture device images, audiograms (jpeg), and auto-calc conclusions from classification rules (ICD-10/ICD-11/ICF/ICHI mapping).</div>
+        </div>
+      </div>
+
+      <!-- ========== ANALYTICS ========== -->
+      <div id="analytics" class="tabContent" style="display:none">
+        <div class="card">
+          <h3>Analytics & Dashboards</h3>
+          <div class="kpi" style="margin-top:10px">
+            <div class="item">
+              <div class="small">Avg Wait Time (mins)</div>
+              <h2 style="margin:6px 0 0">12</h2>
+              <div class="tiny">Target ≤ 15</div>
+            </div>
+            <div class="item">
+              <div class="small">Hearing Loss Pattern (auto)</div>
+              <h2 style="margin:6px 0 0">Sensorineural 62%</h2>
+              <div class="tiny">Pattern recognition from audiograms</div>
+            </div>
+            <div class="item">
+              <div class="small">Home Exercise Compliance</div>
+              <h2 style="margin:6px 0 0">78%</h2>
+              <div class="tiny">Tracked via telerehab logs</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px" class="card">
+            <div class="small">Individual KPI Tracking</div>
+            <table style="margin-top:8px">
+              <thead><tr><th>Clinician</th><th>Sessions</th><th>Avg Outcome Score</th><th>Compliance</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td>Dr. Sofia Martinez</td><td>34</td><td>4.3 / 5</td><td>81%</td><td>Focus: tinnitus protocols</td></tr>
+                <tr><td>Audiologist Hana</td><td>28</td><td>4.1 / 5</td><td>76%</td><td>Hearing aid programming</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== TELEREHAB ========== -->
+      <div id="telerehab" class="tabContent" style="display:none">
+        <div class="card">
+          <h3>Telerehabilitation & Teleconsultation</h3>
+          <div class="tiny">Schedule virtual sessions, upload home exercise logs, send reminders, track homework compliance.</div>
+
+          <div style="margin-top:12px; display:flex; gap:12px; align-items:flex-start">
+            <div style="flex:1">
+              <label>Schedule Tele Session</label>
+              <div class="row" style="margin-top:6px">
+                <div>
+                  <input id="telePatient" placeholder="Patient name" />
+                </div>
+                <div>
+                  <input id="teleDT" type="datetime-local" />
+                </div>
+              </div>
+              <div style="margin-top:8px">
+                <button class="btn" onclick="scheduleTele()">Schedule</button>
+                <button class="btn ghost" onclick="sendTeleReminder()">Send Reminder</button>
+              </div>
+            </div>
+
+            <div style="width:320px">
+              <div class="small">Recent Telerehab Logs</div>
+              <table style="margin-top:8px">
+                <thead><tr><th>Patient</th><th>Date</th><th>Compliance</th></tr></thead>
+                <tbody>
+                  <tr><td>Amir Rahman</td><td>2025-09-18</td><td>86%</td></tr>
+                  <tr><td>John Smith</td><td>2025-09-16</td><td>74%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div> <!-- /card tabs -->
+
+  </main>
+
+  <footer style="position:fixed; bottom:0; left:var(--sidebar-w); right:0; background:#f0f6fb; padding:8px 20px; border-top:1px solid #e6eef6; font-size:12px; color:#475569;">
+    © 2025 TPS • Audiology Module (Mock) • ICD-10/11 & ICF/ICHI mapping supported • Data validations implemented client-side
+  </footer>
+
+<script>
+  // ---------- Tab switching ----------
+  function switchTab(e){
+    const btn = e.target;
+    document.querySelectorAll('#mainTabs button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.dataset.tab;
+    document.querySelectorAll('.tabContent').forEach(t=> t.style.display='none');
+    document.getElementById(target).style.display = 'block';
+  }
+  // helper to directly open appt tab
+  function openTab(tab){
+    document.querySelector('#mainTabs button[data-tab="'+tab+'"]').click();
+  }
+
+  // ---------- Appointment form logic ----------
+  function showNewAppt(){ document.getElementById('newApptCard').style.display='block'; window.scrollTo({top:200, behavior:'smooth'}); }
+  function closeNewAppt(){ document.getElementById('newApptCard').style.display='none'; }
+  function saveAppointment(ev){
+    ev.preventDefault();
+    const patient = document.getElementById('apptPatient');
+    const dt = document.getElementById('apptDateTime');
+    const service = document.getElementById('apptService');
+    const clinician = document.getElementById('apptClinician');
+
+    // Basic validations (also rely on HTML5)
+    if(!patient.checkValidity()){ alert('Please enter a valid patient name.'); patient.focus(); return false; }
+    if(!service.value){ alert('Select a service.'); service.focus(); return false; }
+    if(!clinician.value){ alert('Select a clinician.'); clinician.focus(); return false; }
+    if(!dt.value){ alert('Provide date and time.'); dt.focus(); return false; }
+    const chosen = new Date(dt.value);
+    const now = new Date();
+    if(chosen < now){ alert('Appointment date/time must be in the future.'); dt.focus(); return false; }
+
+    // Add to appt table (sample)
+    const tbody = document.getElementById('apptTableBody');
+    const row = document.createElement('tr');
+    const timeStr = chosen.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    row.innerHTML = `<td>${timeStr}</td><td>${escapeHtml(patient.value)}</td><td>${escapeHtml(service.value)}</td><td>${document.getElementById('apptMode').value}</td><td>${escapeHtml(clinician.value)}</td><td>Main Clinic</td><td><span class="pill">Scheduled</span></td><td><button onclick="openAppt()">Open</button></td>`;
+    tbody.prepend(row);
+    alert('Appointment saved (mock).');
+    closeNewAppt();
+    ev.target.reset();
+    return false;
+  }
+
+  // ---------- Clinical form ----------
+  function saveClinical(ev){
+    ev.preventDefault();
+    const patient = document.getElementById('clPatient');
+    const date = document.getElementById('clDate');
+    if(!patient.checkValidity()){ alert('Patient name invalid'); patient.focus(); return false; }
+    if(!date.value){ alert('Select date'); date.focus(); return false; }
+    // File size/type validations
+    const audi = document.getElementById('clAudiogram');
+    if(audi.files.length){
+      const f = audi.files[0];
+      if(f.size > 5*1024*1024){ alert('Audiogram file max 5MB'); return false; }
+      const allowed = ['image/jpeg','image/png','application/pdf'];
+      if(!allowed.includes(f.type)){ alert('Audiogram must be JPG/PNG/PDF'); return false; }
+    }
+    alert('Clinical entry saved (mock).');
+    ev.target.reset();
+    return false;
+  }
+  function clearClinical(){ document.getElementById('clinicalForm').reset(); }
+
+  // ---------- Devices ----------
+  function showNewDevice(){ document.getElementById('newDeviceCard').style.display='block'; window.scrollTo({top:200, behavior:'smooth'}); }
+  function closeNewDevice(){ document.getElementById('newDeviceCard').style.display='none'; }
+  function saveDevice(ev){
+    ev.preventDefault();
+    const sn = document.getElementById('devSN');
+    const maint = document.getElementById('devMaint');
+    if(!sn.checkValidity()){ alert('Serial number invalid (only letters, numbers, hyphens).'); sn.focus(); return false; }
+    if(new Date(maint.value) < new Date(new Date().toDateString())){ alert('Maintenance date must be today or later.'); maint.focus(); return false; }
+    // Add to table
+    const tb = document.getElementById('deviceTable');
+    const row = document.createElement('tr');
+    row.innerHTML = `<td>${escapeHtml(document.getElementById('devName').value)}</td><td>${escapeHtml(document.getElementById('devModel').value)}</td><td>${escapeHtml(sn.value)}</td><td>${escapeHtml(document.getElementById('devBatch').value)}</td><td>-</td><td>${escapeHtml(document.getElementById('devLoc').value)}</td><td>${escapeHtml(maint.value)}</td><td><button onclick="openDevice('${escapeHtml(sn.value)}')">View</button></td>`;
+    tb.prepend(row);
+    alert('Device added (mock).');
+    closeNewDevice();
+    ev.target.reset();
+    return false;
+  }
+  function openDevice(sn){ alert('Open device details (mock): ' + sn); }
+
+  // ---------- Rehab Plans ----------
+  function showNewPlan(){ document.getElementById('newPlanCard').style.display='block'; window.scrollTo({top:200, behavior:'smooth'}); }
+  function closeNewPlan(){ document.getElementById('newPlanCard').style.display='none'; }
+  function savePlan(ev){
+    ev.preventDefault();
+    const start = document.getElementById('planStart'), end = document.getElementById('planEnd');
+    if(!start.value || !end.value){ alert('Start and end dates required'); return false; }
+    if(new Date(end.value) < new Date(start.value)){ alert('End date must be same or after start date'); return false; }
+    // add mock row
+    const tb = document.getElementById('rapTable');
+    const id = 'RAP-' + Math.floor(Math.random()*900 + 100);
+    const row = document.createElement('tr');
+    row.innerHTML = `<td>${id}</td><td>${escapeHtml(document.getElementById('planPatient').value)}</td><td>${escapeHtml(document.getElementById('planType').value)}</td><td>${escapeHtml(document.getElementById('planEquip').value)}</td><td>${escapeHtml(start.value)}</td><td>${escapeHtml(end.value)}</td><td>0%</td><td><button onclick="openRAP('${id}')">Open</button></td>`;
+    tb.prepend(row);
+    alert('Rehabilitation plan created (mock).');
+    closeNewPlan();
+    ev.target.reset();
+    return false;
+  }
+  function openRAP(id){ alert('Open RAP (mock): ' + id); }
+
+  // ---------- Reports (mock) ----------
+  function generateReport(){
+    const p = document.getElementById('rptPatient').value || 'Sample Patient';
+    alert('Generating report for ' + p + ' (mock). PDF download simulated.');
+  }
+  function generateSamplePDF(){ alert('Sample PDF generated (mock).'); }
+  function downloadSampleReport(){ alert('Downloaded sample report (mock).'); }
+
+  // ---------- Telerehab ----------
+  function scheduleTele(){ alert('Tele session scheduled (mock).'); }
+  function sendTeleReminder(){ alert('Reminder sent (mock).'); }
+
+  // ---------- Utilities ----------
+  function escapeHtml(t){ return String(t).replace(/[&<>"']/g, function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];}); }
+  function openAppt(id){ alert('Open appointment (mock). id:'+ (id||'n/a')); }
+
+  // ---------- Simple validations for demo (no backend) ----------
+  document.addEventListener('DOMContentLoaded', function(){
+    // Ensure default tab visible
+    document.querySelector('#mainTabs button[data-tab="overview"]').classList.add('active');
+    document.getElementById('overview').style.display = 'block';
+
+    // Enforce datetime minimum for appointment input to current minute
+    const dtInput = document.getElementById('apptDateTime');
+    if(dtInput){
+      const now = new Date();
+      // set default to next hour
+      now.setMinutes( Math.ceil(now.getMinutes()/5)*5 );
+      const iso = now.toISOString().slice(0,16);
+      // don't force value, but keep min
+      dtInput.min = iso;
+    }
+
+    // Example landing allergy warning (if found)
+    const allergyAlert = document.createElement('div');
+    allergyAlert.style.background = '#fff4f4';
+    allergyAlert.style.border = '1px solid #ffd7d7';
+    allergyAlert.style.padding = '10px';
+    allergyAlert.style.borderRadius = '6px';
+    allergyAlert.style.marginBottom = '8px';
+    allergyAlert.innerHTML = '<strong>Allergy Warning:</strong> If a patient has allergy to adhesive/latex, mark in patient header and avoid certain ear mold materials.';
+    // insert into header area (below)
+    const main = document.querySelector('main');
+    main.insertBefore(allergyAlert, main.firstChild.nextSibling);
+  });
+
+  // ---------- Accessibility & small extras ----------
+  // Pressing "/" focuses global search
+  document.addEventListener('keydown', function(e){
+    if(e.key === '/' && !e.target.matches('input,textarea')){ e.preventDefault(); document.getElementById('globalSearch').focus(); }
+  });
+
+  // Sample "data validations" summary (console)
+  console.log('Validation rules (client-side):');
+  console.log('- Patient name: letters, spaces, hyphen, 2-80 chars.');
+  console.log('- Serial Number: alphanumeric + hyphens, 3-40 chars.');
+  console.log('- File uploads: audiogram <=5MB, types JPG/PNG/PDF.');
+  console.log('- Appointment datetime must be in future.');
+  console.log('- Rehabilitation plan end date >= start date; frequency 1-14.');
+</script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Procedures — Clinic/Daycare/Neuro</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{--sidebar-w:250px;--accent:#007bff;--muted:#e9ecef}
+    body{margin:0;font-family:Inter, Arial;background:#f4f7fa;color:#222}
+    header{position:fixed;left:0;right:0;top:0;height:60px;background:linear-gradient(180deg,#007bff,#0062d1);color:#fff;display:flex;align-items:center;padding:0 18px}
+    aside{position:fixed;top:60px;left:0;bottom:0;width:var(--sidebar-w);background:var(--muted);padding:18px}
+    main{margin-left:var(--sidebar-w);padding:86px 28px 28px}
+    .card{background:#fff;padding:16px;border-radius:8px}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{padding:10px;border-bottom:1px solid #eee}
+    .badge{padding:4px 8px;border-radius:12px;color:#fff}
+    .completed{background:#6c757d}.pending{background:#f0ad4e}.confirmed{background:#28a745}
+    .btn{padding:8px 12px;border-radius:6px;border:none;cursor:pointer}
+    footer{position:fixed;bottom:0;left:var(--sidebar-w);right:0;height:36px;background:#f1f3f5;display:flex;align-items:center;padding:0 12px}
+  </style>
+</head>
+<body>
+  <header><div style="font-weight:700">RMS • Procedures</div><div style="flex:1;margin-left:16px"><input placeholder="Find procedure, patient..." style="width:100%;padding:8px;border-radius:6px;border:none" /></div><div>User: Admin</div></header>
+
+  <aside>
+    <div style="font-weight:800;margin-bottom:8px">GLOBAL MENU</div>
+    <a href="appointments.html">📅 Appointments</a>
+    <a href="clinical_notes.html">📝 Clinical Notes</a>
+    <a href="investigations.html">🧪 Investigations</a>
+    <a href="procedures.html" style="background:rgba(0,123,255,0.12);border-radius:6px">🩺 Procedures</a>
+    <a href="rehab_plan.html">🦾 Rehab Plan</a>
+    <a href="reports.html">📊 Reports</a>
+  </aside>
+
+  <main>
+    <div class="card">
+      <h2>Procedure Schedule & Status</h2>
+      <table>
+        <thead><tr><th>Procedure</th><th>Patient</th><th>Status</th><th>Date</th><th>Performer</th></tr></thead>
+        <tbody>
+          <tr><td>Serial Casting</td><td>Mark Tan (P003)</td><td><span class="badge completed">Completed</span></td><td>19-Sep-2025</td><td>PT Team</td></tr>
+          <tr><td>Botulinum Toxin Injection</td><td>Mark Tan (P003)</td><td><span class="badge pending">Planned</span></td><td>20-Sep-2025</td><td>Dr. Kumar</td></tr>
+          <tr><td>TMS</td><td>Anita Roy (P004)</td><td><span class="badge pending">In Progress</span></td><td>20-Sep-2025</td><td>Neurophys Team</td></tr>
+          <tr><td>FEES</td><td>Hank (P009)</td><td><span class="badge confirmed">Confirmed</span></td><td>21-Sep-2025</td><td>SLT Team</td></tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:12px">
+        <button class="btn" onclick="schedule()">Schedule Procedure</button>
+        <button class="btn" onclick="bulkPrint()">Print Checklist</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2025 RMS — Procedures</footer>
+
+<script>
+  function schedule(){ alert('Open schedule procedure form (mock).'); }
+  function bulkPrint(){ alert('Generate printable checklists (mock).'); }
+</script>
+</body>
+</html>

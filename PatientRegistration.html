@@ -1,0 +1,258 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; display: flex; }
+        .sidebar { width: 250px; background: #f4f4f4; padding: 20px; height: 100vh; position: fixed; }
+        .sidebar a { display: block; margin: 10px 0; color: #333; text-decoration: none; }
+        .content { margin-left: 270px; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+        .tab { padding: 10px; cursor: pointer; border: 1px solid #ccc; }
+        .tab.active { background-color: #f0f0f0; }
+        .section { margin-bottom: 20px; }
+        form { display: flex; flex-direction: column; gap: 10px; }
+        label { font-weight: bold; }
+        input, select, textarea { padding: 5px; width: 200px; }
+        button { padding: 5px 10px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>RMS</h2>
+        <div class="header">
+            User: Admin (Gabby Petino) | Notifications 🔔 (3) | <a href="#">Logout</a>
+        </div>
+        <div>
+            <a href="#">📊 Dashboard</a>
+            <a href="#">👥 User & Role Management</a>
+            <a href="#">💰 Billing & Accounts</a>
+            <a href="#">🏥 Inventory & Medical Store</a>
+            <a href="#">🚗 Fleet & Logistics</a>
+            <a href="#">🍽 Food Ordering Module</a>
+            <a href="#">📄 SOP & Guidelines</a>
+            <a href="#">❓ User Help/Support</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="header">
+            <h2>Patient Registration</h2>
+            <div class="tabs">
+                <div class="tab active" onclick="showTab('registration')">Registration</div>
+                <!-- Add more tabs as needed -->
+            </div>
+        </div>
+
+        <div id="registration" class="section active">
+            <h3>Patient Registration</h3>
+
+            <h4>Registration Before and During Arrival</h4>
+            <form>
+                <label>Basic Client Info:</label>
+                <input type="text" placeholder="Name (e.g., Ahmad Tan)" required>
+                <input type="text" placeholder="ID No" required>
+                <input type="number" placeholder="Age" required>
+                <input type="text" placeholder="Contact No" required><br>
+
+                <label>Referral Info:</label>
+                <input type="text" placeholder="Source">
+                <input type="email" placeholder="Referral Email">
+                <input type="date" placeholder="Date">
+                <input type="text" placeholder="Purpose"><br>
+
+                <label>Referral Office:</label>
+                <select>
+                    <option>Inhouse</option>
+                    <option>Doctor's Referral</option>
+                </select>
+                <input type="text" placeholder="State"><br>
+
+                <label>Registration as:</label>
+                <select>
+                    <option>Player</option>
+                    <option>Doctor</option>
+                </select> (for sports rehab services)
+            </form>
+
+            <h4>Financial Details (Guarantee Letter)</h4>
+            <form>
+                <label>Payer Type:</label>
+                <select>
+                    <option>Insurance</option>
+                    <option>Company</option>
+                    <option>Self Pay</option>
+                </select><br>
+
+                <label>Contact:</label>
+                <input type="text" placeholder="Contact"><br>
+
+                <label>Pricing Policy:</label>
+                <input type="text" placeholder="Policy Reference"><br>
+
+                <label>GL Date Range:</label>
+                <input type="date" placeholder="From"> to <input type="date" placeholder="To"><br>
+
+                <label>Amount (RM):</label>
+                <input type="number" placeholder="Amount"><br>
+
+                <label>Upload Guarantee Letter:</label>
+                <input type="file" accept=".pdf,.docx"><br>
+
+                <button>Submit</button>
+            </form>
+
+            <h4>Registration</h4>
+            <form>
+                <label>Profile Picture:</label>
+                <input type="file" accept=".jpg,.png"><br>
+
+                <label>Consent Forms:</label>
+                <input type="file" accept=".pdf,.docx"><br>
+
+                <label>Demographic Info:</label>
+                <input type="date" placeholder="Date of Birth">
+                <select>
+                    <option>Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                </select>
+                <input type="text" placeholder="Ethnicity">
+                <input type="text" placeholder="Religion">
+                <input type="text" placeholder="Nationality"><br>
+
+                <label>Occupation:</label>
+                <input type="text" placeholder="Occupation"><br>
+
+                <label>OKU Card Details:</label>
+                <input type="text" placeholder="OKU Card No"><br>
+
+                <label>Emergency Contact:</label>
+                <input type="text" placeholder="Name">
+                <input type="text" placeholder="Contact No"><br>
+
+                <label>Referral Source:</label>
+                <input type="text" placeholder="How did you hear about us?"><br>
+
+                <button>Submit</button>
+            </form>
+
+            <h4>Carer Registration</h4>
+            <form>
+                <label>Carer 1 Details:</label>
+                <input type="text" placeholder="Name">
+                <input type="text" placeholder="ID">
+                <input type="text" placeholder="Relationship">
+                <input type="text" placeholder="Contact No">
+                <input type="text" placeholder="Room No"><br>
+
+                <label>Carer 2 Details:</label>
+                <input type="text" placeholder="Name">
+                <input type="text" placeholder="ID">
+                <input type="text" placeholder="Relationship">
+                <input type="text" placeholder="Contact No">
+                <input type="text" placeholder="Room No"><br>
+
+                <label>Carer 3 Details:</label>
+                <input type="text" placeholder="Name">
+                <input type="text" placeholder="ID">
+                <input type="text" placeholder="Relationship">
+                <input type="text" placeholder="Contact No">
+                <input type="text" placeholder="Room No"><br>
+
+                <label>Food Pricing/Charging Option:</label>
+                <select>
+                    <option>Self-pay</option>
+                    <option>Company</option>
+                </select><br>
+
+                <button>Submit</button>
+            </form>
+
+            <h4>Customer Service Access</h4>
+            <form>
+                <label>Staff Actions:</label>
+                <button>Book Appointment</button>
+                <button>Cancel Appointment</button>
+                <button>Reschedule Appointment</button>
+                <button>Manage Appointment</button><br>
+
+                <label>Patient Actions (via Mobile App):</label>
+                <button>Request Booking</button>
+                <button>Request Cancellation</button>
+                <button>Request Reschedule</button>
+                <button>Manage Appointment</button> (Subject to Admin Approval)<br>
+
+                <label>Billing Generation:</label>
+                <button>Generate Billing</button> (Linked to Finance System)<br>
+
+                <label>Customer Service Sessions:</label>
+                <button>Book Session</button> (Linked to Payment)<br>
+
+                <label>Customer Feedback:</label>
+                <textarea placeholder="Patient Feedback"></textarea><br>
+
+                <label>Client Satisfaction Score:</label>
+                <input type="number" placeholder="Score (1-10)" min="1" max="10"><br>
+
+                <button>Submit</button>
+            </form>
+        </div>
+
+        <script>
+            function showTab(tabId) {
+                document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+                document.getElementById(tabId).classList.add('active');
+                document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+                event.target.classList.add('active');
+            }
+        </script>
+    </div>
+
+    <footer>
+        © 2025 RMS by [Your Org] | Version 2.0 | Data Retention: Compliant (7-14 years) | <a href="#">Contact Support</a> | <a href="#">Privacy Policy (PDPA Compliant)</a>
+    </footer>
+</body>
+</html>
